@@ -1,5 +1,7 @@
-# A note under the masthead pointing to the full version on the web.
+# A note under the masthead pointing to the full version on the web, for the
+# short version; the full one doesn't show it.
 
 [notice]
 type = "text"
 file = "by-role/ai-labs/notice.md"
+display = false

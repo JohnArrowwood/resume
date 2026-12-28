@@ -632,18 +632,23 @@ def skill_blocks(parts: list) -> list[str]:
 # A build file says what goes into one resume. Its keys:
 #   output   the name the built files get, without an extension
 #   formats  which of pdf, word and markdown to build
-#   publish  where ./publish.sh copies each format (optional)
 #   include  build files whose contents come first, in order (optional)
 # and any number of blocks, each a table: [name] with a `type`, which picks
-# the renderer, and that renderer's options.
+# the renderer, and that renderer's options. Every block also takes
+# `display` (true unless set false) and `new_page`.
 #
 # Includes are plain transclusion: each included file is read, with its own
 # includes first, then the including file's own content. A block takes its
 # place in the resume where it is first defined; a later table of the same
-# name only changes its options, replacing each option it sets. All paths are
-# relative to the resume directory.
+# name only changes its options, replacing each option it sets. So a variant
+# of a resume includes it and changes what it must: a short version, for
+# instance, sets `display = false` on the blocks it leaves out.
+#
+# `output` and `formats` come only from the file being built; an included
+# file's are ignored, so one build can never take over another's files. All
+# paths are relative to the resume directory.
 
-TOP_KEYS = {"output", "formats", "publish", "include"}
+TOP_KEYS = {"output", "formats", "include"}
 FORMATS = {"pdf", "word", "markdown"}
 
 
@@ -669,16 +674,20 @@ def load_build(path: Path) -> tuple[dict, dict]:
             if key == "include":
                 continue
             if key in TOP_KEYS:
-                top[key] = value
+                if not stack:  # only the file being built sets these
+                    top[key] = value
             elif not isinstance(value, dict):
                 raise BuildError(f"{shown(file)}: '{key}' is not a block; a block is a [{key}] table")
             elif key in blocks:
                 blocks[key].update(value)
+                blocks[key]["_set"].update({option: file for option in value})
             elif "type" not in value:
                 raise BuildError(f"{shown(file)}: [{key}] has no type, and no earlier file defines it")
             else:
                 blocks[key] = dict(value)
                 blocks[key]["_from"], blocks[key]["_name"] = file, key
+                # Which file set each option, for error messages.
+                blocks[key]["_set"] = {option: file for option in value}
 
     visit(path, [])
     for key in ("output", "formats"):
@@ -701,6 +710,10 @@ def prose(path: str) -> str:
     return text
 
 
+def displayed(block: dict) -> bool:
+    return block.get("display", True)
+
+
 class Context:
     """What every renderer may need: the resume's content, the build's
     settings, and facts about the whole document."""
@@ -715,7 +728,7 @@ class Context:
         self.output = top["output"]
         self.formats = top["formats"]
         self.blocks = blocks
-        types = {b["type"] for b in blocks.values()}
+        types = {b["type"] for b in blocks.values() if displayed(b)}
         # Dates and logos link to the work history only if the resume has one.
         self.links = "work-history" in types
         self.has_timeline = "timeline" in types
@@ -882,13 +895,15 @@ def r_columns(block: dict, ctx: Context) -> list[str]:
         if child["type"] not in DRAWINGS:
             raise BuildError(f"[{name}] is a {child['type']} block; the left column holds only "
                              + ", ".join(sorted(DRAWINGS)))
-        left.append(DRAWINGS[child["type"]](child, ctx))
+        if displayed(child):
+            left.append(DRAWINGS[child["type"]](child, ctx))
     out = ["```{=latex}", f"\\vspace{{-4pt}}\\noindent\\begin{{minipage}}[t]{{{width}in}}",
            f"\\makebox[{width}in][l]{{\\raisebox{{-\\height}}{{", "\n".join(left), "}}",
            f"\\end{{minipage}}\\hspace{{{gutter}in}}\\begin{{minipage}}[t]{{\\dimexpr\\linewidth-{width + gutter}in\\relax}}\\setlength{{\\parskip}}{{5pt}}",
            "```", ""]
     for name in block.get("right", []):
-        out += render_block(name, ctx)
+        if displayed(ctx.blocks[name]):
+            out += render_block(name, ctx)
     return out + ["```{=latex}", "\\end{minipage}", "```", ""]
 
 
@@ -921,10 +936,14 @@ def check_blocks(blocks: dict) -> list[str]:
         where = shown(block["_from"])
         if block["type"] not in RENDERERS:
             raise BuildError(f"{where}: [{name}] has unknown type {block['type']!r}")
-        allowed = RENDERERS[block["type"]][1] | {"type", "new_page", "_from", "_name"}
+        allowed = RENDERERS[block["type"]][1] | {"type", "new_page", "display"}
+        set_in = lambda option: shown(block["_set"].get(option, block["_from"]))
         for option in block:
-            if option not in allowed:
-                raise BuildError(f"{where}: [{name}] has unknown option {option!r} for a {block['type']} block")
+            if option not in allowed and not option.startswith("_"):
+                raise BuildError(f"{set_in(option)}: [{name}] has unknown option {option!r} for a {block['type']} block")
+        for option in ("display", "new_page"):
+            if option in block and not isinstance(block[option], bool):
+                raise BuildError(f"{set_in(option)}: [{name}] {option} must be true or false")
         for option in REQUIRED.get(block["type"], ()):
             if option not in block:
                 raise BuildError(f"{where}: [{name}] needs {option!r}")
@@ -941,7 +960,7 @@ def check_blocks(blocks: dict) -> list[str]:
         if RENDERERS[block["type"]][0] is None and name not in placed:
             raise BuildError(f"{shown(block['_from'])}: [{name}] is a {block['type']} block, "
                              "which only a column can hold")
-    return [n for n in blocks if n not in placed]
+    return [n for n in blocks if n not in placed and displayed(blocks[n])]
 
 
 def render_block(name: str, ctx: Context) -> list[str]:
@@ -963,14 +982,15 @@ def render(build_file: Path) -> str:
 
 
 def unbacked_skills(ctx: Context) -> list[str]:
-    """Skills shown by a skill-groups block that checks backing (the default)
+    """Skills shown by a displayed skill-groups block that checks backing (the default)
     and that appear in no job, project, or education file."""
     sources = [ROOT / p for p in ctx.main["jobs"]]
     sources += [ROOT / ctx.main["independent_work"], ROOT / ctx.main["education"]]
     text = "\n".join(p.read_text() for p in sources).lower()
     missing = []
     for block in ctx.blocks.values():
-        if block["type"] != "skill-groups" or not block.get("groups") or not block.get("check_backing", True):
+        if (block["type"] != "skill-groups" or not displayed(block) or not block.get("groups")
+                or not block.get("check_backing", True)):
             continue
         for group in ctx.content(block["content"])[block["groups"]]:
             for entry in group.get("current", []) + group.get("earlier", []):

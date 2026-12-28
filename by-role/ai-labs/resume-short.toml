@@ -1,0 +1,12 @@
+# What gets sent to labs working toward AGI: the abbreviated resume. It is the
+# full one, with the work history left out and a note pointing to the full one.
+
+output = "john-arrowwood-resume-ai-labs-short"
+formats = ["markdown", "word", "pdf"]
+include = ["by-role/ai-labs/resume.toml"]
+
+[notice]
+display = true
+
+[work-history]
+display = false
