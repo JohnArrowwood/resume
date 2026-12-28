@@ -1,10 +1,10 @@
-# The summary for AI evaluation roles.
-# Written by John. Not finished.
-#
-# Open points:
-# - The ending: what the reader should feel at the end.
+<!--
+The summary for AI evaluation roles.
+Written by John. Not finished.
 
-summary_full = """
+Open points:
+- The ending: what the reader should feel at the end.
+-->
 30 years spent evaluating the _original_ intelligent agents: **humans**
 
 - Asking the right questions.
@@ -19,4 +19,3 @@ Applied to humans, we call that _quality assurance_, _automation_, _interviewing
 Applied to models, we call it _evaluation_, _harnesses_, _benchmarking_, and the like.
 
 But, as Shakespeare said: "What's in a name?"
-"""

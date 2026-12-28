@@ -1,0 +1,6 @@
+# The summary, from summary.md.
+
+[summary]
+type = "text"
+heading = "Summary"
+file = "by-role/sdet/summary.md"

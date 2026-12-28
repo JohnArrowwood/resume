@@ -1,0 +1,54 @@
+# Technical skills, curated by John, grouped by what a hiring manager is
+# looking for. Within a group, `current` prints in normal text and `earlier`
+# in italics; only tools and languages John no longer uses go in `earlier`.
+# Every skill here should appear in at least one job or project; the build
+# can check this (a skill-groups block's check_backing), and flags any that
+# do not. For an entry with a parenthetical, only the text before it is checked.
+# by-role/common/technical-skills.toml shows them.
+
+[[development]]
+label = "Languages"
+current = ["Java", "Scala", "JavaScript", "TypeScript", "Python", "Bash" ]
+earlier = ["Perl", "Groovy", "PHP", "Batch files" ]
+
+[[development]]
+label = "Front-End"
+current = ["HTML", "CSS", "JavaScript", "Gimp", "Inkscape"]
+earlier = ["Angular", "Bootstrap", "Material Design", "SVG"]
+
+[[development]]
+label = "Back-end"
+current = ["Apache","AWS"]
+earlier = ["Node","PHP","WordPress"] 
+
+[[development]]
+label = "DBMS"
+current = ["MySQL", "Postgres"]
+earlier = ["MongoDB", "Oracle", "SQL Server", "Informix"]
+
+
+[[testing]]
+label = "GUI"
+current = ["Playwright", "WebDriver"]
+earlier = ["Cucumber", "Selenium", "SilkTest", "WinRunner", "Visual Basic"]
+
+[[testing]]
+label = "API"
+current = ["RestAssured", "JUnit"]
+earlier = ["TestNG", "AssertJ", "Mocha", "Postman", "JMeter"]
+
+[[testing]]
+label = "Performance"
+current = ["Gatling"]
+earlier = ["JMeter", "LoadRunner", "Perl"]
+
+# Not shown; kept for when it is wanted again.
+#[[misc]]
+#label = "Issue Tracking"
+#current = ["Jira"]
+#earlier = ["PVCS Tracker", "PVCS Dimensions", "ClearDDTS"]
+#
+#[[misc]]
+#label = "Version Control"
+#current = ["git"]
+#earlier = ["svn", "PVCS Version Manager"]

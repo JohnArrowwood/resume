@@ -1,0 +1,7 @@
+# The personal projects (independent-work.toml), under a pitch.
+
+[personal-projects]
+type = "personal-projects"
+heading = "Personal Projects"
+pitch = "by-role/common/personal-projects-pitch.md"
+columns = 1

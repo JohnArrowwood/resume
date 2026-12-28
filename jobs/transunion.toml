@@ -1,6 +1,5 @@
 company = "TransUnion"
 logo = "logo/transunion.png"
-timeline_glow = 0.04  # timeline: a white halo this far around the logo, so it stands out from the waveform (inches)
 company_summary = "Consumer credit reporting agency."
 industry = "Credit reporting"
 engagement = "contractor"

@@ -1,0 +1,1 @@
+A thirty-year career dominated by contracting has exposed me to a lot of technologies. This matters even when AI does most of the work.  Because models are frequently---**confidently**---wrong. And it takes _experience_ to know how to spot it.

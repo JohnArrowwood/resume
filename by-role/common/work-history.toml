@@ -1,0 +1,6 @@
+# Every employer in detail: what the company does, then each project.
+
+[work-history]
+type = "work-history"
+heading = "Work History"
+show_responsibilities = false

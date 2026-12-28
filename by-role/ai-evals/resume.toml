@@ -1,0 +1,13 @@
+# Full resume for AI evaluation roles, with the narrow timeline beside the summary on page 1.
+
+output = "john-arrowwood-resume-ai-evals"
+formats = ["pdf"]
+include = [
+  "by-role/common/masthead.toml",
+  "by-role/ai-evals/page-1.toml",
+  "by-role/common/ai-principles.toml",
+  "by-role/common/personal-projects.toml",
+  "by-role/common/work-history.toml",
+  "by-role/common/education.toml",
+  "by-role/ai-evals/overrides.toml",
+]

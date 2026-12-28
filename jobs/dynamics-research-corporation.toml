@@ -1,7 +1,5 @@
 company = "Dynamics Research Corporation"
 logo = "logo/drc.png"
-timeline_shift_x = 0.375  # timeline: nudge the logo by hand (inches; right and up are positive)
-timeline_shift_y = -0.075
 company_summary = "Systems engineering firm, mostly defense work."
 industry = "Telecommunications"
 engagement = "contractor → employee"

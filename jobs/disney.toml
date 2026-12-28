@@ -1,6 +1,5 @@
 company = "The Walt Disney Company"
 logo = "logo/disney-horizontal.png"
-logo_timeline = "logo/disney.png"  # the stacked logo, for the timelines
 company_summary = "Global entertainment company."
 industry = "Entertainment"
 engagement = "contractor → contract employee"

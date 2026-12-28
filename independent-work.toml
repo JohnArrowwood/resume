@@ -1,16 +1,10 @@
 # Personal work, outside any employer. Same project shape as the job files.
 
-columns = 1
-
 # Practices that apply to every personal project below.
 practices = ["Detailed requirements for all AI-written code"]
 # A project's tagline is its one line in the table; its summary is what the
 # full resume prints; the rest supports the
 # portfolio page.
-
-pitch = """Not all my experience comes from work history.  \
-I do lots of things in my spare time. \
-Here are a few of my current [passion projects](https://www.arrowwood.org/projects/index.html):"""
 
 [[projects]]
 name = "Interviewing Tools"
@@ -171,7 +165,6 @@ accomplishments = [
   "Delivers working features when given explicit Given/When/Then acceptance criteria",
 ]
 
-
 [[projects]]
 name = "Natural Cognition Model"
 image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/ncm/img/brain-watercolor.png"
@@ -194,5 +187,4 @@ accomplishments = [
 ]
 # The resume links to the NCM page, which links to the evaluator; only the
 # page's link to the evaluator changes when the evaluator moves.
-
 

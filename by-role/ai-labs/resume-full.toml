@@ -1,8 +1,17 @@
 # The full resume for labs working toward AGI, published on the web.
-summary = "ai-labs"
-detail = "full"
+
+output = "john-arrowwood-resume-ai-labs-full"
 formats = ["markdown", "word", "pdf"]
-show_responsibilities = false
+include = [
+  "by-role/common/masthead.toml",
+  "by-role/ai-labs/summary.toml",
+  "by-role/common/ai-principles.toml",
+  "by-role/common/technical-skills.toml",
+  "by-role/common/career.toml",
+  "by-role/common/personal-projects.toml",
+  "by-role/common/work-history.toml",
+  "by-role/common/education.toml",
+]
 
 # Where ./publish.sh copies each built format, under the name it's published as.
 [publish]

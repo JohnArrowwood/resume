@@ -1,7 +1,5 @@
 company = "Windstream Communications"
 logo = "logo/windstream.svg"
-timeline_shift_x = 0  # timeline: nudge the logo by hand (inches; right and up are positive)
-timeline_shift_y = 0
 company_summary = "Telephone company providing local and long distance service."
 industry = "Telecommunications"
 engagement = "contractor"

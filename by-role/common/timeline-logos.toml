@@ -1,0 +1,5 @@
+# Logos the timelines show in place of a job's own `logo`, keyed by the job
+# file's name. Both timelines read this file.
+
+[disney]
+logo = "logo/disney.png"  # the stacked logo

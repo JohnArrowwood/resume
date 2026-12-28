@@ -1,6 +1,0 @@
-# What gets sent to labs working toward AGI: the abbreviated resume.
-summary = "ai-labs"
-detail = "short"
-full_version_url = "https://www.arrowwood.org/resume/"
-formats = ["markdown", "word", "pdf"]
-show_responsibilities = false

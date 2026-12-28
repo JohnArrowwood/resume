@@ -1,0 +1,1 @@
+_This is the abbreviated version of my resume. The full version is at <https://www.arrowwood.org/resume/>._

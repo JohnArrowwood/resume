@@ -1,0 +1,19 @@
+# The narrow timeline: the bar at the left, the logos after it, for a column
+# 1.75 inches wide (the widest logo, plus 0.5 for the bar and years).
+
+[timeline-narrow]
+type = "timeline-narrow"
+logos = "by-role/common/timeline-logos.toml"
+logo_width = 1.25  # the widest a logo may be, in inches
+mirror = true
+
+# Logos nudged by hand, keyed by the job file's name: inches, right and up.
+[timeline-narrow.shift]
+kronos = { x = 0, y = 0.075 }
+windstream = { x = 0, y = 0 }
+dynamics-research-corporation = { x = 0.375, y = -0.075 }
+
+# A white halo behind a logo, so it stands out from what it overlaps: its
+# spread in inches, keyed by the job file's name.
+[timeline-narrow.glow]
+transunion = 0.04  # from Windstream's waveform

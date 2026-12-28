@@ -1,0 +1,39 @@
+# The principles I work by with AI, curated by John. Each is a label and a
+# one-line statement; by-role/common/ai-principles.toml shows them as cards.
+# The long-form narratives these are drawn from are in narratives/.
+
+[[principles]]
+label = "Psychology Transfers"
+current = ["""What works on **humans** also works on **AI**. E.Q. included."""]
+
+[[principles]]
+label = "Embrace Bias"
+current = ["""A _{role}_ is a useful bias.  A rich **persona**, even more so."""]
+
+[[principles]]
+label = "Zero Trust"
+current = ["""No single inference is trusted.  Not even the evaluator's."""]
+
+[[principles]]
+label = "Iterative Decomposition"
+current = ["""Small, verifiable tasks win.  If it struggles, **break it down**."""]
+
+[[principles]]
+label = "Rubrics"
+current = ["""Define **quality** objectively, up front.  Then **enforce** it."""]
+
+[[principles]]
+label = "Mix and Match"
+current = ["""MCP gives AI determinism.  ACP gives code judgment."""]
+
+[[principles]]
+label = "Autonomous Coding"
+current = ["""Quality code isn't the default.  It requires a **quality gate**."""]
+
+[[principles]]
+label = "Context Matters"
+current = ["""Bugs live where a change's **impact** isn't **visible**."""]
+
+[[principles]]
+label = "Constrain the Model"
+current = ["""Force the model to report via **tools**, not prose."""]

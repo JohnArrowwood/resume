@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Give the PNG picture in a Word file an SVG version, the way Word itself does.
 
-    python3 tools/svg_fallback.py out/ai-labs-full.docx out/ai-labs-full-timeline.svg
+    python3 tools/svg_fallback.py out/john-arrowwood-resume-ai-labs-full.docx out/john-arrowwood-resume-ai-labs-full-timeline.svg
 
 Pandoc is handed the PNG, so the picture works everywhere and pandoc never
 needs an SVG converter of its own. Word's files keep a PNG as the picture and

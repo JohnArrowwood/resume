@@ -1,0 +1,5 @@
+# Education, from education.toml.
+
+[education]
+type = "education"
+heading = "Education"

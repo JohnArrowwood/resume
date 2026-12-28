@@ -1,0 +1,5 @@
+# A note under the masthead pointing to the full version on the web.
+
+[notice]
+type = "text"
+file = "by-role/ai-labs/notice.md"

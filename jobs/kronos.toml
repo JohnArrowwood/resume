@@ -1,7 +1,5 @@
 company = "Kronos"
 logo = "logo/kronos.png"
-timeline_shift_x = 0  # timeline: nudge the logo by hand (inches; right and up are positive)
-timeline_shift_y = 0.075
 company_summary = "Workforce management software, including time, attendance, and scheduling."
 industry = "Workforce management software"
 engagement = "contractor"

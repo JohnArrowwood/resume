@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Render one version of the resume as markdown.
+"""Render one resume, described by a build file, as markdown for pandoc.
 
-    python3 tools/build_markdown.py ai-labs > out/ai-labs.md
-    python3 tools/build_markdown.py ai-labs-full > out/ai-labs-full.md
+    python3 tools/build_markdown.py by-role/ai-evals/resume.toml > out/x.pandoc.md
+    python3 tools/build_markdown.py --describe by-role/ai-evals/resume.toml
 
-Reads resume.toml and everything it names, plus versions/<version>.toml and
-the summary file that version names. A short version prints that file's
-`summary_brief`, a full version its `summary_full`; each falls back to the other,
-and a file with only the older `text` key still works. Warns on stderr about any skill in
-skills.toml that no job, project, or education entry backs.
+The build file says which blocks the resume has, in what order, and how each
+is shown (see "Build files" below); resume.toml says where the content is.
+--describe prints the build's output name and formats, for build.sh. Warns on
+stderr about any skill a skill-groups block shows that no job, project, or
+education entry backs.
 """
 from __future__ import annotations
 
@@ -107,9 +107,7 @@ def when(value: str, end: bool = False) -> float:
 
 
 MONTH_TICKS = False
-GLANCE_LOGO_W = 1.25  # the widest a logo may be in the glance layout's timeline, in inches
 ROOT = Path(__file__).resolve().parent.parent
-SHOW_RESPONSIBILITIES = True
 
 
 def blank_image() -> Path:
@@ -132,10 +130,19 @@ def bar_link(target: str, x0: float, y0: float, x1: float, y1: float) -> str:
             f"{{\\hyperref[{target}]{{\\includegraphics[width={x1 - x0:.3f}in,height={y1 - y0:.3f}in]{{{blank_image()}}}}}}};")
 
 
-def timeline_tikz(jobs: list, short: bool, height: float = 9.45, max_w: float = 2.2) -> str:
+def timeline_logo(job: dict, logos: dict) -> str | None:
+    """The logo a timeline shows for a job: the one the timeline's logos file
+    names for it, keyed by the job file's name, or else the job's own."""
+    return logos.get(job["id"], {}).get("logo") or job.get("logo")
+
+
+def timeline_tikz(jobs: list, link: bool, height: float = 9.45, max_w: float = 2.2,
+                  logos: dict | None = None) -> str:
     """A TikZ timeline: one bar per employer on a vertical axis, newest at the
     top, with labels alternating left and right, spread apart so they never
-    collide, and joined to their bars by thin connectors."""
+    collide, and joined to their bars by thin connectors. With `link`, each
+    label and bar links to the employer's entry in the work history."""
+    logos = logos or {}
     first = min(when(j["start"]) for j in jobs)
     last = max(when(j["end"], True) if j.get("end") else 2027 for j in jobs)
     top, bottom = int(last) + 1, int(first)
@@ -150,7 +157,7 @@ def timeline_tikz(jobs: list, short: bool, height: float = 9.45, max_w: float = 
         end = when(job["end"], True) if job.get("end") else last
         l = {"side": -1 if i % 2 else 1, "y0": y(start), "y1": y(end),
              "want": (y(start) + y(end)) / 2, "job": job}
-        logo = job.get("logo_timeline") or job.get("logo")
+        logo = timeline_logo(job, logos)
         if logo:
             l["file"], l["aspect"] = logo_trimmed(ROOT / logo)
             measured = logo_sizing.measure((ROOT / logo).resolve())
@@ -173,7 +180,7 @@ def timeline_tikz(jobs: list, short: bool, height: float = 9.45, max_w: float = 
             name = f"{{\\fontsize{{14}}{{15}}\\selectfont {tex(job['company'])}}}"
         lines = [name, tex(span(job["start"], job.get("end")))]
         l.update({"h": logo_h + (len(lines) - 1) * line_h, "text": "\\\\".join(lines),
-                  "target": None if short else slug(job["company"])})
+                  "target": slug(job["company"]) if link else None})
     for side in (-1, 1):
         group = sorted((l for l in labels if l["side"] == side), key=lambda l: -l["want"])
         prev = None
@@ -277,21 +284,23 @@ def logo_glow(path: Path, radius: float, shown_height: float) -> tuple[Path, flo
 
 
 def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5, link: bool = False,
-                        mirror: bool = False) -> str:
+                        mirror: bool = False, logos: dict | None = None, shift: dict | None = None,
+                        glow: dict | None = None) -> str:
     """A compact timeline no more than 2 inches wide: the bar on the right,
     every employer's logo on its left (or, mirrored, the bar on the left and
     the logos left-aligned after it, the years on the bar's left), newest at the top, each aimed at the
-    middle of its stretch of the bar. A job's `logo_timeline` is used over its
-    `logo` when it has one.
+    middle of its stretch of the bar. `logos` (from a timeline logos file)
+    picks a different logo for a job, keyed by the job file's name.
 
     The logos are sized so their lettering comes out the same height, from the
     measurements in each logo's sizing file (tools/logo_sizing.py). That one
     letter height is the largest that keeps every logo within LABEL_W. Labels
-    are not spread apart, so they may overlap; a job's `timeline_shift_x` and
-    `timeline_shift_y` (inches, right and up) move its logo by hand, and its
-    connector follows. They were tuned for the mirrored layout. A job's
-    `timeline_glow` (inches) puts a white halo of that spread behind its logo."""
+    are not spread apart, so they may overlap. `shift` moves a job's logo by
+    hand, `{job: {x, y}}` in inches, right and up, and its connector follows.
+    `glow` puts a white halo behind a job's logo, `{job: spread}` in inches.
+    Both are keyed by the job file's name."""
     import logo_sizing  # here, since it imports this module
+    logos, shift, glow = logos or {}, shift or {}, glow or {}
     LABEL_W = label_w  # the widest a logo may be, in inches
     first = min(when(j["start"]) for j in jobs)
     last = max(when(j["end"], True) if j.get("end") else 2027 for j in jobs)
@@ -304,7 +313,7 @@ def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5,
         start = when(job["start"])
         end = when(job["end"], True) if job.get("end") else last
         l = {"want": (y(start) + y(end)) / 2, "y0": y(start), "y1": y(end), "job": job}
-        logo = job.get("logo_timeline") or job.get("logo")
+        logo = timeline_logo(job, logos)
         if logo:
             l["file"], l["aspect"] = logo_trimmed(ROOT / logo)
             measured = logo_sizing.measure((ROOT / logo).resolve())
@@ -330,7 +339,8 @@ def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5,
         if year % 5 == 0:
             out.append(f"\\node[black!60,inner sep=0pt,anchor={'east' if mirror else 'west'},font={{\\fontsize{{7}}{{8}}\\selectfont}}] at ({-d * 0.1:.3f},{ty:.3f}) {{{year}}};")
     for l in labels:
-        dx, dy = l["job"].get("timeline_shift_x", 0), l["job"].get("timeline_shift_y", 0)
+        moved = shift.get(l["job"]["id"], {})
+        dx, dy = moved.get("x", 0), moved.get("y", 0)
         x, at = edge + dx, l["want"] + dy
         bend = f" -- ({edge - d * 0.03:.3f},{at:.3f})" if dy else ""
         if d * x - 0.03 > half:  # a logo shifted onto the bar needs no connector
@@ -345,10 +355,10 @@ def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5,
             picture = f"\\includegraphics[height={h:.3f}in]{{{l['file']}}}"
             if link:
                 picture = f"\\hyperref[{slug(l['job']['company'])}]{{{picture}}}"
-            glow = l["job"].get("timeline_glow")
-            if glow:
+            spread = glow.get(l["job"]["id"])
+            if spread:
                 # The halo goes down first, centered on where the logo will sit.
-                halo, halo_h = logo_glow(ROOT / (l["job"].get("logo_timeline") or l["job"]["logo"]), glow, h)
+                halo, halo_h = logo_glow(ROOT / timeline_logo(l["job"], logos), spread, h)
                 out.append(f"\\node[inner sep=0pt] at ({x + d * h * l['aspect'] / 2:.3f},{at + l['center'] * h - h / 2:.3f}) "
                            f"{{\\includegraphics[height={halo_h:.3f}in]{{{halo}}}}};")
             out.append(f"\\node[anchor=north {'west' if mirror else 'east'},inner sep=0pt] at ({x:.3f},{at + l['center'] * h:.3f}) {{{picture}}};")
@@ -359,14 +369,14 @@ def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5,
     return "\n".join(out)
 
 
-def timeline(jobs: list, short: bool) -> list[str]:
+def timeline(jobs: list, link: bool, logos: dict) -> list[str]:
     """The timeline for the PDF, drawn up under the section heading so the
     axis runs margin to margin."""
     return ["```{=latex}", "\\vspace*{-0.30in}\\par\\noindent\\makebox[\\linewidth]{",
-            timeline_tikz(jobs, short), "}", "```", ""]
+            timeline_tikz(jobs, link, logos=logos), "}", "```", ""]
 
 
-def timeline_image(jobs: list, name: str, narrow: bool = False) -> Path:
+def timeline_image(jobs: list, name: str, logos: dict, narrow: bool = False) -> Path:
     """The same timeline as a picture, for the Word version: drawn on its own
     page with LaTeX, then saved as a PNG, and as an SVG too when pdftocairo is
     installed."""
@@ -378,7 +388,8 @@ def timeline_image(jobs: list, name: str, narrow: bool = False) -> Path:
         f"\\documentclass[border={1 if narrow else 6}pt]{{standalone}}",
         "\\usepackage{fontspec}\\setmainfont{DejaVu Sans}",
         "\\usepackage{graphicx}\\usepackage{tikz}\\usepackage[hidelinks]{hyperref}",
-        "\\begin{document}", timeline_tikz_narrow(jobs) if narrow else timeline_tikz(jobs, True), "\\end{document}", ""]))
+        "\\begin{document}", timeline_tikz_narrow(jobs, logos=logos) if narrow else timeline_tikz(jobs, False, logos=logos),
+        "\\end{document}", ""]))
     subprocess.run(["xelatex", "-interaction=batchmode", tex_file.name], cwd=out, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     pdf = out / f"{name}-timeline.pdf"
@@ -504,7 +515,7 @@ def role(job: dict) -> str:
     return titles[0] if len(titles) == 1 else f"{titles[0]} → {titles[-1]}"
 
 
-def work_entry(job: dict) -> list[str]:
+def work_entry(job: dict, show_responsibilities: bool) -> list[str]:
     """Everything I did at one employer: for each project, oldest first (with
     dates when there is more than one), my role and the product, what the team
     did and what I did; then what I accomplished and the technologies I used."""
@@ -522,9 +533,9 @@ def work_entry(job: dict) -> list[str]:
             out += [project["summary"], ""]
         if project.get("responsibilities_distilled"):
             out += [f"*{project['responsibilities_distilled']}*", ""]
-        # The full list shows only while the job files are being filled in;
-        # a version turns it off with show_responsibilities = false.
-        if project.get("responsibilities") and SHOW_RESPONSIBILITIES:
+        # The full list shows only while the job files are being filled in; the
+        # work-history block turns it off with show_responsibilities = false.
+        if project.get("responsibilities") and show_responsibilities:
             out += ["*Responsibilities:*", ""] + [f"- {r}" for r in project["responsibilities"]] + [""]
     if job.get("accomplishments"):
         out += [f"- {a}" for a in job["accomplishments"]] + [""]
@@ -572,17 +583,6 @@ def slug(*parts: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", " ".join(parts).lower()).strip("-")
 
 
-def summary_text(summary: dict, short: bool, path: Path) -> str:
-    """The summary a version prints: `summary_brief` for a short version, `summary_full`
-    for a full one. An empty or missing key falls back to the other, then to the
-    older `text` key."""
-    order = ["summary_brief", "summary_full"] if short else ["summary_full", "summary_brief"]
-    for key in order + ["text"]:
-        if str(summary.get(key, "")).strip():
-            return summary[key]
-    raise BuildError(f"{shown(path)}: no summary text; give it summary_brief or summary_full")
-
-
 def skill_blocks(parts: list) -> list[str]:
     """The markdown for some of the sections in skills.toml."""
     out: list[str] = []
@@ -623,199 +623,377 @@ def skill_blocks(parts: list) -> list[str]:
     return out
 
 
-def render(root: Path, version_name: str) -> str:
-    main = load(root / "resume.toml")
-    version = load(root / "versions" / f"{version_name}.toml")
-    summary_path = root / "summaries" / f"{version['summary']}.toml"
-    summary = load(summary_path)
-    global SHOW_RESPONSIBILITIES
-    SHOW_RESPONSIBILITIES = version.get("show_responsibilities", True)
-    contact = load(root / main["contact"])
-    skills = load(root / main["skills"])
-    education = load(root / main["education"])
-    personal = load(root / main["independent_work"])
-    short = version.get("detail") == "short"
-    # The "glance" layout puts the narrow timeline down the left of page 1, with
-    # the summary and technical skills beside it, in place of the Career at a
-    # Glance page. The AI-Assisted Work cards then open page 2.
-    glance = version.get("layout") == "glance"
-    jobs = [load(root / j) for j in main["jobs"]]
+# --- Build files -------------------------------------------------------------
+#
+# A build file says what goes into one resume. Its keys:
+#   output   the name the built files get, without an extension
+#   formats  which of pdf, word and markdown to build
+#   publish  where ./publish.sh copies each format (optional)
+#   include  build files whose contents come first, in order (optional)
+# and any number of blocks, each a table: [name] with a `type`, which picks
+# the renderer, and that renderer's options.
+#
+# Includes are plain transclusion: each included file is read, with its own
+# includes first, then the including file's own content. A block takes its
+# place in the resume where it is first defined; a later table of the same
+# name only changes its options, replacing each option it sets. All paths are
+# relative to the resume directory.
 
-    out: list[str] = []
-    # The full version is progressive: the overview tables come first, and the
-    # detail they link to follows everything else.
-    later: list[str] = []
-    last: list[str] = []
-    for section in main["sections"]:
-        if section == "contact":
-            attrs = " ".join(f'{k}="{contact[k]}"' for k in ("name", "phone", "email", "website", "linkedin")
-                             if contact.get(k))
-            out += [f"::: {{.masthead {attrs}}}", f"# {contact['name']}", "",
-                    " · ".join(contact[k] for k in ("phone", "email", "linkedin", "website") if contact.get(k)),
-                    ":::", ""]
-            if short and version.get("full_version_url"):
-                out += [f"_This is the abbreviated version of my resume. The full version "
-                        f"is at <{version['full_version_url']}>._", ""]
-        elif section == "summary":
-            if glance:
-                gutter = 0.3  # inches between the timeline and the text beside it
-                # The column is as wide as the timeline: the widest logo, plus the bar and years.
-                width = GLANCE_LOGO_W + 0.5
-                out += ["```{=latex}", f"\\vspace{{-4pt}}\\noindent\\begin{{minipage}}[t]{{{width}in}}",
-                        f"\\makebox[{width}in][l]{{\\raisebox{{-\\height}}{{",
-                        timeline_tikz_narrow(jobs, label_w=GLANCE_LOGO_W, link=not short, mirror=True), "}}",
-                        f"\\end{{minipage}}\\hspace{{{gutter}in}}\\begin{{minipage}}[t]{{\\dimexpr\\linewidth-{width + gutter}in\\relax}}\\setlength{{\\parskip}}{{5pt}}",
-                        "```", ""]
-            out += ["## Summary", "", summary_text(summary, short, summary_path), ""]
-            if summary.get("link"):
-                out += [f"<{summary['link']}>", ""]
-            if glance:
-                out += skill_blocks([p for p in skills["sections"] if p.get("style") != "ai"])
-                out += ["```{=latex}", "\\end{minipage}", "```", ""]
-        elif section == "skills":
-            if glance:
-                # The technical skills went beside the timeline; the AI cards open page 2.
-                out += ["```{=latex}", "\\clearpage", "```", ""]
-                out += skill_blocks([p for p in skills["sections"] if p.get("style") == "ai"])
+TOP_KEYS = {"output", "formats", "publish", "include"}
+FORMATS = {"pdf", "word", "markdown"}
+
+
+def load_build(path: Path) -> tuple[dict, dict]:
+    """A build file with its includes resolved: its top-level settings, and
+    its blocks by name, in the order they were first defined."""
+    top: dict = {}
+    blocks: dict = {}
+
+    def visit(file: Path, stack: list):
+        file = file.resolve()
+        if file in stack:
+            raise BuildError("include cycle: " + " -> ".join(shown(f) for f in stack + [file]))
+        data = load(file)
+        includes = data.get("include", [])
+        if not isinstance(includes, list):
+            raise BuildError(f"{shown(file)}: include must be a list of files")
+        for inc in includes:
+            if not (ROOT / inc).is_file():
+                raise BuildError(f"{shown(file)}: includes {inc}, which does not exist")
+            visit(ROOT / inc, stack + [file])
+        for key, value in data.items():
+            if key == "include":
+                continue
+            if key in TOP_KEYS:
+                top[key] = value
+            elif not isinstance(value, dict):
+                raise BuildError(f"{shown(file)}: '{key}' is not a block; a block is a [{key}] table")
+            elif key in blocks:
+                blocks[key].update(value)
+            elif "type" not in value:
+                raise BuildError(f"{shown(file)}: [{key}] has no type, and no earlier file defines it")
             else:
-                out += skill_blocks(skills["sections"])
-        elif section == "jobs" and glance:
-            # The timeline is on page 1, and the cards would only repeat it.
-            if not short:
-                later += ["## Work History", ""]
-                for job in jobs:
-                    later += employer_tab(job) + work_entry(job)
-        elif section == "jobs":
-            as_timeline = main.get("jobs_view", "cards") == "timeline"
-            if as_timeline:
-                out += ["```{=latex}", "\\clearpage", "```", ""]
-            out += ["## Career at a Glance" if as_timeline else "## Experience", ""]
-            if as_timeline:
-                out += timeline(jobs, short)
-                formats = version.get("formats", [])
-                if "word" in formats or "markdown" in formats:
-                    picture = timeline_image(jobs, version_name).relative_to(ROOT)
-                    timeline_image(jobs, version_name, narrow=True)  # a spare, not placed in the document
-                    out += ["::: {.word-only}", f"![]({picture}){{width=6.5in}}", ":::", ""]
-                if "markdown" in formats and main.get("timeline_url"):
-                    # The markdown version shows the published picture, by its web address.
-                    out += ["::: {.markdown-only}", f"![Career at a Glance]({main['timeline_url']})", ":::", ""]
-            columns = main.get("jobs_columns", 1)
-            if columns not in (1, 2, 3, 4):
-                raise SystemExit("jobs_columns must be 1 to 4 in resume.toml")
-            hide = " .not-in-pdf" if as_timeline else ""
-            # The full version's Work History carries the same jobs, so the Word and
-            # markdown versions skip this list too; only the short version keeps it.
-            hide += " .not-in-plain" if not short else ""
-            out += [f"::: {{.project-cards{hide} columns={columns}}}", ""]
-            for job in jobs:
-                projects = projects_of(job)
-                target = slug(job["company"])
-                dates = span(job["start"], job.get("end"))
-                if not short:
-                    dates = f"[{dates}](#{target})"
-                out += ["::: {.project-card .employer}",
-                        f"**{job['company']}** [{dates}]{{.dates}}", ""]
-                if role(job):
-                    out += [role(job), ""]
-                for project in projects:
-                    line = project["name"]
-                    if len(projects) > 1:
-                        pdates = span(project["start"], project.get("end"))
-                        if not short:
-                            pdates = f"[{pdates}](#{slug(job['company'], project['name'])})"
-                        line += f" [{pdates}]{{.dates}}"
-                    out += [line, ""]
-                out += [":::", ""]
-            out += [":::", ""]
-            if not short:
-                later += ["## Work History", ""]
-                for job in jobs:
-                    later += employer_tab(job) + work_entry(job)
-        elif section == "independent_work":
-            out += ["## Personal Projects" + (" {.pitched}" if personal.get("pitch") else ""), ""]
-            if personal.get("pitch"):
-                out += [" ".join(personal["pitch"].split()), ""]
-            columns = personal.get("columns", 1)
-            if columns not in (1, 2, 3, 4):
-                raise SystemExit("columns must be 1 to 4 in independent-work.toml")
-            after = " .after-pitch" if personal.get("pitch") else ""
-            out += [f"::: {{.project-cards .not-in-plain{after} columns={columns}}}", ""]
-            word_rows, md_rows = [], []
-            for project in personal["projects"]:
-                # One word of the tagline, marked <link>like this</link>, links to
-                # the project's own page on the web.
-                tagline = project["tagline"]
-                if project.get("page"):
-                    if "<link>" not in tagline:
-                        print(f"warning: no <link> word in the tagline of {project['name']!r}", file=sys.stderr)
-                    tagline = re.sub(r"<link>(.*?)</link>", lambda m: f"[{m.group(1)}]({project['page']})", tagline)
-                else:
-                    tagline = re.sub(r"</?link>", "", tagline)
-                thumb = thumbnail(ROOT / project["image"]) if project.get("image") else None
-                image = f' image="{thumb}"' if thumb else ""
-                out += [f"::: {{.project-card{image}}}",
-                        f"**{project['name']}**", "",
-                        tagline, ":::", ""]
-                word_rows.append((thumb, project["name"], tagline))
-                # The markdown version shows the project page's own picture, by its web address.
-                image = Path(project.get("image", ""))
-                if project.get("page") and image.parent.name == "img":
-                    md_rows.append((f"{project['page']}img/{image.name}", project["name"], tagline))
-                else:
-                    md_rows.append((None, project["name"], tagline))
-            out += [":::", ""]
-            out += word_projects(word_rows)
-            out += ["::: {.markdown-only}", ""]
-            for url, name, text in md_rows:
-                if url:
-                    # Raw HTML, because markdown has no way to size a picture.
-                    out += ["```{=html}", f'<img src="{url}" alt="{name}" width="200">', "```", ""]
-                out += [f"**{name}**", "", text, ""]
-            out += [":::", ""]
-        elif section == "education":
-            # Education closes the resume, after all the detail sections.
-            last += ["## Education", ""]
-            for entry in education["education"]:
-                where = f", {entry['location']}" if entry.get("location") else ""
-                last.append(f"- **{entry['school']}**{where}: {entry['study']} ({entry['when']})")
-                for course in entry.get("courses", []):
-                    last.append(f"  - {course}")
-            last.append("")
-    out += later + last
+                blocks[key] = dict(value)
+                blocks[key]["_from"] = file
+
+    visit(path, [])
+    for key in ("output", "formats"):
+        if key not in top:
+            raise BuildError(f"{shown(path)}: no {key}")
+    unknown = set(top["formats"]) - FORMATS
+    if unknown:
+        raise BuildError(f"{shown(path)}: unknown format {', '.join(sorted(unknown))}")
+    return top, blocks
+
+
+def prose(path: str) -> str:
+    """A markdown file of prose, less any <!-- comments --> at its start."""
+    text = (ROOT / path).read_text(encoding="utf-8") if (ROOT / path).exists() else None
+    if text is None:
+        raise BuildError(f"{path}: file not found")
+    while text.lstrip().startswith("<!--"):
+        text = text.lstrip()
+        text = text[text.index("-->") + 3:].removeprefix("\n")
+    return text
+
+
+class Context:
+    """What every renderer may need: the resume's content, the build's
+    settings, and facts about the whole document."""
+
+    def __init__(self, top: dict, blocks: dict):
+        self.main = load(ROOT / "resume.toml")
+        self.jobs = []
+        for j in self.main["jobs"]:
+            job = load(ROOT / j)
+            job["id"] = Path(j).stem
+            self.jobs.append(job)
+        self.output = top["output"]
+        self.formats = top["formats"]
+        self.blocks = blocks
+        types = {b["type"] for b in blocks.values()}
+        # Dates and logos link to the work history only if the resume has one.
+        self.links = "work-history" in types
+        self.has_timeline = "timeline" in types
+
+    def content(self, key: str) -> dict:
+        return load(ROOT / self.main[key])
+
+
+def heading(block: dict, default_level: int = 2, pitched: bool = False) -> list[str]:
+    if not block.get("heading"):
+        return []
+    level = block.get("level", default_level)
+    return [f"{'#' * level} {block['heading']}{' {.pitched}' if pitched else ''}", ""]
+
+
+def r_masthead(block: dict, ctx: Context) -> list[str]:
+    contact = ctx.content("contact")
+    attrs = " ".join(f'{k}="{contact[k]}"' for k in ("name", "phone", "email", "website", "linkedin")
+                     if contact.get(k))
+    return [f"::: {{.masthead {attrs}}}", f"# {contact['name']}", "",
+            " · ".join(contact[k] for k in ("phone", "email", "linkedin", "website") if contact.get(k)),
+            ":::", ""]
+
+
+def r_text(block: dict, ctx: Context) -> list[str]:
+    return heading(block) + [prose(block["file"]), ""]
+
+
+def r_skill_groups(block: dict, ctx: Context) -> list[str]:
+    part = {"title": block.get("heading", ""), "level": block.get("level", 2),
+            "style": block.get("style"), "items": block.get("items"),
+            "columns": block.get("columns", 3)}
+    if block.get("pitch"):
+        part["pitch"] = prose(block["pitch"])
+    if block.get("groups"):
+        part["groups"] = ctx.content(block["content"])[block["groups"]]
+    return skill_blocks([part])
+
+
+def r_timeline(block: dict, ctx: Context) -> list[str]:
+    logos = load(ROOT / block["logos"]) if block.get("logos") else {}
+    out = heading(block) + timeline(ctx.jobs, ctx.links, logos)
+    if "word" in ctx.formats or "markdown" in ctx.formats:
+        picture = timeline_image(ctx.jobs, ctx.output, logos).relative_to(ROOT)
+        timeline_image(ctx.jobs, ctx.output, logos, narrow=True)  # a spare, not placed in the document
+        out += ["::: {.word-only}", f"![]({picture}){{width=6.5in}}", ":::", ""]
+    if "markdown" in ctx.formats and block.get("published_url"):
+        # The markdown version shows the published picture, by its web address.
+        out += ["::: {.markdown-only}", f"![{block.get('heading', '')}]({block['published_url']})", ":::", ""]
+    return out
+
+
+def narrow_tikz(block: dict, ctx: Context) -> str:
+    """The narrow timeline's drawing, for a column to hold."""
+    logos = load(ROOT / block["logos"]) if block.get("logos") else {}
+    return timeline_tikz_narrow(ctx.jobs, height=block.get("height", 8.33),
+                                label_w=block.get("logo_width", 1.5), link=ctx.links,
+                                mirror=block.get("mirror", False), logos=logos,
+                                shift=block.get("shift"), glow=block.get("glow"))
+
+
+def r_job_cards(block: dict, ctx: Context) -> list[str]:
+    """One card per job: who, when, my title, and the projects. Where the
+    timeline already shows the jobs (the PDF), the cards are left out; where
+    the work history carries them in text (Word and markdown), they are too."""
+    columns = block.get("columns", 1)
+    if columns not in (1, 2, 3, 4):
+        raise BuildError("job-cards columns must be 1 to 4")
+    hide = " .not-in-pdf" if ctx.has_timeline else ""
+    hide += " .not-in-plain" if ctx.links else ""
+    out = [f"::: {{.project-cards{hide} columns={columns}}}", ""]
+    for job in ctx.jobs:
+        projects = projects_of(job)
+        target = slug(job["company"])
+        dates = span(job["start"], job.get("end"))
+        if ctx.links:
+            dates = f"[{dates}](#{target})"
+        out += ["::: {.project-card .employer}",
+                f"**{job['company']}** [{dates}]{{.dates}}", ""]
+        if role(job):
+            out += [role(job), ""]
+        for project in projects:
+            line = project["name"]
+            if len(projects) > 1:
+                pdates = span(project["start"], project.get("end"))
+                if ctx.links:
+                    pdates = f"[{pdates}](#{slug(job['company'], project['name'])})"
+                line += f" [{pdates}]{{.dates}}"
+            out += [line, ""]
+        out += [":::", ""]
+    return out + [":::", ""]
+
+
+def r_work_history(block: dict, ctx: Context) -> list[str]:
+    out = heading(block)
+    for job in ctx.jobs:
+        out += employer_tab(job) + work_entry(job, block.get("show_responsibilities", True))
+    return out
+
+
+def r_personal_projects(block: dict, ctx: Context) -> list[str]:
+    personal = ctx.content("independent_work")
+    pitch = " ".join(prose(block["pitch"]).split()) if block.get("pitch") else ""
+    out = heading(block, pitched=bool(pitch))
+    if pitch:
+        out += [pitch, ""]
+    columns = block.get("columns", 1)
+    if columns not in (1, 2, 3, 4):
+        raise BuildError("personal-projects columns must be 1 to 4")
+    after = " .after-pitch" if pitch else ""
+    out += [f"::: {{.project-cards .not-in-plain{after} columns={columns}}}", ""]
+    word_rows, md_rows = [], []
+    for project in personal["projects"]:
+        # One word of the tagline, marked <link>like this</link>, links to
+        # the project's own page on the web.
+        tagline = project["tagline"]
+        if project.get("page"):
+            if "<link>" not in tagline:
+                print(f"warning: no <link> word in the tagline of {project['name']!r}", file=sys.stderr)
+            tagline = re.sub(r"<link>(.*?)</link>", lambda m: f"[{m.group(1)}]({project['page']})", tagline)
+        else:
+            tagline = re.sub(r"</?link>", "", tagline)
+        thumb = thumbnail(ROOT / project["image"]) if project.get("image") else None
+        image = f' image="{thumb}"' if thumb else ""
+        out += [f"::: {{.project-card{image}}}",
+                f"**{project['name']}**", "",
+                tagline, ":::", ""]
+        word_rows.append((thumb, project["name"], tagline))
+        # The markdown version shows the project page's own picture, by its web address.
+        image = Path(project.get("image", ""))
+        if project.get("page") and image.parent.name == "img":
+            md_rows.append((f"{project['page']}img/{image.name}", project["name"], tagline))
+        else:
+            md_rows.append((None, project["name"], tagline))
+    out += [":::", ""]
+    out += word_projects(word_rows)
+    out += ["::: {.markdown-only}", ""]
+    for url, name, text in md_rows:
+        if url:
+            # Raw HTML, because markdown has no way to size a picture.
+            out += ["```{=html}", f'<img src="{url}" alt="{name}" width="200">', "```", ""]
+        out += [f"**{name}**", "", text, ""]
+    return out + [":::", ""]
+
+
+def r_education(block: dict, ctx: Context) -> list[str]:
+    out = heading(block)
+    for entry in ctx.content("education")["education"]:
+        where = f", {entry['location']}" if entry.get("location") else ""
+        out.append(f"- **{entry['school']}**{where}: {entry['study']} ({entry['when']})")
+        for course in entry.get("courses", []):
+            out.append(f"  - {course}")
+    return out + [""]
+
+
+def r_columns(block: dict, ctx: Context) -> list[str]:
+    """Two columns, for the PDF: on the left, drawings (the narrow timeline),
+    hung from the top; on the right, ordinary blocks. `left_width` must match
+    what the left holds; `gutter` is the space between, both in inches."""
+    width, gutter = block["left_width"], block.get("gutter", 0.3)
+    left = []
+    for name in block.get("left", []):
+        child = ctx.blocks[name]
+        if child["type"] not in DRAWINGS:
+            raise BuildError(f"[{name}] is a {child['type']} block; the left column holds only "
+                             + ", ".join(sorted(DRAWINGS)))
+        left.append(DRAWINGS[child["type"]](child, ctx))
+    out = ["```{=latex}", f"\\vspace{{-4pt}}\\noindent\\begin{{minipage}}[t]{{{width}in}}",
+           f"\\makebox[{width}in][l]{{\\raisebox{{-\\height}}{{", "\n".join(left), "}}",
+           f"\\end{{minipage}}\\hspace{{{gutter}in}}\\begin{{minipage}}[t]{{\\dimexpr\\linewidth-{width + gutter}in\\relax}}\\setlength{{\\parskip}}{{5pt}}",
+           "```", ""]
+    for name in block.get("right", []):
+        out += render_block(name, ctx)
+    return out + ["```{=latex}", "\\end{minipage}", "```", ""]
+
+
+# Each block type: its renderer, and the options it takes besides `type` and
+# `new_page`, which every block takes.
+RENDERERS = {
+    "masthead": (r_masthead, set()),
+    "text": (r_text, {"heading", "level", "file"}),
+    "skill-groups": (r_skill_groups, {"heading", "level", "pitch", "style", "items", "columns",
+                                      "content", "groups", "check_backing"}),
+    "timeline": (r_timeline, {"heading", "logos", "published_url"}),
+    "timeline-narrow": (None, {"logos", "logo_width", "height", "mirror", "shift", "glow"}),
+    "job-cards": (r_job_cards, {"columns"}),
+    "work-history": (r_work_history, {"heading", "show_responsibilities"}),
+    "personal-projects": (r_personal_projects, {"heading", "pitch", "columns"}),
+    "education": (r_education, {"heading"}),
+    "columns": (r_columns, {"left", "right", "left_width", "gutter"}),
+}
+# Block types that draw a picture a column can hold, rather than markdown.
+DRAWINGS = {"timeline-narrow": narrow_tikz}
+REQUIRED = {"text": {"file"}, "columns": {"left_width"}}
+
+
+def check_blocks(blocks: dict) -> list[str]:
+    """Errors in the blocks' types and options, and the names of the blocks
+    that sit in the resume's main flow, in order: every block except those a
+    columns block places."""
+    placed: dict = {}
+    for name, block in blocks.items():
+        where = shown(block["_from"])
+        if block["type"] not in RENDERERS:
+            raise BuildError(f"{where}: [{name}] has unknown type {block['type']!r}")
+        allowed = RENDERERS[block["type"]][1] | {"type", "new_page", "_from"}
+        for option in block:
+            if option not in allowed:
+                raise BuildError(f"{where}: [{name}] has unknown option {option!r} for a {block['type']} block")
+        for option in REQUIRED.get(block["type"], ()):
+            if option not in block:
+                raise BuildError(f"{where}: [{name}] needs {option!r}")
+        if block.get("groups") and not block.get("content"):
+            raise BuildError(f"{where}: [{name}] names groups but no content file to take them from")
+        for side in ("left", "right"):
+            for child in block.get(side, []) if block["type"] == "columns" else []:
+                if child not in blocks:
+                    raise BuildError(f"{where}: [{name}] places [{child}], which no file defines")
+                if child in placed:
+                    raise BuildError(f"{where}: [{child}] is placed by both [{placed[child]}] and [{name}]")
+                placed[child] = name
+    for name, block in blocks.items():
+        if RENDERERS[block["type"]][0] is None and name not in placed:
+            raise BuildError(f"{shown(block['_from'])}: [{name}] is a {block['type']} block, "
+                             "which only a column can hold")
+    return [n for n in blocks if n not in placed]
+
+
+def render_block(name: str, ctx: Context) -> list[str]:
+    block = ctx.blocks[name]
+    out = ["```{=latex}", "\\clearpage", "```", ""] if block.get("new_page") else []
+    return out + RENDERERS[block["type"]][0](block, ctx)
+
+
+def render(build_file: Path) -> str:
+    top, blocks = load_build(build_file)
+    flow = check_blocks(blocks)
+    ctx = Context(top, blocks)
+    for skill in unbacked_skills(ctx):
+        print(f"warning: no job or project backs the skill {skill!r}", file=sys.stderr)
+    out: list[str] = []
+    for name in flow:
+        out += render_block(name, ctx)
     return "\n".join(out).rstrip() + "\n"
 
 
-def unbacked_skills(root: Path) -> list[str]:
-    """Skills in skills.toml that appear in no job, project, or education file."""
-    main = load(root / "resume.toml")
-    sources = [root / p for p in main["jobs"]]
-    sources += [root / main["independent_work"], root / main["education"]]
+def unbacked_skills(ctx: Context) -> list[str]:
+    """Skills shown by a skill-groups block that checks backing (the default)
+    and that appear in no job, project, or education file."""
+    sources = [ROOT / p for p in ctx.main["jobs"]]
+    sources += [ROOT / ctx.main["independent_work"], ROOT / ctx.main["education"]]
     text = "\n".join(p.read_text() for p in sources).lower()
-    skills = load(root / main["skills"])
     missing = []
-    for group in [g for part in skills["sections"] if part.get("check_backing", True)
-                  for g in part.get("groups", [])]:
-        for entry in group.get("current", []) + group.get("earlier", []):
-            # A parenthetical explains the entry; only the text before it is checked.
-            m = re.fullmatch(r"(.*?) \((.*)\)", entry)
-            terms = [m.group(1)] if m else [entry]
-            for skill in terms:
-                pattern = r"(?<![a-z])" + re.escape(skill.lower()) + r"(?![a-z])"
-                if not re.search(pattern, text) and entry not in missing:
-                    missing.append(entry)
+    for block in ctx.blocks.values():
+        if block["type"] != "skill-groups" or not block.get("groups") or not block.get("check_backing", True):
+            continue
+        for group in ctx.content(block["content"])[block["groups"]]:
+            for entry in group.get("current", []) + group.get("earlier", []):
+                # A parenthetical explains the entry; only the text before it is checked.
+                m = re.fullmatch(r"(.*?) \((.*)\)", entry)
+                terms = [m.group(1)] if m else [entry]
+                for skill in terms:
+                    pattern = r"(?<![a-z])" + re.escape(skill.lower()) + r"(?![a-z])"
+                    if not re.search(pattern, text) and entry not in missing:
+                        missing.append(entry)
     return missing
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    args = argv[1:]
+    describe = args[:1] == ["--describe"]
+    if describe:
+        args = args[1:]
+    if len(args) != 1:
         print(__doc__, file=sys.stderr)
         return 2
-    root = Path(__file__).resolve().parent.parent
     try:
-        for skill in unbacked_skills(root):
-            print(f"warning: no job or project backs the skill {skill!r}", file=sys.stderr)
-        sys.stdout.write(render(root, argv[1]))
+        if describe:
+            top, _ = load_build(Path(args[0]))
+            print(top["output"], *top["formats"])
+        else:
+            sys.stdout.write(render(Path(args[0])))
     except BuildError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

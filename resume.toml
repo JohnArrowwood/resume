@@ -1,8 +1,9 @@
-# The main file: what the resume contains, in order. Each version supplies its
-# own summary; everything else is the same in every version.
+# Where the resume's content is. What each resume shows, and how, is up to its
+# build file under by-role/.
 
 contact = "contact-info.toml"
-skills = "skills.toml"
+ai_principles = "ai-principles.toml"
+technical_skills = "technical-skills.toml"
 education = "education.toml"
 independent_work = "independent-work.toml"
 
@@ -23,8 +24,3 @@ jobs = [
   "jobs/dynamics-research-corporation.toml",
   "jobs/intel.toml",
 ]
-
-sections = ["contact", "summary", "skills", "jobs", "independent_work", "education"]
-jobs_view = "timeline"
-# The timeline as a picture on the web, for the markdown version to show.
-timeline_url = "https://www.arrowwood.org/resume/timeline.png"

@@ -1,0 +1,15 @@
+# Career at a Glance: the wide timeline on a page of its own, then the job
+# cards. The cards show only where the timeline is a picture and nothing else
+# in the resume lists the jobs in text.
+
+[timeline]
+type = "timeline"
+new_page = true
+heading = "Career at a Glance"
+logos = "by-role/common/timeline-logos.toml"
+# The markdown version shows the published picture, by its web address.
+published_url = "https://www.arrowwood.org/resume/timeline.png"
+
+[job-cards]
+type = "job-cards"
+columns = 1

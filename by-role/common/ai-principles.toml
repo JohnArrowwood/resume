@@ -1,0 +1,11 @@
+# The AI principles (ai-principles.toml), as a grid of cards under a pitch.
+
+[ai-principles]
+type = "skill-groups"
+heading = "AI-Assisted Work"
+pitch = "by-role/common/ai-principles-pitch.md"
+style = "ai"
+columns = 3
+content = "ai_principles"
+groups = "principles"
+check_backing = false

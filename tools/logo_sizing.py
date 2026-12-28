@@ -36,11 +36,16 @@ INKSCAPE = "http://www.inkscape.org/namespaces/inkscape"
 SODIPODI = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 
 
+TIMELINE_LOGOS = b.ROOT / "by-role" / "common" / "timeline-logos.toml"
+
+
 def logos() -> list[Path]:
-    """Every job's logo files (`logo`, and `logo_timeline` when it has one), in resume order."""
+    """Every job's logo, in resume order, then the logos the timelines show
+    in their place (by-role/common/timeline-logos.toml)."""
     main = b.load(b.ROOT / "resume.toml")
-    return [b.ROOT / job[key] for j in main["jobs"] for key in ("logo", "logo_timeline")
-            if (job := b.load(b.ROOT / j)).get(key)]
+    found = [b.ROOT / job["logo"] for j in main["jobs"] if (job := b.load(b.ROOT / j)).get("logo")]
+    swaps = b.load(TIMELINE_LOGOS) if TIMELINE_LOGOS.exists() else {}
+    return found + [b.ROOT / entry["logo"] for entry in swaps.values() if entry.get("logo")]
 
 
 def sizing_file(logo: Path) -> Path:

@@ -1,0 +1,30 @@
+# The technical skills (technical-skills.toml): a heading and pitch, then one
+# list per group.
+
+[technical-skills]
+type = "skill-groups"
+heading = "Technical Skills: Present and _Historical_"
+pitch = "by-role/common/technical-skills-pitch.md"
+check_backing = false
+
+[development]
+type = "skill-groups"
+heading = "Development"
+level = 3
+style = "skills"
+items = "inline"
+columns = 4
+content = "technical_skills"
+groups = "development"
+check_backing = false
+
+[testing]
+type = "skill-groups"
+heading = "Testing"
+level = 3
+style = "skills"
+items = "inline"
+columns = 3
+content = "technical_skills"
+groups = "testing"
+check_backing = false

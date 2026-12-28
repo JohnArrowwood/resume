@@ -1,0 +1,14 @@
+# What gets sent to labs working toward AGI: the abbreviated resume.
+
+output = "john-arrowwood-resume-ai-labs"
+formats = ["markdown", "word", "pdf"]
+include = [
+  "by-role/common/masthead.toml",
+  "by-role/ai-labs/notice.toml",
+  "by-role/ai-labs/summary.toml",
+  "by-role/common/ai-principles.toml",
+  "by-role/common/technical-skills.toml",
+  "by-role/common/career.toml",
+  "by-role/common/personal-projects.toml",
+  "by-role/common/education.toml",
+]
