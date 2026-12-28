@@ -1,0 +1,42 @@
+company = "RuleSpace"
+logo = "logo/rulespace.png"
+company_summary = "Maker of web content filtering software for ISPs and employers."
+industry = "Internet content filtering"
+engagement = "employee"
+office = "Portland, OR"
+start = "1998-12"
+end = "1999-08"
+titles = [
+  "QA / Automation",
+]
+accomplishments = [
+  "Created a **web crawler** to generate load and find content to classify.",
+  "Built a web-based interface for manual page classification (supervised **training data**).",
+  "Planned and implemented an isolated **test network** for performance evaluations.",
+  "Introduced **VMware** into the testing process.",
+  "Introduced the idea of **multi-token features** to the product.",
+]
+technologies = [
+  "Perl",
+  "Shell scripts",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "VMware",
+]
+skills = [
+  "Performance testing",
+  "Isolated test environments",
+  "Load generation",
+  "Machine learning training data collection",
+  "Tool-building to cut manual effort",
+  "Virtualized test environments",
+]
+
+[[projects]]
+name = "Contexion"
+start = "1998-12"
+end = "1999-08"
+summary = "A filtering web proxy built on neural network classifiers, not URL blacklists or keyword filters."
+responsibilities_distilled = "Manual and automated testing."
+links = []

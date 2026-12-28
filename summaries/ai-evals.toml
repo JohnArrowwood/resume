@@ -1,0 +1,22 @@
+# The summary for AI evaluation roles.
+# Written by John. Not finished.
+#
+# Open points:
+# - The ending: what the reader should feel at the end.
+
+summary_full = """
+30 years spent evaluating the _original_ intelligent agents: **humans**
+
+- Asking the right questions.
+- Highlighting the gap between the ask and the need.
+- Defining a rubric for evaluating correctness and completion.
+- Building tools to facilitate this evaluation.
+- Sampling to predict capabilities.
+- Feeding back lessons learned --- **kaizen**.
+
+Applied to humans, we call that _quality assurance_, _automation_, _interviewing_, etc.
+
+Applied to models, we call it _evaluation_, _harnesses_, _benchmarking_, and the like.
+
+But, as Shakespeare said: "What's in a name?"
+"""

@@ -1,0 +1,50 @@
+company = "Merant"
+logo = "logo/merant.png"
+company_summary = "Maker of software development lifecycle tools."
+industry = "Software development tools"
+engagement = "employee"
+office = "Hillsboro, OR"
+start = "1999-08"
+end = "2003-01"
+titles = [
+  "QA / Automation",
+]
+accomplishments = [
+  "Led the effort to design and implement a **test automation** strategy.",
+  "Rejected FIT in favor of an internal **DSL** for power and flexibility.",
+  "_Years later, rejected **Cucumber** for the same reason._",
+  "Built a **synchronization** library to enable readable, reliable test automation.",
+  "Introduced **idempotent** VMware images into the test and development environments.",
+  "Assisted with **cross-browser** web interface and CSS issues.",
+]
+technologies = [
+  "WinRunner",
+  "LoadRunner",
+  "TestDirector",
+  "PVCS Tracker",
+  "PVCS Dimensions",
+  "PVCS Version Manager",
+  "VMware",
+  "SQL Server",
+  "Visual Studio",
+  "HTML",
+  "CSS",
+]
+skills = [
+  "Test automation strategy",
+  "Reusable automation function libraries",
+  "Maintainable automation design instead of record-and-playback",
+  "Clean, reproducible test environments",
+  "Load testing",
+  "Test synchronization",
+  "Multi-platform testing",
+  "Cross-browser web troubleshooting",
+]
+
+[[projects]]
+name = "PVCS Tracker, Version Manager, and Dimensions"
+start = "1999-08"
+end = "2003-01"
+summary = "The one-time Polytron line of SDLC tools."
+responsibilities_distilled = "Manual and automated testing."
+links = []

@@ -1,0 +1,39 @@
+company = "Kronos"
+logo = "logo/kronos.png"
+timeline_shift_x = 0  # timeline: nudge the logo by hand (inches; right and up are positive)
+timeline_shift_y = 0.075
+company_summary = "Workforce management software, including time, attendance, and scheduling."
+industry = "Workforce management software"
+engagement = "contractor"
+office = "Beaverton, OR"
+start = "2008-01"
+end = "2008-06"
+titles = [
+  "Quality Assurance Engineer",
+]
+accomplishments = [
+  "Performed detailed **functional** and **performance** testing of the data encryption repository.",
+  "Identified bottlenecks and **proposed a fix** via an alternate implementation.",
+]
+technologies = [
+  "JMeter",
+  "SilkTest",
+  "Selenium",
+  "SQL Server",
+  "T-SQL",
+]
+skills = [
+  "Security feature testing",
+  "Database correctness testing",
+  "Performance testing and bottleneck analysis",
+  "Test data generation",
+  "Agile / Scrum",
+]
+
+[[projects]]
+name = "Kronos Workforce Acquisition (formerly Unicru)"
+summary = "Hiring software that screened job applicants with scientific assessments, used by major retailers."
+responsibilities_distilled = "Scrum team member and QA lead on a Windows Authentication and data encryption upgrade."
+start = "2008-01"
+end = "2008-06"
+links = []

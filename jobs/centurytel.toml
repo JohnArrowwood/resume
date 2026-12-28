@@ -1,0 +1,40 @@
+company = "CenturyTel"
+logo = "logo/centurytel.png"
+company_summary = "Telephone company providing local and long distance service, primarily in rural markets."
+industry = "Telecommunications"
+engagement = "contractor"
+work_style = "alternated two weeks in Monroe, LA and Tualatin, OR"
+office = "Monroe, LA"
+start = "2003-01"
+end = "2004-12"
+titles = [
+  "QA / Automation",
+]
+accomplishments = [
+  "Took over for a team that after two years still took _two weeks_ to complete a regression pass.",
+  "Created a simple but powerful **Test DSL** that enabled SMEs to contribute tests.",
+  "Enabled coding for unexpected dialogs through **annotated screenshots** on failures.",
+  "In six months, completely re-wrote the test suite to run **unattended** in under 4 hours.",
+  # "Gave parallel test efforts their own TestDirector project by pointing 90% of its Oracle tables at the original through synonyms, keeping only test execution results separate.",
+]
+technologies = [
+  "WinRunner",
+  "TestDirector",
+  "HTML",
+  "CSS",
+]
+skills = [
+  "Testing DSL design",
+  "Resilient, unattended test automation",
+  "Recovery from unexpected application states",
+  "Failure analysis tooling",
+  "Test management tool customization",
+]
+
+[[projects]]
+name = "Customer Service Agent Billing System Interface"
+summary = "How the agents would look up accounts and make plan changes on behalf of customers."
+start = "2003-01"
+end = "2004-12"
+responsibilities_distilled = "Test automation."
+links = []

@@ -1,0 +1,42 @@
+company = "Windstream Communications"
+logo = "logo/windstream.svg"
+timeline_shift_x = 0  # timeline: nudge the logo by hand (inches; right and up are positive)
+timeline_shift_y = 0
+company_summary = "Telephone company providing local and long distance service."
+industry = "Telecommunications"
+engagement = "contractor"
+office = "Tualatin, OR"
+start = "2006-04"
+end = "2007-03"
+titles = [
+  "Technical lead for support and maintenance",
+]
+accomplishments = [
+  "Led several small to mid-sized enhancement projects.",
+  "Existing processes were largely manual; automated them.",
+#  "Created a **time-reporting** system to streamline the team's reporting",
+]
+technologies = [
+  "Perl",
+  "Shell scripts",
+  "HTML",
+  "CSS",
+  "PHP",
+  "MySQL",
+  "Informix",
+  "JavaScript",
+]
+skills = [
+  "Legacy application support",
+  "Process automation",
+  "Tool-building to cut manual effort",
+  "Small project leadership",
+]
+
+[[projects]]
+name = "Technician dispatch system"
+start = "2006-04"
+end = "2007-03"
+summary = "The tools used for probing the network and dispatching technicians on failure."
+responsibilities_distilled = "Legacy application support"
+links = []

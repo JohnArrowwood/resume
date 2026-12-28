@@ -1,0 +1,198 @@
+# Personal work, outside any employer. Same project shape as the job files.
+
+columns = 1
+
+# Practices that apply to every personal project below.
+practices = ["Detailed requirements for all AI-written code"]
+# A project's tagline is its one line in the table; its summary is what the
+# full resume prints; the rest supports the
+# portfolio page.
+
+pitch = """Not all my experience comes from work history.  \
+I do lots of things in my spare time. \
+Here are a few of my current [passion projects](https://www.arrowwood.org/projects/index.html):"""
+
+[[projects]]
+name = "Interviewing Tools"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/interviewing-tools/img/interview-watercolor.png"
+page = "https://www.arrowwood.org/projects/interviewing-tools/"
+tagline = "Techniques and supporting tools for evaluating <link>competency</link>."
+# From ~/src/sdet-interview-puzzles: the first exercises date from September
+# 2017 (Disney); the login and PicWits exercises from October-November 2024
+# (FINRA). Published to ~/www/puzzles on arrowwood.org by publish.sh.
+start = "2017-09"
+# Last file change: the login exercise, 2024-11-18.
+end = "2024-11"
+summary = "Hands-on exercises for <link>interviewing</link> test engineers, which I used when interviewing candidates at Disney and again at FINRA."
+skills = [
+  "Technical interviewing",
+  "Exercise design",
+]
+technologies = ["JavaScript", "HTML", "CSS"]
+accomplishments = [
+  "A sample login with deliberately planted flaws, across sign-in, registration, password reset, MFA, and OIDC pages; the candidate explores it and finds as many as they can",
+  "Coding exercises: implement to a user story and acceptance criteria while designing your own test matrix, scored on how many of the exercise's generated test cases you find; almost nobody finds them all, so they reward test-first thinking",
+  "A design exercise built around the game PicWits: if you were asked to build this, where would you start, and what would you ask first?",
+]
+
+[[projects]]
+name = "Test Matrix Generator"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/design-language/img/napkin-floorplan-watercolor.png"
+page = "https://www.arrowwood.org/projects/design-language/"
+tagline = "A <link>DSL</link> for modeling software and producing thorough test matrices."
+# JavaScript original 2017; Java port at FINRA (FIP); Python version 2025.
+# Where it is going: ~/src/arrowwood-tech-holdings/testing-dsl-playground
+# (ideas from 2019-06, first language reference 2025-02), design-language
+# (2025-10), system-modeling (2026-10) and system-modeling-static (Rust parser
+# built with LALRPOP, 2026-10).
+start = "2017"
+summary = "A tool for defining a test matrix in code and generating the test cases it implies. It is growing into a declarative language for modeling a system's business logic, from objectives and requirements down to test cases, so a tool can walk every path through a design to find gaps in the requirements and the design, and generate the test matrix from it."
+skills = [
+  "Test generation",
+  "Test design",
+  "Language design",
+]
+technologies = ["JavaScript", "Python", "Rust", "LALRPOP"]
+accomplishments = [
+  "Every variable is a finite set of equivalence classes, and constraints mark which combinations are invalid, so enumerating the paths through a model yields its test cases",
+  "Traces each test matrix up to the requirement it verifies",
+  "A parser for the language, written by AI in Rust to my requirements, in progress",
+]
+
+[[projects]]
+name = "Rubber Duck"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/rubber-duck/img/duck-books-watercolor.png"
+page = "https://www.arrowwood.org/projects/rubber-duck/"
+tagline = "MCP for the classic problem solving technique, with a twist: the <link>duck</link> talks back!"
+start = "2026-10"
+summary = "An MCP server an AI agent consults when it gets stuck: it states its goal, what it has tried, and what is blocking it, and gets advice from an independent AI with a fresh perspective. Every time an agent has used it, the result has been better."
+skills = [
+  "MCP server development",
+  "AI agent tooling",
+]
+technologies = ["Rust", "Model Context Protocol (MCP)", "Agent Client Protocol (ACP)"]
+accomplishments = []
+
+[[projects]]
+name = "Agent Coding Standards"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/quality-enforcement/img/diamond-watercolor.png"
+page = "https://www.arrowwood.org/projects/quality-enforcement/"
+tagline = "An enforced <link>definition of done</link> for most (ideally all) AI-generated artifacts." 
+# From ~/src/arrowwood-tech-holdings/coding-standards (first commit
+# 2026-10-17): common/coding-standards/*.md with a post-save hook, plus
+# rubrics, schemas, and verify scripts for document types. Per-language
+# verify scripts for code are planned (empty folders as of 2026-11-15). The
+# project quality gate: see ~/src/arrowwood-tech-holdings/rubber-duck/quality-gate.sh
+# for one example (2026-10); the checks that make sense on a freshly saved file are to
+# move into the save hook. Built because
+# the autonomous workflow did not always make good coding decisions.
+start = "2026-10"
+summary = "An AI agent that delivers working features does not always make good coding decisions, so I wrote coding standards for it and enforce them twice. A hook makes the agent check each source file against the standards as it saves it and fix any violation before going further. A quality gate then checks the whole project: formatting, linting with warnings treated as errors, cognitive complexity of 7 or less, no comments or TODOs, clean documentation, no unused dependencies or orphaned files, security advisories and licenses, logic-free entry points, and 100% line, function, and region coverage; a release candidate must also pass mutation testing with no surviving mutants. I am moving the checks that make sense on a single file into the save hook, so problems are caught the moment the code is written."
+skills = [
+  "Coding standards",
+  "Mutation testing",
+  "Property-based testing",
+  "Quality gates for AI-written code",
+  "Coding standards and quality gates for AI-written code",
+  "Rubrics that name the AI failure modes they defend against",
+]
+technologies = ["Bash", "kiro-cli"]
+accomplishments = [
+  "A post-save hook makes the agent re-read the standards and fix its file before continuing",
+  "A project quality gate fails the build on any violation, including any surviving mutant in a release candidate",
+  "Rubrics, schemas, and verify scripts apply the same kind of gate to the documents an agent writes: decisions, Q&A records, prompts, workflows, and markdown",
+]
+
+[[projects]]
+name = "Rich AI Personas"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/persona-factory/img/group-watercolor.png"
+page = "https://www.arrowwood.org/projects/persona-factory/"
+tagline = "Techniques for building <link>personas</link> that change how a model reasons, not just its vocabulary."
+start = "2024-12"
+summary = "Experimented extensively to learn what a persona can and cannot change in a model's behavior, and developed, and continue to refine, several techniques for building personas that materially shape how a model reasons and speaks, instead of dressing generic AI output in a role's jargon."
+skills = [
+  "Persona design",
+  "Prompt engineering",
+  "LLM behavior experimentation",
+]
+technologies = ["Python", "Bash", "kiro-cli", "Agent skills (SKILL.md)"]
+accomplishments = [
+  "Uses personas as independent reviewers in AI quality control and as authors of realistic synthetic documents",
+  "The resulting personas have a distinctly different voice, far more pleasant to talk to, and change what the model notices and thinks to ask, not just how it sounds",
+]
+# Portfolio example, not for the resume: asked to elicit requirements, the
+# default model asks "what do you want to build?" and expects them fully baked;
+# the business-analyst persona, Sofia Morales, hunts for the real need behind a
+# stated requirement and plays it back until it is confirmed.
+
+[[projects]]
+name = "Quality Control (Zero Trust)"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/zero-trust/img/skeptical-watercolor-shoulders.png"
+page = "https://www.arrowwood.org/projects/zero-trust/"
+tagline = "No single AI inference is trusted; trust is <link>earned</link> through a converging editor loop."
+start = "2025-10"
+summary = "A principle for working with AI: no single inference is authoritative, neither the generator nor the evaluator, and nothing is accepted without consensus. It carries John's long-held testing principle, assume fallibility, over to AI."
+skills = [
+  "AI quality control",
+  "Multi-perspective AI validation",
+  "Autonomous AI workflows",
+]
+technologies = ["Python", "Rust", "Agent skills (SKILL.md)"]
+accomplishments = [
+  "Implemented it in ai-cli as independent quality control on AI inferences; a single autonomous bulk-inference script built on ai-cli ran for about six months, with all of its roughly 54,000 inferences checked by consensus",
+  "Implemented it as a skill and as a DAG-based process",
+  "Built hooks that force an AI coding agent to quality-check each file as it writes it",
+]
+
+[[projects]]
+name = "Autonomous Development"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/autonomous-development/img/robot-laptop-watercolor.png"
+page = "https://www.arrowwood.org/projects/autonomous-development/"
+tagline = "My own take on spec-driven development / Ralph Loops.  The full <link>SDLC</link> starting with requirements gathering."
+# Built independently, without knowing of the Ralph loop (published July 2025,
+# viral at the end of 2025). From ~/src/arrowwood-tech-holdings/q-cli-workflows
+# (first commit 2025-10-21) and autonomous-work.sh. Ongoing; John may switch to
+# someone else's if one proves reliable enough.
+start = "2025-10"
+summary = "A shift-left workflow that lets an AI agent build software unattended: it works from structured requirements, a design, and a dependency-aware backlog, plans each story and has the plan reviewed before writing code, keeps the tests green, sends finished work through quality control, and stops to ask a human when it reaches a question it should not answer alone. When I write the acceptance criteria explicitly, in Given/When/Then form, it delivers working features: an agent that knows exactly how its work will be judged, with tests that assert the outcomes, does quality work. I built it in late 2025 without knowing others were starting to run agents in loops, and I am still improving it."
+skills = [
+  "Autonomous AI workflows",
+  "Shift-left AI development",
+  "Human-in-the-loop escalation",
+  "Acceptance criteria (Given/When/Then)",
+  "Requirements traceability",
+]
+technologies = ["Bash", "Amazon Q CLI", "kiro-cli"]
+accomplishments = [
+  "Picks the next unblocked story from a backlog that tracks status and dependencies",
+  "Plans each story, quality-checks the plan, executes it, verifies it, and commits",
+  "Forces failing tests to be fixed before new work starts",
+  "Halts and writes out its open questions when it needs human input",
+  "Delivers working features when given explicit Given/When/Then acceptance criteria",
+]
+
+
+[[projects]]
+name = "Natural Cognition Model"
+image = "../arrowwood-tech-holdings/arrowwood.org/site/projects/ncm/img/brain-watercolor.png"
+page = "https://www.arrowwood.org/projects/ncm/"
+tagline = "A <link>theory</link> of how neurons and brain structures give rise to cognition and consciousness."
+start = "1985"
+summary = "The Natural Cognition Model is a theory that bridges the gap between how neurons and brain structures operate and the subjective experience of cognition and consciousness. You can't read it yet, but you can question it: the Proxy Evaluator is an AI that answers questions about the model without revealing it."
+skills = [
+  "Information firewall design",
+  "AI guardrails",
+  "Prompt engineering",
+  "Adversarial (jailbreak) resistance",
+]
+technologies = ["ChatGPT Custom GPTs"]
+accomplishments = [
+  "Built the Proxy Evaluator, an information firewall, in July 2025 so the model could be shared with AI labs without giving it away",
+  "Answers come from a vetted public FAQ; the protected model details are read only on explicit request, after which the conversation is ended so nothing can leak in later turns",
+  "Escalates attempts to get around its guardrails from notice, to warning, to final warning, to ending the conversation",
+  "Challenged an outside tester to break it; he could not, and saw in it a way to change how startups raise funding, which led to generalizing the approach",
+]
+# The resume links to the NCM page, which links to the evaluator; only the
+# page's link to the evaluator changes when the evaluator moves.
+
+

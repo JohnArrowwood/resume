@@ -1,0 +1,5 @@
+# The full resume for SDET and test automation roles.
+summary = "sdet"
+detail = "full"
+formats = ["markdown", "word", "pdf"]
+show_responsibilities = false

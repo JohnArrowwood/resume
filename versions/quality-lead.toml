@@ -1,0 +1,5 @@
+# Full resume for the quality-lead roles.
+summary = "quality-lead"
+detail = "full"
+formats = ["markdown", "word", "pdf"]
+show_responsibilities = false

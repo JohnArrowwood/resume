@@ -1,0 +1,47 @@
+company = "Cigna"
+logo = "logo/cigna.png"
+company_summary = "Health insurance provider."
+industry = "Health insurance"
+engagement = "contractor"
+work_style = "in-office, remote from August 2015"
+office = "Portland, OR"
+start = "2014-04"
+end = "2015-10"
+titles = [
+  "Software Quality and Performance Engineer",
+]
+accomplishments = [
+  "Separately **modeled** a dozen partner clients' traffic; combined them for what-if testing.",
+  "Made performance tests runnable by developers, in **any environment**, with one switch.",
+  "Exposed login performance **bottlenecks** that had to be fixed.",
+  "Programmatic test matrix **generation**.",
+#  "Simplified and streamlined Grafana management with a pair of parameterized scripted dashboards",
+]
+technologies = [
+  "Scala",
+  "Gatling",
+  "Graphite",
+  "Grafana",
+  "JavaScript",
+  "Mocha",
+  "MongoDB",
+  "Jira",
+]
+skills = [
+  "Performance testing",
+  "Load modeling",
+  "Performance monitoring and reporting",
+  "Environment-agnostic test design",
+  "Test generation",
+  "API testing",
+]
+
+[[projects]]
+name = "developer.cigna.com"
+start = "2014-04"
+end = "2015-10"
+summary = "Cigna's Health API, giving partner apps real-time access to customer health data."
+responsibilities_distilled = "Functional and load testing, performance tracking and reporting, and regression testing."
+links = [
+  "https://web.archive.org/web/20140419082011/https://developer.cigna.com/home/pages/home",
+]

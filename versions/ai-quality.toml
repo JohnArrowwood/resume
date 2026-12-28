@@ -1,0 +1,5 @@
+# Full resume for the ai-quality roles.
+summary = "ai-quality"
+detail = "full"
+formats = ["markdown", "word", "pdf"]
+show_responsibilities = false

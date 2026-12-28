@@ -1,0 +1,41 @@
+company = "TransUnion"
+logo = "logo/transunion.png"
+timeline_glow = 0.04  # timeline: a white halo this far around the logo, so it stands out from the waveform (inches)
+company_summary = "Consumer credit reporting agency."
+industry = "Credit reporting"
+engagement = "contractor"
+office = "Beaverton, OR"
+start = "2007-04"
+end = "2007-12"
+titles = [
+  "QA Lead",
+]
+accomplishments = [
+  "Used **equivalence classes** and minimum sample set filtering to curate a test data set.",
+  "Reduced >365M records to the **0.25%** that were not functionally **redundant**.",
+  "Employed **differential testing** to validate an otherwise untestable algorithm.",
+#  "Validated a phonetic name-matching algorithm of dozens of ordered regular expressions by writing a competing implementation and comparing outputs, focusing manual testing where they differed; found bugs in both implementations",
+#  "Created Perl scripts and modules to validate the data transformation that seeded the lookup database",
+#  "Automated the customer lookup process, allowing parallel transactions, load generation, and a rapid sweep through the database for accuracy assessment and reporting",
+]
+technologies = [
+  "Perl",
+]
+skills = [
+  "Equivalence class filtering",
+  "Sticky notes on the wall",
+  "Programmatic analysis of large data sets",
+  "Pairwise test data selection",
+  "Testing against a competing implementation",
+  "Data transformation validation",
+  "Load generation",
+  "Agile / Scrum",
+]
+
+[[projects]]
+name = "Customer identity verification system"
+summary = "A service that finds people given incomplete or even inaccurate data."
+responsibilities_distilled = "Scrum team member and QA lead."
+start = "2007-04"
+end = "2007-12"
+links = []

@@ -1,0 +1,41 @@
+company = "Comcast"
+company_summary = "Cable, internet, and telephone provider."
+logo = "logo/comcast.svg"
+industry = "Telecommunications"
+engagement = "contractor"
+work_style = "on-site first six months, full-time remote after"
+office = "West Chester, PA"
+start = "2010-03"
+end = "2014-03"
+titles = [
+  "Automation Engineer",
+]
+accomplishments = [
+  "Took ownership of 500 GB/day of logs: rotation, **analysis**, and archival.",
+  "**Built** the log search and account viewer the team used every day.",
+  "Derived adaptive-band **outlier detection** from first principles to alert on IVR anomalies.",
+  "Isolated a **thread-safety** issue that had been plaguing production for weeks.",
+]
+technologies = [
+  "Perl",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "JMeter",
+]
+skills = [
+  "Log management at scale",
+  "Data analysis and reporting",
+  "Support tooling",
+  "Performance testing",
+  "Thread-safety defect isolation",
+  "Tool-building to cut manual effort",
+]
+
+[[projects]]
+name = "1-800-COMCAST"
+start = "2010-03"
+end = "2014-03"
+summary = "The Interactive Voice Response (IVR) system for customer service."
+responsibilities_distilled = "Problem-solver for the IVR team, starting with call-flow visualization."
+links = []

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1600" height="600" viewBox="0 0 1600 600">
+  <g id="guides" inkscape:label="guides" inkscape:groupmode="layer" sodipodi:insensitive="true">
+    <line x1="0" y1="275.0" x2="1600.0" y2="275.0" stroke="green" stroke-width="0.75"/>
+    <line x1="0" y1="325.0" x2="1600.0" y2="325.0" stroke="red" stroke-width="0.75"/>
+    <line x1="0" y1="300.0" x2="1600.0" y2="300.0" stroke="blue" stroke-width="0.75" stroke-dasharray="6,4"/>
+  </g>
+  <g id="logo-layer" inkscape:label="logo" inkscape:groupmode="layer">
+    <image id="logo" x="470.1" y="250.0" width="659.8" height="100.0" preserveAspectRatio="none" xlink:href="disney-horizontal.png"/>
+  </g>
+</svg>

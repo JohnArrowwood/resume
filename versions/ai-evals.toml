@@ -1,0 +1,6 @@
+# Full resume for AI evaluation roles, with the narrow timeline beside the summary on page 1.
+summary = "ai-evals"
+detail = "full"
+formats = ["pdf"]
+layout = "glance"
+show_responsibilities = false

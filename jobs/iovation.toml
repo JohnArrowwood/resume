@@ -1,0 +1,62 @@
+company = "Iovation"
+logo = "logo/iovation.png"
+company_summary = "Online fraud-prevention company."
+industry = "Online fraud prevention"
+engagement = "contractor"
+office = "Portland, OR"
+start = "2004-12"
+end = "2006-04"
+titles = [
+  "Oracle Data Migration (ETL)",
+  "QA / Automation",
+]
+accomplishments = [
+  "Test matrix **generation**: code that identified and implemented test automation.",
+  "Instituted **Page Object Model** for UI automation---before it was popular.",
+  "Colorized, collapsible HTML test results to aid in test suite maintenance.",
+  "**Load/Stress** testing using custom code (no paid tools available at this client).",
+  "SVG-based **visualization** of network graph segments---before there were libraries for it.",
+#  "Built an autonomous blackjack player into the client, playing basic strategy with a doubling bet that reset on a win or at the table maximum, so the client could run unattended for hours",
+]
+technologies = [
+  "SilkTest",
+  "Perl",
+  "WWW::Mechanize",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "SVG",
+  "PL/SQL",
+  "MySQL",
+  "Oracle",
+]
+skills = [
+  "Test generation",
+  "Object-oriented test abstraction",
+  "Human-readable test logging",
+  "Load testing",
+  "Code coverage analysis",
+  "Data visualization",
+  "Data clustering algorithms",
+  "Tool-building to cut manual effort",
+  "Data migration (ETL)",
+  "Data validation",
+]
+
+[[projects]]
+name = "Ultimate Bet"
+role = "Oracle Data Migration (ETL)"
+start = "2004-12"
+end = "2005-07"
+summary = "Migration of an online poker platform's data from MySQL to Oracle."
+responsibilities_distilled = "Assist with and test the data migration."
+links = []
+
+[[projects]]
+name = "Administration interface test automation"
+role = "QA / Automation"
+start = "2005-07"
+end = "2006-04"
+summary = "The web-based administration interface of an online gaming platform."
+responsibilities_distilled = "Led the automation of smoke and functional testing."
+links = []

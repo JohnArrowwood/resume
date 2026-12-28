@@ -1,0 +1,59 @@
+company = "The Walt Disney Company"
+logo = "logo/disney-horizontal.png"
+logo_timeline = "logo/disney.png"  # the stacked logo, for the timelines
+company_summary = "Global entertainment company."
+industry = "Entertainment"
+engagement = "contractor → contract employee"
+work_style = "remote 2x/week"
+office = "Celebration, FL"
+start = "2015-11"
+end = "2019-07"
+titles = [
+  "Software Development Engineer in Test (SDET)",
+]
+accomplishments = [
+  "Developed test data standards that balanced pure **randomness** with human **usability**.",
+  "Developed standardized test definitions as Java Interfaces for **coverage** enforcement.",
+  "Used test matrix **generation** to produce a ~2,500 test suite for a single new feature.",
+  "Used code generation to scaffold **~8,800** test cases across ~30 REST endpoints.",
+  "Supervised an **outsource** team implementing the tests.",
+  "Made known-bug tests quietly **skip**, then fail the moment the behavior changed.",
+#  "Tagged test cases (smoke, acceptance, regression, broken, cleanup, and more) so different subsets could run at build, deployment, and release time",
+#  "Prototyped a tool for reusable test case definitions using Node, Angular, and MySQL, integrated with MyID (the federated SSO service)",
+]
+technologies = [
+  "Postman",
+  "Java",
+  "Scala",
+  "TestNG",
+  "Jersey",
+  "AssertJ",
+  "Node",
+  "Angular",
+  "MySQL",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Jira",
+  "Confluence",
+  "TestRails",
+]
+skills = [
+  "API test automation",
+  "Test generation",
+  "Human-friendly random test data",
+  "Test suite tagging and segmentation",
+  "Compiler-enforced standard tests",
+  "Defect tracking in automation",
+  "Test data cleanup",
+  "Outsourced team supervision",
+  "Architectural influence",
+]
+
+[[projects]]
+name = "Keystone authorization service"
+start = "2015-11"
+end = "2019-07"
+summary = "Disney's central authorization management service, built by the Identity and Access Management team."
+responsibilities_distilled = "All aspects of release quality, focused on system test automation."
+links = []

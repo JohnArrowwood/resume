@@ -1,0 +1,48 @@
+company = "Dynamics Research Corporation"
+logo = "logo/drc.png"
+timeline_shift_x = 0.375  # timeline: nudge the logo by hand (inches; right and up are positive)
+timeline_shift_y = -0.075
+company_summary = "Systems engineering firm, mostly defense work."
+industry = "Telecommunications"
+engagement = "contractor → employee"
+office = "Beaverton, OR"
+start = "1997-08"
+end = "1998-11"
+titles = [
+  "Quality Assurance / Build Automation",
+]
+accomplishments = [
+  "Built home-grown **build automation** to parallelize builds across supported platforms.",
+  "Included combined, colorized HTML build reports.",
+  "Found---and proved through Visual Basic **UI automation**---a memory leak.",
+]
+technologies = [
+#  "Windows NT",
+#  "HP-UX",
+#  "Solaris",
+  "Perl",
+  "Batch files",
+  "Shell scripts",
+  "Visual Basic",
+  "ClearDDTS",
+  "make",
+  "HTML",
+  "CSS",
+  "JavaScript",
+]
+skills = [
+  "Reliable, repeatable build automation",
+  "Parallel cross-platform builds",
+  "Automated build reporting",
+  "Build validation",
+  "Reproducing intermittent defects",
+]
+
+[[projects]]
+name = "Sleuth and Integrity+"
+start = "1997-08"
+end = "1998-11"
+summary = "Telephone fraud detection for calling card, credit card, and direct-dialed long-distance calls."
+responsibilities_distilled = "Build automation and cross-platform validation of the products' shared middleware library."
+team = "One of three on the cross-platform library, within a larger project"
+links = []

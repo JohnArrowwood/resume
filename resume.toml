@@ -1,0 +1,30 @@
+# The main file: what the resume contains, in order. Each version supplies its
+# own summary; everything else is the same in every version.
+
+contact = "contact-info.toml"
+skills = "skills.toml"
+education = "education.toml"
+independent_work = "independent-work.toml"
+
+# Most recent first.
+jobs = [
+  "jobs/finra.toml",
+  "jobs/disney.toml",
+  "jobs/cigna.toml",
+  "jobs/comcast.toml",
+  "jobs/regence.toml",
+  "jobs/kronos.toml",
+  "jobs/transunion.toml",
+  "jobs/windstream.toml",
+  "jobs/iovation.toml",
+  "jobs/centurytel.toml",
+  "jobs/merant.toml",
+  "jobs/rulespace.toml",
+  "jobs/dynamics-research-corporation.toml",
+  "jobs/intel.toml",
+]
+
+sections = ["contact", "summary", "skills", "jobs", "independent_work", "education"]
+jobs_view = "timeline"
+# The timeline as a picture on the web, for the markdown version to show.
+timeline_url = "https://www.arrowwood.org/resume/timeline.png"

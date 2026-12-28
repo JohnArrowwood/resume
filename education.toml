@@ -1,0 +1,60 @@
+# From the 2019 resume; nothing added since.
+
+[[education]]
+when = "current"
+school = "AI-assisted Research"
+study = "Anything and everything that interests me"
+courses = [
+  "Neurons and brain structures",
+  "Language patterns",
+  "Large Language Models",
+  "Context Management",
+  "Ontologies",
+]
+
+[[education]]
+when = "before 2019"
+school = "Coursera"
+study = "Continuing education"
+courses = [
+  "Functional Programming Principles in Scala (École Polytechnique Fédérale de Lausanne)",
+  "Functional Program Design in Scala (École Polytechnique Fédérale de Lausanne)",
+  "Machine Learning (Stanford University)",
+  "Machine Learning Specialization (University of Washington)",
+]
+
+[[education]]
+when = "2009"
+school = "ASPE / Winnow Management"
+location = "Portland, OR"
+study = "ScrumMaster Certification"
+
+[[education]]
+when = "2002"
+school = "Portland Community College"
+location = "Beaverton, OR"
+study = "Beginning and Advanced Java Programming"
+
+[[education]]
+when = "2001"
+school = "Learning Tree International"
+location = "Los Angeles, CA"
+study = "XML"
+
+[[education]]
+when = "2000"
+school = "Learning Tree International"
+location = "Beaverton, OR"
+study = "UML Diagramming"
+
+[[education]]
+when = "1990-1991"
+school = "Chemeketa Community College"
+location = "Salem, OR"
+study = "C Programming"
+
+[[education]]
+when = "1986-1989"
+school = "Wasilla High School"
+location = "Wasilla, AK"
+study = "Computer Science (three years)"

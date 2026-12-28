@@ -1,0 +1,63 @@
+company = "Regence BlueCross BlueShield"
+company_summary = "Health insurer serving the Pacific Northwest."
+logo = "logo/regence-bcbs.png"
+industry = "Health insurance"
+engagement = "contractor"
+office = "Portland, OR"
+start = "2008-07"
+end = "2009-12"
+titles = [
+  "Quality Assurance Engineer",
+]
+accomplishments = [
+  "Shift-Left!  Made **acceptance criteria** part of the Definition of Ready.",
+  "Instituted **paired testing**, with developers and QA working together to validate Stories.",
+  "Test Matrix Generation: Used code to **generate** every (relevant/valid) input combination.",
+#  "Compared agile backlog management tools, including Rally, Mingle, and AgileOnDemand, to standardize the organization on one",
+#  "Automated production data extraction, test data setup, and documentation",
+#  "Frequently offered solutions to browser-specific problems",
+#  "Wrote a jQuery plugin for div expand/collapse that became part of the end product",
+]
+technologies = [
+  "VersionOne",
+  "Perl",
+  "jQuery",
+]
+skills = [
+  "Testable acceptance criteria",
+  "Paired testing",
+  "ScrumMaster",
+  "QA leadership",
+  "Tool evaluation",
+  "Agile / Scrum",
+  "Test planning and coordination",
+  "Test data automation",
+  "Test generation",
+  "Defect triage",
+  "Cross-browser troubleshooting",
+]
+
+[[projects]]
+name = "Data-driven web application"
+start = "2008-07"
+end = "2009-06"
+summary = "A data-driven Java/WebSphere web application."
+responsibilities_distilled = "Scrum team member and QA lead"
+#responsibilities_distilled = "Scrum team member and QA lead: test planning, coordination, execution, defect reporting and triage, and VersionOne administration.
+product_stack = [
+  "Java",
+  "WebSphere",
+]
+links = []
+
+[[projects]]
+name = "Salesforce integration"
+start = "2009-07"
+end = "2009-12"
+summary = "A Salesforce integration project."
+responsibilities_distilled = "Scrum team member and QA lead"
+#responsibilities_distilled = "Scrum team member, ScrumMaster, and QA lead, responsible for all aspects of quality: working with the business owner and client QA, coordinating testing, running defect meetings, getting status from developers, and generating reports and burn-down charts."
+product_stack = [
+  "Salesforce",
+]
+links = []

@@ -1,0 +1,133 @@
+# Curated by John. Every skill listed here must appear in at least one job or
+# project; the converter checks this and flags any that do not. For an entry
+# with a parenthetical, only the text before it is checked.
+#
+# Two sections, each with a three-line pitch and a set of boxes, grouped by
+# what a hiring manager is looking for. Within a group, `current` prints in
+# normal text and `earlier` in italics. Practices and techniques are always
+# current (they don't go out of date); only tools and languages John no longer
+# uses go in `earlier`. The long-form narratives these are drawn from are in
+# narratives/.
+
+[[sections]]
+title = "AI-Assisted Work"
+style = "ai"
+check_backing = false
+columns = 3
+pitch = """As a quality professional, I learned long ago to assume fallibility. \
+That bias has served me well in the modern AI-powered world.  Here are some of the \
+principles I live by in my AI interactions:
+"""
+
+[[sections.groups]]
+label = "Psychology Transfers"
+current = ["""What works on **humans** also works on **AI**. E.Q. included."""]
+
+[[sections.groups]]
+label = "Embrace Bias"
+current = ["""A _{role}_ is a useful bias.  A rich **persona**, even more so."""]
+
+[[sections.groups]]
+label = "Zero Trust"
+current = ["""No single inference is trusted.  Not even the evaluator's."""]
+
+[[sections.groups]]
+label = "Iterative Decomposition"
+current = ["""Small, verifiable tasks win.  If it struggles, **break it down**."""]
+
+[[sections.groups]]
+label = "Rubrics"
+current = ["""Define **quality** objectively, up front.  Then **enforce** it."""]
+
+[[sections.groups]]
+label = "Mix and Match"
+current = ["""MCP gives AI determinism.  ACP gives code judgment."""]
+
+[[sections.groups]]
+label = "Autonomous Coding"
+current = ["""Quality code isn't the default.  It requires a **quality gate**."""]
+
+[[sections.groups]]
+label = "Context Matters"
+current = ["""Bugs live where a change's **impact** isn't **visible**."""]
+
+[[sections.groups]]
+label = "Constrain the Model"
+current = ["""Force the model to report via **tools**, not prose."""]
+
+[[sections]]
+check_backing = false
+title = "Technical Skills: Present and _Historical_"
+pitch = """A thirty-year career dominated by contracting has exposed me to a lot of technologies. \
+This matters even when AI does most of the work.  Because models are frequently---**confidently**---wrong. \
+And it takes _experience_ to know how to spot it."""
+
+[[sections]]
+title = "Development"
+items = "inline"
+level = 3
+style = "skills"
+columns = 4
+check_backing = false
+
+[[sections.groups]]
+label = "Languages"
+current = ["Java", "Scala", "JavaScript", "TypeScript", "Python", "Bash" ]
+earlier = ["Perl", "Groovy", "PHP", "Batch files" ]
+
+[[sections.groups]]
+label = "Front-End"
+current = ["HTML", "CSS", "JavaScript", "Gimp", "Inkscape"]
+earlier = ["Angular", "Bootstrap", "Material Design", "SVG"]
+
+[[sections.groups]]
+label = "Back-end"
+current = ["Apache","AWS"]
+earlier = ["Node","PHP","WordPress"] 
+
+[[sections.groups]]
+label = "DBMS"
+current = ["MySQL", "Postgres"]
+earlier = ["MongoDB", "Oracle", "SQL Server", "Informix"]
+
+[[sections]]
+title = "Testing"
+items = "inline"
+level = 3
+style = "skills"
+columns = 3
+check_backing = false
+
+[[sections.groups]]
+label = "GUI"
+current = ["Playwright", "WebDriver"]
+earlier = ["Cucumber", "Selenium", "SilkTest", "WinRunner", "Visual Basic"]
+
+[[sections.groups]]
+label = "API"
+current = ["RestAssured", "JUnit"]
+earlier = ["TestNG", "AssertJ", "Mocha", "Postman", "JMeter"]
+
+[[sections.groups]]
+label = "Performance"
+current = ["Gatling"]
+earlier = ["JMeter", "LoadRunner", "Perl"]
+
+#[[sections]]
+#title = "Misc"
+#items = "inline"
+#level = 3
+#columns = 2
+#style = "skills"
+#check_backing = false
+#
+#[[sections.groups]]
+#label = "Issue Tracking"
+#current = ["Jira"]
+#earlier = ["PVCS Tracker", "PVCS Dimensions", "ClearDDTS"]
+#
+#[[sections.groups]]
+#label = "Version Control"
+#current = ["git"]
+#earlier = ["svn", "PVCS Version Manager"]
+

@@ -1,0 +1,95 @@
+company = "FINRA"
+logo = "logo/finra.png"
+full_name = "Financial Industry Regulatory Authority (FINRA)"
+company_summary = "The self-regulatory organization that oversees broker-dealers in the United States."
+industry = "Financial regulation"
+engagement = "contractor → employee"
+work_style = "full-time remote since 2020"
+office = "Rockville, MD"
+start = "2019-07"
+end = "2026-11"
+titles = [ ] 
+
+accomplishments = [
+  "Built a test user management library to **create/restore** accounts to their intended state.",
+  "Wrote fluent **Test DSL** to promote English-like test code.",
+  "Led the team from zero to over **4,000** automated tests.",
+  "Used Splunk logs to model production FIP traffic and create a tunable production **simulation**.",
+  "Used the production simulation to enable infrastructure **right-sizing**.",
+  "Won 1st place in my category for a **Create-a-thon** project for reducing bias in ML models.",
+  "Proposal was fast-tracked for R&D and found to be a **viable** approach.",
+  "Built a Kiro skill that produces **synthetic** SEC filings (e.g. S-1) for ingestion testing.",
+  "Used rich personas to give every document a distinct **voice**, so it doesn't sound like AI.",
+  "Wrote Java and Python libraries for building **exhaustive** test matrices.",
+]
+technologies = [
+  "TypeScript",
+  "Playwright",
+  "Python",
+  "Kiro",
+  "Zephyr",
+  "Cucumber",
+  "Java",
+  "WebDriver",
+  "RestAssured",
+  "Scala",
+  "Gatling",
+  "JUnit",
+  "Postman",
+  "Jenkins",
+  "Groovy",
+  "AWS",
+]
+skills = [
+  "AI-assisted test data synthesis",
+  "Evaluation datasets with ground truth",
+  "AI output evaluation",
+  "Data modeling",
+  "Pipeline design",
+  "Test architecture",
+  "Testing DSL design",
+  "API test automation",
+  "QA leadership",
+  "Test data management",
+  "Deterministic random test data",
+  "Fluent test interfaces",
+  "Test matrix DSL design",
+  "Load testing",
+  "Scrum process improvement",
+  "Shift-left quality",
+]
+
+[[projects]]
+name = "FINRA Identity Platform (FIP)"
+summary = "SSO services for all web-based applications at FINRA."
+start = "2019-07"
+end = "2024-07"
+
+[[projects]]
+name = "Enterprise Web Security (EWS)"
+summary = "Custom distributed responsibility authorization platform for external applications."
+start = "2021-06"
+end = "2024-07"
+
+[[projects]]
+name = "Fingerprints (FINRAFP)"
+summary = "Data interface between FINRA systems and fingerprinting services."
+start = "2024-03"
+end = "2024-12"
+
+[[projects]]
+name = "Rich Client Platform (RCP)"
+summary = "A web experience standardization and micro-app platform on which finpro.finra.org is based."
+start = "2024-07"
+end = "2024-12"
+
+[[projects]]
+name = "Corporate Finance (CorpFin)"
+summary = "How member firms fulfill their reporting obligations regarding public and private offerings."
+start = "2025-01"
+end = "2026-11"
+responsibilities_distilled = """Started as a contractor doing Test Automation for FIP and EWS.  \
+Converted to FTE as **test lead** for FIP.  \
+Role expanded to include EWS, later FINRAFP and RCP, directly or indirectly managing a total of 10 people.  \
+In 2025, FINRA adopted Combined Engineering and eliminated its entire quality organization. \
+I became an **individual contributor** for CorpFin."""

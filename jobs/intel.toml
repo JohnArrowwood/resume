@@ -1,0 +1,42 @@
+company = "Intel"
+logo = "logo/intel.svg"
+company_summary = "Semiconductor manufacturer and maker of PC hardware."
+industry = "Semiconductors"
+engagement = "contractor"
+office = "Hillsboro, OR"
+start = "1996-07"
+end = "1997-07"
+titles = [
+  "Quality Assurance Engineer",
+]
+accomplishments = [
+  "One of the team's most **prolific** defect finders.",
+  "**Automated** the daily reporting slides, saving an hour a day.",
+]
+technologies = [
+  "PVCS Tracker",
+  "Visual Basic",
+]
+skills = [
+  "Manual testing",
+  "Test lab setup on the ship platform",
+  "Defect triage facilitation",
+  "Defect-tracking administration",
+  "Tool-building to cut manual effort",
+]
+
+[[projects]]
+name = "Intel Video Phone"
+start = "1996-07"
+end = "1997-07"
+summary = "A camera and software kit for making video calls from a PC over a modem."
+responsibilities_distilled = "Manual testing, bug triage, defect tracking system administration, daily reporting."
+responsibilities = [
+  "Manual testing of the Intel Video Phone",
+  "Setting up the OEM machines that served as the test platform",
+  "PVCS Tracker administration",
+  "Leading the daily defect scrub and triage meetings",
+  "Producing slides for the daily engineering and management meeting",
+]
+team = "QA group of about a dozen within a much larger project"
+links = []
