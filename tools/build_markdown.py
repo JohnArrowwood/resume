@@ -377,23 +377,30 @@ def timeline(jobs: list, link: bool, logos: dict) -> list[str]:
 
 
 def timeline_image(jobs: list, name: str, logos: dict, narrow: bool = False) -> Path:
-    """The same timeline as a picture, for the Word version: drawn on its own
-    page with LaTeX, then saved as a PNG, and as an SVG too when pdftocairo is
-    installed."""
+    """The timeline as a picture, for the Word and markdown versions, named
+    after what it shows (`name`, the timeline block's name), not after the
+    resume it goes in: every resume with the same timeline shares one
+    picture. Drawn on its own page with LaTeX, then saved as a PNG, and as an
+    SVG too when pdftocairo is installed. Redrawn only when the drawing
+    changes."""
     out = ROOT / "out"
+    out.mkdir(exist_ok=True)
     if narrow:
         name += "-narrow"
-    tex_file = out / f"{name}-timeline.tex"
-    tex_file.write_text("\n".join([
+    tex_file, pdf, png, svg = (out / f"{name}.{ext}" for ext in ("tex", "pdf", "png", "svg"))
+    source = "\n".join([
         f"\\documentclass[border={1 if narrow else 6}pt]{{standalone}}",
         "\\usepackage{fontspec}\\setmainfont{DejaVu Sans}",
         "\\usepackage{graphicx}\\usepackage{tikz}\\usepackage[hidelinks]{hyperref}",
         "\\begin{document}", timeline_tikz_narrow(jobs, logos=logos) if narrow else timeline_tikz(jobs, False, logos=logos),
-        "\\end{document}", ""]))
+        "\\end{document}", ""])
+    want_svg = bool(shutil.which("pdftocairo"))
+    picture = svg if want_svg else png
+    if tex_file.exists() and tex_file.read_text() == source and png.exists() and picture.exists():
+        return picture
+    tex_file.write_text(source)
     subprocess.run(["xelatex", "-interaction=batchmode", tex_file.name], cwd=out, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    pdf = out / f"{name}-timeline.pdf"
-    png = out / f"{name}-timeline.png"
     if shutil.which("pdftoppm"):
         cmd = ["pdftoppm", "-png", "-r", "300", "-singlefile", str(pdf), str(png.with_suffix(""))]
     elif shutil.which("sips"):  # built into macOS
@@ -404,13 +411,10 @@ def timeline_image(jobs: list, name: str, logos: dict, narrow: bool = False) -> 
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # Pandoc embeds an SVG in Word with a PNG backup of its own (made with
     # rsvg-convert), so the SVG is used wherever one can be made.
-    if shutil.which("pdftocairo"):
-        svg = out / f"{name}-timeline.svg"
+    if want_svg:
         subprocess.run(["pdftocairo", "-svg", str(pdf), str(svg)], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return svg
-    return png
-
+    return picture
 
 
 def logo_file(path: Path) -> Path:
@@ -674,7 +678,7 @@ def load_build(path: Path) -> tuple[dict, dict]:
                 raise BuildError(f"{shown(file)}: [{key}] has no type, and no earlier file defines it")
             else:
                 blocks[key] = dict(value)
-                blocks[key]["_from"] = file
+                blocks[key]["_from"], blocks[key]["_name"] = file, key
 
     visit(path, [])
     for key in ("output", "formats"):
@@ -755,8 +759,8 @@ def r_timeline(block: dict, ctx: Context) -> list[str]:
     logos = load(ROOT / block["logos"]) if block.get("logos") else {}
     out = heading(block) + timeline(ctx.jobs, ctx.links, logos)
     if "word" in ctx.formats or "markdown" in ctx.formats:
-        picture = timeline_image(ctx.jobs, ctx.output, logos).relative_to(ROOT)
-        timeline_image(ctx.jobs, ctx.output, logos, narrow=True)  # a spare, not placed in the document
+        picture = timeline_image(ctx.jobs, block["_name"], logos).relative_to(ROOT)
+        timeline_image(ctx.jobs, block["_name"], logos, narrow=True)  # a spare, not placed in the document
         out += ["::: {.word-only}", f"![]({picture}){{width=6.5in}}", ":::", ""]
     if "markdown" in ctx.formats and block.get("published_url"):
         # The markdown version shows the published picture, by its web address.
@@ -917,7 +921,7 @@ def check_blocks(blocks: dict) -> list[str]:
         where = shown(block["_from"])
         if block["type"] not in RENDERERS:
             raise BuildError(f"{where}: [{name}] has unknown type {block['type']!r}")
-        allowed = RENDERERS[block["type"]][1] | {"type", "new_page", "_from"}
+        allowed = RENDERERS[block["type"]][1] | {"type", "new_page", "_from", "_name"}
         for option in block:
             if option not in allowed:
                 raise BuildError(f"{where}: [{name}] has unknown option {option!r} for a {block['type']} block")

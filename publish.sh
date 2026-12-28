@@ -15,7 +15,8 @@ from pathlib import Path
 sys.path.insert(0, "tools")
 import build_markdown as b
 
-FILE = {"pdf": "{}.pdf", "word": "{}.docx", "markdown": "{}.md", "timeline": "{}-timeline.png"}
+# The timeline picture is shared by every resume, so it isn't named after one.
+FILE = {"pdf": "{}.pdf", "word": "{}.docx", "markdown": "{}.md", "timeline": "timeline.png"}
 files = []
 for arg in sys.argv[1:] or [p.name for p in Path("by-role").iterdir() if p.is_dir() and p.name != "common"]:
     files += [Path(arg)] if Path(arg).is_file() else sorted(Path("by-role", arg).glob("resume*.toml"))
