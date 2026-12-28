@@ -22,7 +22,8 @@ local function inline(e)
   elseif e.t == "Code" then return "\\texttt{" .. esc(e.text) .. "}"
   elseif e.t == "Link" then
     if e.target:sub(1, 1) == "#" then
-      return "\\hyperlink{" .. e.target:sub(2) .. "}{" .. inlines(e.content) .. "}"
+      -- Pandoc marks link targets with \\label, which \\hyperref finds and \\hyperlink does not.
+      return "\\hyperref[" .. e.target:sub(2) .. "]{" .. inlines(e.content) .. "}"
     end
     return "\\href{" .. e.target:gsub("([#%%])", "\\%1") .. "}{" .. inlines(e.content) .. "}"
   elseif e.content then return inlines(e.content)

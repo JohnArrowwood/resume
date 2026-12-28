@@ -112,6 +112,26 @@ ROOT = Path(__file__).resolve().parent.parent
 SHOW_RESPONSIBILITIES = True
 
 
+def blank_image() -> Path:
+    """A one-pixel transparent PNG, made once into out/."""
+    target = ROOT / "out" / "blank.png"
+    if not target.exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["magick", "-size", "1x1", "xc:none", str(target)], check=True)
+    return target
+
+
+def bar_link(target: str, x0: float, y0: float, x1: float, y1: float) -> str:
+    """A link over a timeline bar to the employer's entry. Pandoc marks the
+    entries with \\label, so it uses \\hyperref, which finds labels
+    (\\hyperlink only finds \\hypertarget). The link holds a transparent
+    picture the size of the bar, because xdvipdfmx sizes a link from the text
+    and pictures inside it and makes none for a link holding only a rule or
+    an empty box."""
+    return (f"\\node[anchor=south west,inner sep=0pt] at ({x0:.3f},{y0:.3f}) "
+            f"{{\\hyperref[{target}]{{\\includegraphics[width={x1 - x0:.3f}in,height={y1 - y0:.3f}in]{{{blank_image()}}}}}}};")
+
+
 def timeline_tikz(jobs: list, short: bool, height: float = 9.45, max_w: float = 2.2) -> str:
     """A TikZ timeline: one bar per employer on a vertical axis, newest at the
     top, with labels alternating left and right, spread apart so they never
@@ -175,11 +195,13 @@ def timeline_tikz(jobs: list, short: bool, height: float = 9.45, max_w: float = 
         s_ = l["side"]
         shade = "blue!55" if s_ > 0 else "blue!25"
         out.append(f"\\fill[{shade}] ({-half:.3f},{l['y0']:.3f}) rectangle ({half:.3f},{l['y1']:.3f});")
+        if l["target"]:
+            out.append(bar_link(l["target"], -half, l["y0"], half, l["y1"]))
         # The right side sits farther out to leave room for the year labels.
         reach = 0.65 if s_ > 0 else 0.45
         bx, lx = (half + 0.025) * s_, reach * s_
         out.append(f"\\draw[black!30] ({bx:.3f},{l['want']:.3f}) -- ({(reach - 0.10) * s_:.3f},{l['at']:.3f}) -- ({lx - 0.02 * s_:.3f},{l['at']:.3f});")
-        text = l["text"] if not l["target"] else f"\\hyperlink{{{l['target']}}}{{\\begin{{tabular}}{{@{{}}{'r' if s_ < 0 else 'l'}@{{}}}}{l['text']}\\end{{tabular}}}}"
+        text = l["text"] if not l["target"] else f"\\hyperref[{l['target']}]{{\\begin{{tabular}}{{@{{}}{'r' if s_ < 0 else 'l'}@{{}}}}{l['text']}\\end{{tabular}}}}"
         if not l["target"]:
             text = f"\\begin{{tabular}}{{@{{}}{'r' if s_ < 0 else 'l'}@{{}}}}{l['text']}\\end{{tabular}}"
         out.append(f"\\node[anchor={'east' if s_ < 0 else 'west'},inner sep=0pt] at ({lx:.3f},{l['at']:.3f}) {{\\hypersetup{{linkcolor=black}}\\renewcommand{{\\arraystretch}}{{0.85}}{text}}};")
@@ -300,6 +322,8 @@ def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5,
     # The bar and its ticks first, so the logos are drawn over them.
     for i, l in enumerate(labels):
         out.append(f"\\fill[{'blue!55' if i % 2 else 'blue!25'}] ({-half:.3f},{l['y0']:.3f}) rectangle ({half:.3f},{l['y1']:.3f});")
+        if link:
+            out.append(bar_link(slug(l["job"]["company"]), -half, l["y0"], half, l["y1"]))
     for year in range(bottom, top + 1):
         ty = y(year)
         out.append(f"\\draw[black!55,line width=0.5pt] (-0.08,{ty:.3f}) -- (0.08,{ty:.3f});")
@@ -320,7 +344,7 @@ def timeline_tikz_narrow(jobs: list, height: float = 8.33, label_w: float = 1.5,
             # Place the logo so the center of its letters is level with the connector.
             picture = f"\\includegraphics[height={h:.3f}in]{{{l['file']}}}"
             if link:
-                picture = f"\\hyperlink{{{slug(l['job']['company'])}}}{{{picture}}}"
+                picture = f"\\hyperref[{slug(l['job']['company'])}]{{{picture}}}"
             glow = l["job"].get("timeline_glow")
             if glow:
                 # The halo goes down first, centered on where the logo will sit.
