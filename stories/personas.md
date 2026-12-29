@@ -74,3 +74,9 @@ These are the source notes for the personas story, gathered in conversation with
 - What that really tests is the adequacy of the training data.
 - A persona works because it changes the trigger.
 - John wants LLMs to generalize. His experience says they don't.
+
+## Plans (not built)
+
+- Create thousands of rich personas.
+- Have each one ask the question the way they would, giving thousands of entry points for triggering recall.
+- Do the same for how the answer is expressed, and for the logic that gets there.
