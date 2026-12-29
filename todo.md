@@ -1,14 +1,5 @@
 # To Do
 
-## Resume: add an "at a glance" section
-
-Add a section at the start of the resume. It should give the reader the gist of who John is at a glance, before they leave the first page. The resume has nothing like it now.
-
-- The left third of the page shows the career timeline graphic, made smaller. All the employers sit on the same side of the bar.
-- The remaining half to two-thirds holds "what you need to know about John" as a bullet list.
-
-Not started. Do this after the cover letter work.
-
 ## Stories: solve the design problems before the first full deck
 
 The `stories/` folder will hold one Reveal.js deck per story. Resume bullets will link to slides in these decks. Solve these problems before building a full deck:
