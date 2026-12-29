@@ -27,3 +27,4 @@ These are the source notes for the interview puzzles story, gathered in conversa
 
 - Most of the time, a candidate's first solution failed the identical-string case.
 - John gave the puzzle to Claude and ChatGPT on the page itself. They did about as well as a human, for the most part. Like a human, they didn't produce the optimal solution.
+- John thinks Claude and ChatGPT also failed the identical-string rule on their first try, but he doesn't remember for sure.
