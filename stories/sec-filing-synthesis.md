@@ -98,7 +98,7 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
 
 ## What it shows an evaluation team
 
-- The resume bullet: "Synthesizing realistic domain-specific artifacts (e.g. SEC filings) with known ground truth."
+- The resume bullet: "Synthesizing realistic domain-specific artifacts (e.g., SEC filings, personas) with known ground truth."
 - Skills it shows:
   + Synthetic data generation.
   + Ground truth by construction.
