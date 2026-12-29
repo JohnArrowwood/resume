@@ -1,0 +1,129 @@
+<!-- markdownlint-disable-file MD041 -->
+<!--
+This file holds the raw notes behind the qualifications for AI eval jobs.
+Bullets: `qualifications.md`
+Each bullet starts with the skill it shows.
+-->
+- **Rubric design.** Rubrics that detect known failure modes.
+- **Judge reliability.** Never trusting one inference to judge against a rubric.
+- **Eval automation.** The process runs the same way every time.
+- **Meta-evaluation.** A rubric of rubrics, so every rubric meets the same standard.
+- **Rubric generation.** A process where AI searches the web and writes a compliant rubric.
+- **Iterative refinement.** Pass after pass, not one inference.
+- **Cost and quality trade-off.** Expensive, because a rubric has to be right.
+- **Synthetic data generation.** S-1 filings at FINRA, about 200 pages each, to test filling a FINRA form from an SEC filing.
+- **Distribution matching.** AI compared synthetic filings to real ones.
+- **Closing the loop.** Each difference it found became a fix to the process.
+- **Error analysis.** The differences were length, the detail in the numbers, and voice.
+- **Triage.** The company names were a little too fun, and John let that one slide.
+- **Task decomposition.** Built each filing section by section.
+- **Layered QC.** QC on each section, and again on the whole filing.
+- **Consistency checking.** A data dictionary kept the made-up facts the same across sections.
+- **Deterministic checks.** Code computed the financials so the numbers were right.
+- **LLM-as-judge.** AI judged whether the numbers fit the story and the kind of company.
+- **Hybrid pipelines.** Mixed AI steps with code wherever code could do the job.
+- **Error containment.** QC on every sub-step, so a failure gets fixed before it spreads downstream.
+- **Task decomposition.** An outline, then a draft, then a rewrite. Each step does one thing.
+- **Separating content from style.** The draft in the default voice gets checked before the rewrite in a persona's voice.
+- **Data diversity.** A rich persona for every filing, so each one had its own voice.
+- **Ground truth by construction.** Pairs of filings, v1 and then v2 with a targeted change. Because John made the change, he knew the expected result.
+- **Showing results.** Used the pairs to show UAT testers that extraction worked.
+- **Root cause analysis.** When a field came up empty, traced it to the cause.
+- **Bug finding.** Found a bug in one of the extractor prompts.
+- **Expert review.** The synthetic filings impressed people who read real S-1s for a living.
+- **Scale.** Hours of inference for one filing, and about an hour for one persona.
+- **Persona design.** Built step by step. Each trait has a cause in the persona's history, with known blind spots and wrong beliefs.
+- **Shaping behavior.** Rules ("do this, don't do that") don't change model behavior well. A belief with events behind it does.
+- **Generalization.** A belief with a history carries over to cases nobody wrote down.
+- **Failure discovery.** A hard task, like fixing a file to pass a linter, makes a model drop the persona voice. That's a flaw in the model, not the persona.
+- **Model steering.** Personas move the model off the centroid, so it can see more than the default voice can.
+- **Capability elicitation.** "ask me the next obvious question." When the model runs out, a new perspective gives it more to ask.
+- **Coverage.** Built a FAQ. AI asked questions from one viewpoint at a time.
+- **Deduplication.** John cut the repeated questions.
+- **Perspective sampling.** Find experts on a topic and have them name more experts.
+- **Saturation.** Stop when a new expert would see nothing the others miss.
+- **Coverage.** Apply each expert's view to the real problem.
+- **Stakeholder coverage.** A cast of personas for the FINRA world, including the people a product manager would call the customer.
+- **Human in the loop.** An interactive snowball, not by hand and not fully automatic.
+- **Elicitation.** Sofia, one of those personas, draws people out in a way the default model can't.
+- **Defining the construct.** Decide what X is about at its core.
+- **Test generation.** Build a process that makes endless, truly different prompts for X.
+- **Repeated sampling.** Run each prompt about 10 times.
+- **Statistical power.** Test about 100 prompts, for a result you can trust statistically.
+- **Training feedback.** Feed each failed prompt back into training, so the model learns X in general.
+- **Perturbation testing.** Split a problem into the skill it tests and the details around it. Vary the details: trains, hikers, galaxies, sales figures.
+- **Structural variation.** Vary the structure too, such as straight-line versus compound growth.
+- **Latent capability.** If a prompt draws an ability out, the model has it.
+- **Generalization gap.** If nothing but prompting draws it out, the model didn't learn when to use it.
+- **Red-teaming.** Can lead a model past the edge of what it knows.
+- **Hallucination.** Shows the model making up answers once past that edge.
+- **Out-of-distribution testing.** Hits this every day, because the work is new.
+- **Bias detection.** Face recognition works worse on Black faces.
+- **Adversarial robustness.** A printed patch fools person detection.
+- **Metric limits.** A confusion matrix scores the classes you defined and nothing else. Failures can hide inside a good average.
+- **Data normalization.** For image upscaling, scale each patch to the same range.
+- **Canonical forms.** Use the smallest of a patch's 8 rotations and flips as its hash.
+- **Stratified sampling.** Train evenly across every bin.
+- **Training data collection.** At RuleSpace in 1999, built the crawler for a content filter built on neural networks.
+- **Annotation tools.** Built the labeling tool for training data.
+- **Test environments.** Built the test network.
+- **Feature design.** Suggested features that span more than one word. A model that scores one word at a time can't see "not."
+- **Outlier detection.** Used Tukey's fences to tell a normal peak from an outlier.
+- **Data cleaning.** Analyzed the load-test data without the outliers.
+- **Feature engineering.** Model each field from all the others, then use each prediction and its error as new features.
+- **Applied ML research.** Won FINRA's 2021 create-a-thon with that idea. Fast-tracked to R&D.
+- **Consistency scoring.** A record whose fields all predict well is consistent.
+- **Anomaly detection.** A record with large errors in a lot of fields doesn't fit.
+- **Uncertainty.** Trust the prediction less for a record that doesn't fit.
+- **Ensembles.** Models with different tasks, so their blind spots don't line up. The same idea as Zero Trust.
+- **AutoML.** Building the N models needs no human. It's a standard pipeline in a loop.
+- **Neuroevolution.** Wrote his own NEAT implementation.
+- **ML coursework.** Took Coursera ML classes while at Disney.
+- **ML judgment.** Knows what the data has to cover, why models take shortcuts, and why they fail.
+- **Eval harness.** Built ai-cli in Python, on his own time, to get work from AI that he can trust.
+- **Agent orchestration.** Each step runs a fresh agent with a structured prompt and must write an output file.
+- **Output validation.** Code checks each output against a JSON Schema. Errors go back to the model until the file passes.
+- **Multi-agent review.** One agent proposes changes, a second rules on each, a third applies them, and a fourth checks the diff.
+- **Constrained judging.** A schema built fresh each round forces the judge to rule on every change and blocks any status move the workflow forbids.
+- **Second opinions.** A rejection stands once a second review confirms it.
+- **Negative examples.** Confirmed rejections go back to the proposer.
+- **Compute budgeting.** Each role runs at its own effort level.
+- **Audit trail.** The harness saves every artifact with a timestamp, so anyone can audit a run.
+- **Software quality.** Held to a quality gate with 100% test coverage, property tests, type checks, and security scans.
+- **Scale.** One process ran 56,000 tasks. More than 100,000 inferences in all.
+- **Prompt optimization.** The audit trail was for tuning prompts.
+- **Model comparison.** Kept and run across models, the audit trail would compare the models on real work.
+- **Continuous evaluation.** Use the QC loop as the judge, add endless generated problems, and you get evaluation that never goes stale.
+- **Judge optimization.** The QC prompts are the same for every task, so tuning them is tuning across all tasks.
+- **Resisting gaming.** Tuning across all tasks is hard to overfit and hard to game.
+- **Edge cases.** Found a corner case in the extractor's rules.
+- **Reporting findings.** Wrote it up for the team that owns the prompts.
+- **Security testing.** Found a back-end service that took reference data from the UI without checking it.
+- **Conveying severity.** Called it "a hole big enough to drive a Mack truck through." Fixed at once.
+- **Working with stakeholders.** When people push back, he shares the facts and they talk it through. Most findings need no fight.
+- **Human evaluation.** Built an interview tool for technical screens.
+- **Process evaluation.** The problems have right answers, but the path to the answer is what counts.
+- **Item design.** Simple to state and hard to work through.
+- **Adversarial items.** Twists break the easy answer, like "cat" is not an anagram of "cat."
+- **Test-first design.** Candidates turn GIVEN/WHEN/THEN criteria into tests.
+- **Test case generation.** Then candidates add their own tests.
+- **Deduplication.** The tool rejects a test that matches one they already have.
+- **Measuring coverage.** Finding a hidden test unlocks it, so coverage shows as a count.
+- **Feedback loops.** A built-in test runner shows which tests pass, so candidates reason from failures.
+- **Graded verdicts.** The verdict is a level: junior, mid, senior, or not qualified.
+- **Discriminating power.** After recruiter screening, about half finished in an hour. The best finished in 15 minutes.
+- **Testing generalization.** It tested reasoning, not recall, on new code problems.
+- **Capacity testing.** A slow ramp from zero to 10 times a typical peak hour, over 10 hours, finds where response times start to climb. That's the saturation point.
+- **Experimental design.** Ran comparison tests at 90% of saturation, where small changes in performance show up large.
+- **Steady-state measurement.** Held that load for about 4 hours. A healthy run gives a level graph.
+- **Reproducibility.** The statistics from two such runs are comparable.
+- **Time-series analysis.** Spotted a 10-minute drop in throughput every 30 minutes.
+- **Root cause analysis.** Traced it to a background task that ops and security had built into the image.
+- **Measuring impact.** They thought its impact was small. Showed it cut capacity by about 20% under load, and its 30-second job took 10 minutes.
+- **Driving change.** Worked with them until they cut what the task did and ran it at low priority, so the application came first.
+- **Load-test tools.** Ran load tests and made the graphs in Gatling Enterprise.
+- **Data analysis.** Did the statistics in Splunk, on logs or uploaded CSV files.
+- **Simulation.** Built a model of production traffic from Splunk logs, and a simulation you can tune.
+- **Capacity planning.** Used the simulation to size the servers right.
+- **Leadership.** Test lead at FINRA, directly or indirectly managing 10 people across four projects.
+- **Test automation at scale.** Took the team from zero to more than 4,000 automated tests.
