@@ -39,7 +39,7 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
   + The goal was a filing the system extracts from successfully, not a perfect one.
   + John validated by asking questions, probing, and comparing.
 - Comparison with real filings:
-  + AI compared the synthetic filings to real ones. Each difference it found became a fix to the process. The differences were length, the detail in the numbers, and voice.
+  + AI compared the synthetic filings to real ones. The differences were length, the detail in the numbers, and voice.
   + Voice mattered most. The first version had no rich persona, so its text gave the filing away as synthetic.
   + John didn't have to fix that, but the fix was simple, so he did.
   + He already had a skill for rich persona generation. A small change let it run fully autonomously.
@@ -47,6 +47,7 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
   + A final pass rewrites the filing in the persona's voice. That resolved the voice problem.
   + To check, John asked a fresh AI chat to compare N synthetic filings with M real ones and report what it observed.
   + An open-ended task like that pushes the AI hard to find something.
+  + John fixed every difference it reported except one: the company names read as playful. John had helped choose them, so that was his doing, and he left it.
 - Change pairs:
   + v1, then v2 with a targeted change. John made the change, so he knew what the system should highlight.
   + The first filing took about 8 hours. Making the changed versions was much faster.
