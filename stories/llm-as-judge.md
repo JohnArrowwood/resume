@@ -52,7 +52,7 @@ These are the source notes for the LLM-as-judge story. The finished story gets w
 ## Lessons from the move
 
 - Don't let the model run its own loop. Code should do the orchestration, and the model should do one step at a time.
-- Code that looks for a stop word in the output can't see "not." John saw the same problem at RuleSpace in 1999. A model that scored one word at a time missed negation.
+- A stop word can't see "not." John saw the same problem at RuleSpace in 1999. A model that scored one word at a time missed negation.
 - Keep the judge's work out of the main conversation, both to protect the context and to keep the judge independent.
 
 ## Why one model can judge its own work
