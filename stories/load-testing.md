@@ -19,6 +19,7 @@ These are the source notes for the load testing story, gathered in conversation 
 ## The background task
 
 - Throughput dropped about 20% for 10 minutes, and it did it every 30 minutes, like clockwork.
+- The graph looked like the crenelations on a castle wall.
 - John traced it to a background task that ops and security had built into the image.
 - They thought its impact was small. John showed it cut capacity by about 20% under load, and that its 30-second job took 10 minutes.
 - He worked with them until they cut what the task did and ran it at low priority, so the application came first.
