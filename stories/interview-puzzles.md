@@ -44,6 +44,13 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - A fixed set of prompts compares versions of a model. Varying the prompts tests whether one model generalized.
 - Either way, run each prompt N times. A model can give more than one answer to the same prompt, and byte-for-byte identical prompts can yield different responses.
 - To see what the model can do, compare the many variations and identify the outliers.
+- Generating the test prompts:
+  + Deterministic code varies the parameters, the same way John generates exhaustive test matrices.
+  + A workflow feeds each parameter set to an AI, which extrapolates and writes a document that is the prompt.
+  + QC makes sure the prompts aren't formulaic.
+  + Then the prompts are evaluated.
+  + Writing a problem and solving it are two different tasks, and the model's hand is held during problem definition. So gaps shared by the generator and the model under test matter less.
+- John has generated exhaustive test matrices with deterministic code many times. One case was at Iovation in 2006: more than half a dozen parameters with several options each, and a script that produced 595 test cases with the code to run them.
 - The parts are built elsewhere: assumption traps in the interview puzzles, structured synthesis in the SEC filings, and rich personas.
 
 ## Philosophy
