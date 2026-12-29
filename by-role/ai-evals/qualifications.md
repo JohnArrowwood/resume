@@ -10,3 +10,45 @@ The build adds the heading, so this file has none.
 - A rubric of rubrics, so every rubric meets the same standard.
 - A process where AI searches the web and writes a compliant rubric.
 - Iterative, not one inference. Expensive, because a rubric has to be right.
+- Synthetic S-1 filings at FINRA, about 200 pages each, to test filling a FINRA form from an SEC filing.
+- Probed the process: AI compared synthetic filings to real ones, and each difference it found became a fix to the process.
+- Differences fixed: length, the detail in the numbers, and voice. The company names were a little too fun, and John let that one slide.
+- Built each filing section by section, with QC on each section and again on the whole filing.
+- A data dictionary kept the made-up facts the same across sections.
+- Code computed the financials so the numbers were right. AI judged whether they fit the story and the kind of company.
+- Mixed AI steps with code wherever code could do the job.
+- QC on every sub-step, so a failure gets fixed before it spreads downstream.
+- Outline, then a draft in the default voice that gets checked, then a rewrite in a persona's voice. Each step does one thing.
+- A rich persona for every filing, so each one had its own voice.
+- Pairs of filings: v1, then v2 with a targeted change. Because John made the change, he knew the expected result.
+- Used the pairs to show UAT testers that extraction worked.
+- When a field came up empty, traced it to the cause. Found a bug in one of the extractor prompts.
+- The synthetic filings impressed people who read real S-1s for a living.
+- Hours of inference for one filing. About an hour for one persona.
+- Rich personas built step by step: each trait has a cause in the persona's history, with known blind spots and wrong beliefs.
+- Rules ("do this, don't do that") don't change model behavior well. A belief with events behind it does, and it carries over to cases nobody wrote down.
+- Found that a hard task, like fixing a file to pass a linter, makes a model drop the persona voice. That's a flaw in the model, not the persona.
+- Personas move the model off the centroid, so it can see more than the default voice can.
+- Elicitation: "ask me the next obvious question." When the model runs out, a new perspective gives it more to ask.
+- Built a FAQ. AI asked questions from one viewpoint at a time. John cut the repeats.
+- Snowball method: find experts on a topic and have them name more experts. Stop when a new expert would see nothing the others miss. Then apply each expert's view to the real problem.
+- Built a cast of personas for the FINRA world, including the people a product manager would call the customer. Used an interactive snowball, not by hand.
+- Sofia, one of those personas, draws people out in a way the default model can't.
+- Eval design: decide what X is about at its core, then build a process that makes endless, truly different prompts for X.
+- Run each prompt about 10 times, across about 100 prompts, for a result you can trust statistically.
+- Feed each failed prompt back into training, so the model learns X in general.
+- Split a problem into the skill it tests and the details around it. Vary the details: trains, hikers, galaxies, sales figures. Vary the structure too: straight-line versus compound growth.
+- If a prompt draws an ability out, the model has it. If nothing but prompting draws it out, the model didn't learn when to use it.
+- Red-teaming: can lead a model past the edge of what it knows and show it making up answers. Hits this every day, because the work is new.
+- Shortcut learning: face recognition works worse on Black faces. A printed patch fools person detection.
+- A confusion matrix scores the classes you defined and nothing else. Failures can hide inside a good average.
+- Image upscaling: scale each patch to the same range. Use the smallest of its 8 rotations and flips as its hash. Train evenly across every bin.
+- RuleSpace, 1999: a content filter built on neural networks. Built the crawler, the labeling tool for training data, and the test network.
+- At RuleSpace, suggested features that span more than one word. A model that scores one word at a time can't see "not."
+- Load testing: used Tukey's fences to tell a normal peak from an outlier. Then analyzed the data without the outliers.
+- FINRA 2021 create-a-thon win: model each field from all the others, then use each prediction and its error as new features. Fast-tracked to R&D.
+- A record whose fields all predict well is consistent. A record with large errors in a lot of fields doesn't fit, so trust the prediction less.
+- An ensemble of models, each with a different task, so their blind spots don't line up. The same idea as Zero Trust.
+- Building the N models needs no human: it's a standard pipeline in a loop.
+- Own NEAT implementation and Coursera ML classes, taken while at Disney.
+- Understands ML judgment: what the data has to cover, why models take shortcuts, and why they fail.
