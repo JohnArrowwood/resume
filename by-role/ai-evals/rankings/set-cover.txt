@@ -1,0 +1,50 @@
+Rubric design
+Perturbation testing
+Synthetic data generation
+Repeated sampling
+LLM-as-judge
+Ground truth by construction
+Red-teaming
+Root cause analysis
+Metric limits
+Eval harness
+Scale
+Resisting gaming
+Process evaluation
+ML judgment
+Persona design
+Conveying severity
+Leadership
+Annotation tools
+Generalization gap
+Out-of-distribution testing
+Defining the construct
+Structural variation
+Latent capability
+Testing generalization
+Judge reliability
+Statistical power
+Distribution matching
+Test generation
+Generalization
+Hallucination
+Deterministic checks
+Data diversity
+Adversarial items
+Error analysis
+Continuous evaluation
+Training feedback
+Discriminating power
+Failure discovery
+Output validation
+Reproducibility
+Item design
+Capability elicitation
+Constrained judging
+Closing the loop
+Model steering
+Edge cases
+Expert review
+Human evaluation
+Adversarial robustness
+Perspective sampling
