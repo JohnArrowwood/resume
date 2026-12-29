@@ -32,6 +32,10 @@ These are the source notes for the personas story, gathered in conversation with
   + What does he want it for?
   + What does it relate to?
 - The short answer is associations. The context around the question supplies the associations that trigger recall.
+- Signs of polluted context:
+  + The AI makes mistake after mistake.
+  + It can't echo John's own words back accurately. He says "A then B," and it echoes "B then A."
+  + The mistakes get egregious, the kind no human would make.
 - Cleaning polluted context:
   + Shift the focus to asking the AI to summarize what the work has been, to find the throughline.
   + Iteratively and interactively, turn the summary into what the work is and where it stands in the process.
