@@ -34,3 +34,12 @@ These are the source notes for the personas story, gathered in conversation with
 
 - A hard task, like fixing a file to pass a linter, makes a model drop the persona voice.
 - If nothing but prompting draws out a capability, the model didn't learn when to use it.
+
+## Philosophy
+
+- The model memorizes. That's both its power and its problem.
+- It knows things, but recall has to be triggered by something it has seen before.
+- It approximates generalization by smoothing across its training data. It doesn't truly generalize.
+- At its core it's System 1: fast, associative recall.
+- A persona works because it changes the trigger.
+- John wants LLMs to generalize. His experience says they don't.
