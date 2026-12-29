@@ -54,3 +54,5 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - The purpose of a benchmark is to measure generalization. It becomes a farce once its problems leak into training, because then it measures recall.
 - A test that proves generalization uses unique examples and more than one version of each kind of problem.
 - The obstacle is cost. Coming up with problems is expensive. John works on the assumption that AI help can bring that cost down.
+- Designing problems is the expensive part, as with a textbook. Each problem has to test a specific concept with a verifiable answer. A model of the problem puts the expertise in once, and AI can generate variations within it.
+- John hasn't proven that works with AI. He has proven the idea with deterministic code, in exhaustive test matrix generation.
