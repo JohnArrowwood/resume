@@ -21,6 +21,8 @@ These are the source notes for the interview puzzles story, gathered in conversa
   + Case matters.
   + The function compares characters, not bytes, and doesn't do Unicode normalization.
 - The problem definition states the changed rules.
+- Another rule that throws people off: "dogs cat" and "dog scat" are anagrams, even though "cat" isn't an anagram of "cat." Only the space moved, and that counts as rearranging.
+- Each rule like this exists to identify an assumption and trap it.
 - It has 24 acceptance criteria. Candidates see 7 at the start. The other 17 stay hidden until a test covers them.
 
 ## Results
