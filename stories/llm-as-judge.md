@@ -32,6 +32,29 @@ These are the source notes for the LLM-as-judge story. The finished story gets w
 - The harness saves every artifact with a timestamp, so anyone can audit a run.
 - One process ran 56,000 tasks. The loop has run more than 100,000 inferences in all.
 
+## Moving the loop into Kiro
+
+- John tried to rebuild the loop inside Kiro, first as a skill, then as a Kiro workflow.
+- As a skill, it became unreliable:
+  + The AI read "zero trust," assumed it knew what that meant, and skipped reading the skill. It made up the details.
+  + Even after reading the skill, it sometimes thought it knew better and changed the steps.
+  + AI gets overwhelmed by detail, the same as people. The loop is not simple, so the AI looked for shortcuts.
+- The skill also put every detail of each review into the conversation. The context grew, and the turns after it got worse.
+- John started looking for a way to take the orchestration out of the AI's hands. Then Kiro released workflows, and he tried those.
+- Building the loop as a workflow was hard:
+  + Workflow rules, like having to create nodes as loop targets, forced the loop into a different shape.
+  + The loop ended on a sentinel string. The AI would write "I'm not outputting the sentinel string because…", and that matched anyway.
+  + While testing, John saw more than one step running at once. He traced it to a bug in the workflow engine: branches took both paths, which made the orchestration unreliable.
+- In John's words, building ai-cli was easier than building the same thing as a workflow.
+- His plan now is an MCP server. Code does the orchestration, as in ai-cli, but inside the conversation. It calls kiro-cli in ACP mode for each inference.
+- That keeps evaluation out of the main context. It also keeps the judge apart from the work it judges.
+
+## Lessons from the move
+
+- Don't let the model run its own loop. Code should do the orchestration, and the model should do one step at a time.
+- Code that looks for a stop word in the output can't see "not." John saw the same problem at RuleSpace in 1999. A model that scored one word at a time missed negation.
+- Keep the judge's work out of the main conversation, both to protect the context and to keep the judge independent.
+
 ## Why one model can judge its own work
 
 - Each agent in the loop has a different task, so their blind spots tend not to line up.
