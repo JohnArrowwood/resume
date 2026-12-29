@@ -42,3 +42,8 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - If the model generalized well, it should still mostly solve the two-step versions and the versions with extraneous information.
 - If it solves only some percentage of the variants, the training data is inadequate. John would offer to help fill the gaps.
 - The parts are built elsewhere: assumption traps in the interview puzzles, structured synthesis in the SEC filings, and rich personas.
+
+## Philosophy
+
+- Benchmark scores are like standardized tests, and they share the flaws of standardized tests.
+- Some schools teach to the test, so they get higher scores. They produce people who take tests well, but that doesn't prepare them for life.
