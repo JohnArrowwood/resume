@@ -56,6 +56,10 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
 ## Results
 
 - As a general rule, the system worked.
+- Tracing an empty field:
+  + First, ask a cold AI to read the filing and report the value of the field.
+  + If it found the correct value, the filing held the answer, so the problem was in extraction.
+  + Then read the extract prompt. Its specific conditions explained why the field came up empty when it shouldn't have.
 - One filing exposed an extractor bug. The rules the extraction team imposed meant a reasonable-looking condition produced no extracted data, because the rules required it. (The details stay private.)
 - The pairs showed UAT testers that extraction worked.
 
