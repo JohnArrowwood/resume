@@ -75,3 +75,12 @@ The build adds the heading, so this file has none.
 - The verdict is a level: junior, mid, senior, or not qualified.
 - After recruiter screening, about half finished in an hour. The best finished in 15 minutes.
 - It tested reasoning, not recall. It showed how well people could apply what they know to new code problems.
+- Load testing: a slow ramp from zero to 10 times a typical peak hour, over 10 hours, to find where response times start to climb. That's the saturation point.
+- Ran comparison tests at 90% of saturation, where small changes in performance show up large.
+- Held that load for about 4 hours. A healthy run gives a level graph, and the statistics from two such runs are comparable.
+- Spotted a 10-minute drop in throughput every 30 minutes. Traced it to a background task that ops and security had built into the image.
+- They thought its impact was small. Showed it cut capacity by about 20% under load, and its 30-second job took 10 minutes.
+- Worked with them until they cut what the task did and ran it at low priority, so the application came first.
+- Ran load tests and made the graphs in Gatling Enterprise. Did the statistics in Splunk, on logs or uploaded CSV files.
+- Built a model of production traffic from Splunk logs, and a simulation you can tune. Used it to size the servers right.
+- Test lead at FINRA, directly or indirectly managing 10 people across four projects. Took the team from zero to more than 4,000 automated tests.
