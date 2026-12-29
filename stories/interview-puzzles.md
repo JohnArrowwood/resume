@@ -63,3 +63,15 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - The obstacle is cost. Coming up with problems is expensive. John works on the assumption that AI help can bring that cost down.
 - Designing problems is the expensive part, as with a textbook. Each problem has to test a specific concept with a verifiable answer. A model of the problem puts the expertise in once, and AI can generate variations within it.
 - John hasn't proven that works with AI. He has proven the idea with deterministic code, in exhaustive test matrix generation.
+
+## What it shows an evaluation team
+
+- The resume bullet: "Modeling a problem domain to test generalization by ruling out memorization."
+- Each variation is unique, so the model can't have memorized it. If the model passes, memorization doesn't explain the result.
+- The skill applies to software, people, and models. Software that's correct for every input generalizes, in the spirit of the word.
+- Skills it shows:
+  + Generalization gap.
+  + Testing generalization.
+  + Test generation.
+  + Adversarial items.
+  + Resisting gaming.
