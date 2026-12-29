@@ -58,3 +58,8 @@ These are the source notes for the test harnesses story, gathered in conversatio
   + Tracks average time per task and prints an estimate of the time remaining.
 - Nobody scores results they intend to use. The QC step in every ai-cli call evaluates each output and fixes it before the script accepts it.
 - To evaluate a model, John would build a separate tool for LLM-as-judge, or use an existing one. He could also run the judge through ai-cli or something like it, so the judge's own output gets quality checked.
+
+## Philosophy
+
+- John's harnesses let you think like a human and express yourself the way a human does, with only minor compensation for the fact that a computer has to interpret it.
+- Most people do it the other way and force themselves to think in code.
