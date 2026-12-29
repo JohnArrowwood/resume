@@ -74,6 +74,12 @@ These are the source notes for the personas story, gathered in conversation with
 - What that really tests is the adequacy of the training data.
 - A persona works because it changes the trigger.
 - John wants LLMs to generalize. His experience says they don't.
+- When AI first came out, John explored it and broke it freely just by chatting with it. He characterized it manually:
+  + Ask a question Stack Overflow (or the like) can answer, and it gives a good, or at least popular, answer.
+  + Ask a question the internet is silent on, and it may or may not get it right.
+  + Ask a question most people get wrong, and it's likely to get it wrong too.
+- It's a fancy parrot. It echoes what it has been told.
+- John doesn't push a model to the edge to see what breaks. He pushes it to the edge trying to get it to do something he finds valuable.
 
 ## Plans (not built)
 
