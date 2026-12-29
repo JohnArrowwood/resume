@@ -14,8 +14,16 @@ These are the source notes for the load testing story, gathered in conversation 
 - The load holds there for about 4 hours. A healthy run gives a level graph.
 - The long hold looks for failures that only prolonged load reveals, like resource exhaustion. A memory leak was the specific target.
 - The statistics from two such runs are comparable.
+- To decide whether a difference between runs was real: run it again, and again, and for longer. If necessary, go back to the old build or the old hardware configuration.
+- The difference has to be visible first. If the graphs look the same and the mean or median differs by a point or two, that's noise, not significance.
+- Real issues can be seen, at least in system performance, where a change has to be worth engineering budget. John bets the same holds for model evaluation.
 - John used Tukey's fences to tell a normal peak from an outlier, and analyzed the data without the outliers.
 - He built a model of production traffic from Splunk logs, and a simulation you can tune, and used it to size the servers.
+- Characterizing production traffic:
+  + John visualized the traffic first, then used regression to fit a formula mapping each kind of call to total volume.
+  + Combining those formulas gives the mix of traffic for any target volume.
+  + "1x" means the mean volume during a peak hour on a typical day. If 11am Tuesday is the busiest hour of the week, the average 11am Tuesday volume is 1x.
+  + The mix of calls at any volume x per hour comes from applying the formulas, f(x).
 
 ## The background task
 
@@ -24,3 +32,10 @@ These are the source notes for the load testing story, gathered in conversation 
 - John traced it to a background task that ops and security had built into the image.
 - They thought its impact was small. John showed it cut capacity by about 20% under load, and that its 30-second job took 10 minutes.
 - He worked with them until they cut what the task did and ran it at low priority, so the application came first.
+
+## Applying it to AI (an idea, not built)
+
+- Don't only track whether each answer was right or wrong.
+- Plot input tokens on one axis and output tokens on the other, with correctness as color or a third axis.
+- If it looks like static, there's no relationship. If output tokens rise with input tokens, or the share of correct answers rises with input length, that tells you something.
+- Visualization is a powerful way to intuit meaning when you don't yet know how to measure or prove it.
