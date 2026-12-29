@@ -7,6 +7,7 @@ printed with the alphabetically earlier term on the left.
 Usage: tools/term_pairs.py by-role/ai-evals/qualification-terms.txt
 """
 
+import signal
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -18,6 +19,7 @@ def terms(path: Path) -> list[str]:
 
 
 def main() -> None:
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     if len(sys.argv) != 2:
         sys.exit(__doc__.strip().splitlines()[-1])
     for left, right in combinations(terms(Path(sys.argv[1])), 2):
