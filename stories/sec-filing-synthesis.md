@@ -63,3 +63,13 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
 - John used Kiro. They were building it from scratch as a web service.
 - John likes their approach. He was on a deadline and didn't have leave to build that kind of thing.
 - John wishes he had been on that team.
+
+## Lesson
+
+- The project taught John little that was new. It applied techniques he already had to a new problem.
+- Rich personas, built more than a year before, set the method: pick the details one at a time, track them, then synthesize at the end.
+- AI can't do math, so John started with the financial generator script.
+- The Zero Trust QC loop already existed.
+- A first attempt, to see how AI did unaided, produced documents about 25% of the length they needed to be. John then built the data dictionary and synthesis of one section at a time, with QC on each section and on the whole filing.
+- Building the process took about 2 weeks, even though the finished process takes a full day (about 8 hours) to synthesize one base filing.
+- Validating the work took most of those 2 weeks. It needed little iteration, because John already knew the techniques.
