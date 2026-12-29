@@ -41,6 +41,9 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - See what the model makes of all of them.
 - If the model generalized well, it should still mostly solve the two-step versions and the versions with extraneous information.
 - If it solves only some percentage of the variants, the training data is inadequate. John would offer to help fill the gaps.
+- A fixed set of prompts compares versions of a model. Varying the prompts tests whether one model generalized.
+- Either way, run each prompt N times. A model can give more than one answer to the same prompt, and byte-for-byte identical prompts can yield different responses.
+- To see what the model can do, compare the many variations and identify the outliers.
 - The parts are built elsewhere: assumption traps in the interview puzzles, structured synthesis in the SEC filings, and rich personas.
 
 ## Philosophy
