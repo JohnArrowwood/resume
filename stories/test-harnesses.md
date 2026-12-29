@@ -35,3 +35,18 @@ These are the source notes for the test harnesses story, gathered in conversatio
   + Options for web search, developer tools, interactive or autonomous mode, and the model or cost tier.
   + An audit path that saves every artifact of the run.
 - The harness takes care of the QC loop, schema validation, and audit trail, so the task author writes only the task.
+
+## Example: the 56,000-task run
+
+- The script is `venture-forge/business-taxonomy/generate-question-segment-mapping-parallel.sh`.
+- The job mapped a pool of due diligence questions onto a business taxonomy: about 1,400 questions, 40 dimensions, and about 600 segments.
+- Each task asked whether one question applies ALWAYS, SOMETIMES, or NEVER to each segment in one dimension.
+- The stats file records 55,723 completed question-and-dimension tasks and about 11.2 million seconds (about 3,100 hours) of total processing time.
+- What the script does around each ai-cli call:
+  + Enumerates every question-and-dimension combination.
+  + Splits the work across parallel instances by question index, modulo the number of instances.
+  + Skips work that is already done, so a stopped run resumes where it left off.
+  + Waits whenever a usage quota is reached, then continues.
+  + Builds the input file, pre-fills the output with SOMETIMES, and generates a JSON Schema with the question and dimension IDs fixed as constants, so the AI can't change them.
+  + Merges each result back into the question's file.
+  + Tracks average time per task and prints an estimate of the time remaining.
