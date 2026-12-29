@@ -1,0 +1,118 @@
+Adversarial items
+Adversarial robustness
+Agent orchestration
+Annotation tools
+Anomaly detection
+Applied ML research
+Audit trail
+AutoML
+Bias detection
+Bug finding
+Canonical forms
+Capability elicitation
+Capacity planning
+Capacity testing
+Closing the loop
+Compute budgeting
+Consistency checking
+Consistency scoring
+Constrained judging
+Continuous evaluation
+Conveying severity
+Cost and quality trade-off
+Coverage
+Data analysis
+Data cleaning
+Data diversity
+Data normalization
+Deduplication
+Defining the construct
+Deterministic checks
+Discriminating power
+Distribution matching
+Driving change
+Edge cases
+Elicitation
+Ensembles
+Error analysis
+Error containment
+Eval automation
+Eval harness
+Experimental design
+Expert review
+Failure discovery
+Feature design
+Feature engineering
+Feedback loops
+Generalization
+Generalization gap
+Graded verdicts
+Ground truth by construction
+Hallucination
+Human evaluation
+Human in the loop
+Hybrid pipelines
+Item design
+Iterative refinement
+Judge optimization
+Judge reliability
+Latent capability
+Layered QC
+Leadership
+LLM-as-judge
+Load-test tools
+Measuring coverage
+Measuring impact
+Meta-evaluation
+Metric limits
+ML coursework
+ML judgment
+Model comparison
+Model steering
+Multi-agent review
+Negative examples
+Neuroevolution
+Out-of-distribution testing
+Outlier detection
+Output validation
+Persona design
+Perspective sampling
+Perturbation testing
+Process evaluation
+Prompt optimization
+Red-teaming
+Repeated sampling
+Reporting findings
+Reproducibility
+Resisting gaming
+Root cause analysis
+Rubric design
+Rubric generation
+Saturation
+Scale
+Second opinions
+Security testing
+Separating content from style
+Shaping behavior
+Showing results
+Simulation
+Software quality
+Stakeholder coverage
+Statistical power
+Steady-state measurement
+Stratified sampling
+Structural variation
+Synthetic data generation
+Task decomposition
+Test automation at scale
+Test case generation
+Test environments
+Test generation
+Test-first design
+Testing generalization
+Time-series analysis
+Training data collection
+Training feedback
+Triage
+Uncertainty
+Working with stakeholders
