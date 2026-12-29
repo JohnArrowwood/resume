@@ -36,6 +36,10 @@ These are the source notes for the personas story, gathered in conversation with
   + The AI makes mistake after mistake.
   + It can't echo John's own words back accurately. He says "A then B," and it echoes "B then A."
   + The mistakes get egregious, the kind no human would make.
+- Causes of polluted context:
+  + Size.
+  + Varying levels of detail, such as stopping to address linting errors.
+  + Mistakes, most of all.
 - Cleaning polluted context:
   + Shift the focus to asking the AI to summarize what the work has been, to find the throughline.
   + Iteratively and interactively, turn the summary into what the work is and where it stands in the process.
