@@ -1,0 +1,85 @@
+<!--
+STORY: Rubrics
+
+Source notes for this deck, gathered in conversation with John.
+The slides get written from this. Facts only; wording comes later.
+
+SETTING
+- John uses AI every day to build things that don't exist yet.
+- AI makes mistakes. Proving it is easy: ask the AI to evaluate its own
+  output.
+
+PROBLEM
+- Catching those mistakes meant walking the AI through checking its own
+  output, by hand, every time.
+
+FIRST SOLUTION: AUTOMATE THE CHECK
+- The Zero Trust QC loop, first in bash, then in Python as ai-cli.
+  One agent proposes changes, a second rules on each, a third applies them,
+  a fourth checks the diff.
+- The reviewers judged the output against the original task and a general
+  guidance prompt.
+- Not enough: nothing guaranteed every failure mode got caught. The reviewer
+  had only a vibe to go on.
+
+SECOND SOLUTION: RUBRICS
+- "A rubric is needed to give the AI more than a vibe."
+- A rubric is a set of pass/fail criteria for one type of artifact.
+- Every rule in a rubric is a failure already caught, written down so it gets
+  caught every time.
+- Each rule (atom) states the harm and benefit, the rule, tests in fixed
+  keywords (REJECT IF, REJECT UNLESS, ALLOW IF), and a DEFENDS list naming
+  the failure modes it catches.
+- Each rubric ships with a JSON Schema matching its atoms 1:1, so the judge
+  must rule on every atom.
+
+THE FAILURE-MODE CATALOG
+- John had AI search the web for as many studies of AI failure modes as it
+  could find.
+- The result: coding-standards/rubric/ai-failure-modes.md. About 46 failure
+  modes in four groups: reasoning, task execution, communication, and
+  specification authoring.
+- Each mode records its root cause, how to detect it, how to prevent it, and
+  how to resolve it.
+- A rubric should hold at least one rule per failure mode, so none goes
+  undetected.
+
+THE RUBRIC OF RUBRICS
+- A rubric is an artifact, so it needs a rubric. The rubric of rubrics is
+  judged by itself.
+- Agreement between judges is designed in, not measured after the fact:
+  one test vocabulary, wording with one reading, tests that point at the
+  artifact instead of an impression, one condition per rule, MUST only when
+  every exception can be listed, no proxy criteria, and every relevant
+  failure mode claimed by a rule that catches it.
+
+GENERATING RUBRICS (IN PROGRESS, PAUSED)
+- Goal: AI researches and writes a compliant rubric, without needing John.
+- The writing process is decomposed as far as it will go. A panel of
+  reviewer personas reviews each draft.
+- First target: the rubric of rubrics itself. 14 expensive iterations, days
+  of inference. It was converging, but the amount of work it took is the
+  problem.
+- Cause: the sheer volume of information to capture. Once it reaches the
+  writing step, the writing still has issues, and it loops again and again
+  to resolve them.
+- Unlike the S-1 work, there is no way to make it simpler: a rubric's
+  wording is its content.
+- Review findings are pedantic. A judge asked to find issues always finds
+  something, so it would probably loop forever. When an AI says "I see an
+  issue," there has to be a rubric to judge that finding against. Fighting
+  pedantry is the whole reason for the rubric.
+- John stopped it. He halted the work when he left FINRA, because the
+  priority is getting work.
+
+LESSON
+- The rubric of rubrics is the hard one, because nothing sits above it.
+  Once it is done, it is done, and every later rubric is written against
+  a fixed standard. The first rubric pays the cost.
+
+WHAT IT SHOWS AN EVALUATION TEAM
+- Rubric design, judge reliability, and meta-evaluation.
+- Two model weaknesses found by pushing a model to its limit: writing rules
+  precise enough to read only one way, and judge false positives
+  (pedantry) that keep a review loop from ending.
+-->
