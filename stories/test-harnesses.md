@@ -25,6 +25,12 @@ These are the source notes for the test harnesses story, gathered in conversatio
     .verifyLoginSuccessful()
   ~~~
 
+- The war room story:
+  + Shortly after John built the FIP harness, there was a production defect, and John went into the war room.
+  + The team described the scenario. John wrote the test to reproduce it in real time, while they watched.
+  + Most of the work was in the framework code, so reproducing the conditions took hardly any test code.
+  + A developer who saw it made a point of telling John how impressed he was with the test DSL.
+
 ## Example: ai-cli
 
 - ai-cli is a harness for AI tasks. One command states a complete, structured task:
