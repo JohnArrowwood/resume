@@ -18,6 +18,7 @@ These are the source notes for the load testing story, gathered in conversation 
 - The difference has to be visible first. If the graphs look the same and the mean or median differs by a point or two, that's noise, not significance.
 - Real issues can be seen, at least in system performance, where a change has to be worth engineering budget. John bets the same holds for model evaluation.
 - Asked about a one-point improvement, John would press for details: sample size, methodology, confidence, margin of error, and how it was achieved. The textbook answer stops at the statistics. The part that matters is how they got the improvement, and why it's so small.
+- A real result must be reliably reproducible. Statistics can estimate that, but it's math as a shortcut for repeating the test. It gives the odds that a result was an anomaly, not proof that it wasn't.
 - John used Tukey's fences to tell a normal peak from an outlier, and analyzed the data without the outliers.
 - He built a model of production traffic from Splunk logs, and a simulation you can tune, and used it to size the servers.
 - Characterizing production traffic:
