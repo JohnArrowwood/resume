@@ -1,0 +1,29 @@
+# Interview Puzzles
+
+These are the source notes for the interview puzzles story, gathered in conversation with John. The finished story gets written from them later. For now they hold the facts, and the wording comes later.
+
+## The tool
+
+- Code lives in `~/src/sdet-interview-puzzles/`. Each puzzle has its own folder (such as anagrams and dedup) that plugs into a shared interface in `ui/`.
+- The candidate writes test cases first. The tool checks each test against John's reference solution and rejects a test whose expected output is wrong.
+- The tool maps each accepted test to the acceptance criteria it covers.
+- Some criteria are hidden. A hidden criterion appears only once a candidate's test covers it. The counter shows covered, identified, and total, so the candidate knows more exist without knowing what they are.
+- When the candidate runs their code, the tool tests it against every criterion's example, hidden ones included. A failure shows a hint that explains the criterion.
+- Once the code passes every criterion, the tool runs 100 randomly generated test cases, to catch code written to the examples.
+- Performance analysis runs once the basic "cat" cases work.
+
+## The anagram puzzle
+
+- The user story: a content moderator wants to detect anagrams used to hide messages that coordinate illegal activity.
+- The problem changes rules from the textbook version:
+  + A string isn't an anagram of itself. "cat" isn't an anagram of "cat."
+  + Meaningful spaces matter, and extraneous spaces don't.
+  + Case matters.
+  + The function compares characters, not bytes, and doesn't do Unicode normalization.
+- The problem definition states the changed rules.
+- It has 24 acceptance criteria. Candidates see 7 at the start. The other 17 stay hidden until a test covers them.
+
+## Results
+
+- Most of the time, a candidate's first solution failed the identical-string case.
+- John gave the puzzle to Claude and ChatGPT on the page itself. They did about as well as a human, for the most part. Like a human, they didn't produce the optimal solution.
