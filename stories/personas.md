@@ -26,6 +26,12 @@ These are the source notes for the personas story, gathered in conversation with
 - John assumes the model knows everything he knows, and more.
 - If its answer is wrong, he asked the wrong question, or the context is polluted.
 - In work, it doesn't matter whether the model recalled the answer or worked it out. The output is what counts.
+- To find the right question, shift left. Move attention earlier, to the moments before the question is asked:
+  + What is John trying to learn?
+  + Why does he need it?
+  + What does he want it for?
+  + What does it relate to?
+- The short answer is associations. The context around the question supplies the associations that trigger recall.
 
 ## Persona design
 
