@@ -24,3 +24,14 @@ These are the source notes for the test harnesses story, gathered in conversatio
       .submit()
     .verifyLoginSuccessful()
   ~~~
+
+## Example: ai-cli
+
+- ai-cli is a harness for AI tasks. One command states a complete, structured task:
+  + The task, its context (the "why"), and its objective.
+  + Success criteria, constraints, and instructions, each given once per item.
+  + A persona to do the task as, and one or more QC personas to review it as.
+  + Input files with descriptions, the output file the AI must create, and a JSON Schema to validate it.
+  + Options for web search, developer tools, interactive or autonomous mode, and the model or cost tier.
+  + An audit path that saves every artifact of the run.
+- The harness takes care of the QC loop, schema validation, and audit trail, so the task author writes only the task.
