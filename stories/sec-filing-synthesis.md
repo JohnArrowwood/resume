@@ -1,0 +1,65 @@
+# SEC Filing Synthesis
+
+These are the source notes for the SEC filing synthesis story, gathered in conversation with John. The finished story gets written from them later. For now they hold the facts, and the wording comes later.
+
+## Setting
+
+- FINRA, while John was the QA engineer on the team.
+- The system processes SEC filings and extracts the information that matters from them.
+
+## Task
+
+- Test uploading documents for confidential filings.
+- The SEC doesn't publish confidential filings, so there was nothing real to upload.
+- An uploaded filing goes through the same processing as a public one, including extraction.
+- The system has a feature that highlights what changed between versions of a filing. Testing it takes pairs of filings with known changes.
+
+## Problem
+
+- A filing runs more than 200 pages, across many sections.
+- It includes numbers and math, and the facts have to agree from section to section.
+- The system handles more than a dozen forms, including the S-1, the S-3, and (as John recalls) the N-1.
+
+## Solution
+
+- Numbers:
+  + A JSON object holds the inputs.
+  + A Python script turns the inputs into the financial reports.
+  + The AI does no math. It copies the reports into the filing.
+- Consistency across sections, through a data dictionary:
+  + Start with the decisions already made about the company.
+  + For each section and its template, ask what kinds of information the section needs.
+  + For each kind, ask whether an earlier section needs it too, and if so, what name it used.
+  + Repeat for every section. The result is a glossary of terms, the data dictionary.
+  + Then synthesize values for every term and store them in a file.
+  + The AI writes each section's text from the data dictionary.
+  + The QC loop checks each section.
+  + After the last section, a separate pass checks the whole document for inconsistencies and for agreement with the data dictionary.
+- From earlier notes:
+  + AI compared the synthetic filings to real ones. Each difference it found became a fix to the process. The differences were length, the detail in the numbers, and voice.
+  + Each filing got its own persona, so each had its own voice.
+- Change pairs:
+  + v1, then v2 with a targeted change. John made the change, so he knew what the system should highlight.
+  + The first filing took about 8 hours. Making the changed versions was much faster.
+  + John made only a few, enough to cover the tests he needed.
+
+## Results
+
+- As a general rule, the system worked.
+- One filing exposed an extractor bug. The rules the extraction team imposed meant a reasonable-looking condition produced no extracted data, because the rules required it. (The details stay private.)
+- The pairs showed UAT testers that extraction worked.
+
+## Recognition
+
+- David, the product person, was impressed. John doesn't know how closely he looked.
+- The extraction team told David they were starting a synthetic data generation project. David said, "our QA guy already did it."
+- David shared John's work with them. They were impressed too, and they and John talked about what each was doing.
+- Their goal was different: deliberately injecting problems into filings.
+- John's process could have done that. He would have needed to know what kinds of problems are possible and how to identify them. He didn't have the domain knowledge, and it wasn't his task. Extractor correctness was their problem.
+
+## Why John finished first
+
+- A more limited scope.
+- John used Kiro. They were building it from scratch as a web service.
+- John likes their approach. He was on a deadline and didn't have leave to build that kind of thing.
+- John wishes he had been on that team.
