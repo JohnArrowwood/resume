@@ -52,3 +52,26 @@ The build adds the heading, so this file has none.
 - Building the N models needs no human: it's a standard pipeline in a loop.
 - Own NEAT implementation and Coursera ML classes, taken while at Disney.
 - Understands ML judgment: what the data has to cover, why models take shortcuts, and why they fail.
+- Built ai-cli in Python, a quality system to get work from AI that he can trust. Built on his own time.
+- Each step runs a fresh agent with a structured prompt and must write an output file.
+- Code checks each output against a JSON Schema. Errors go back to the model until the file passes.
+- The QC loop: one agent proposes changes, a second rules on each, a third applies them, and a fourth checks the diff.
+- A schema built fresh each round forces the judge to rule on every change and blocks any status move the workflow forbids.
+- A rejection stands once a second review confirms it. Confirmed rejections go back to the proposer as examples.
+- Each role runs at its own effort level. The harness saves every artifact with a timestamp, so anyone can audit a run.
+- Held to a quality gate: 100% test coverage, property tests, type checks, and security scans.
+- One process ran 56,000 tasks. More than 100,000 inferences in all.
+- The audit trail was for tuning prompts. Kept and run across models, it would also compare the models on real work.
+- Use the QC loop as the judge, add endless generated problems, and you get evaluation that never goes stale.
+- The QC prompts are the same for every task, so tuning them is tuning across all tasks. Hard to overfit, hard to game.
+- Found a corner case in the extractor's rules: a bug, written up for the team that owns the prompts.
+- Found a back-end service that took reference data from the UI without checking it. Called it "a hole big enough to drive a Mack truck through." Fixed at once.
+- When people push back, he shares the facts and they talk it through. Most findings need no fight.
+- Built an interview tool for technical screens. The problems have right answers, but the path to the answer is what counts.
+- Simple to state and hard to work through, with twists that break the easy answer, like "cat" is not an anagram of "cat."
+- Test first: candidates turn GIVEN/WHEN/THEN criteria into tests, then add their own.
+- The tool rejects a test that matches one they already have. Finding a hidden test unlocks it, so coverage shows as a count.
+- A built-in test runner shows which tests pass, so candidates reason from failures.
+- The verdict is a level: junior, mid, senior, or not qualified.
+- After recruiter screening, about half finished in an hour. The best finished in 15 minutes.
+- It tested reasoning, not recall. It showed how well people could apply what they know to new code problems.
