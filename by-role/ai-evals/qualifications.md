@@ -7,3 +7,4 @@ The build adds the heading, so this file has none.
 - Automating AI workflows for evaluation and quality control where no single inference is trusted.
 - Synthesizing realistic domain-specific artifacts (e.g., SEC filings, personas) with known ground truth.
 - Modeling a problem domain to test generalization by ruling out memorization.
+- Decades of implementing Domain Specific Languages to produce human-readable test and process automation.

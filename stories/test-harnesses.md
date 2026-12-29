@@ -63,3 +63,11 @@ These are the source notes for the test harnesses story, gathered in conversatio
 
 - John's harnesses let you think like a human and express yourself the way a human does, with only minor compensation for the fact that a computer has to interpret it.
 - Most people do it the other way and force themselves to think in code.
+
+## What it shows an evaluation team
+
+- The resume bullet: "Decades of implementing Domain Specific Languages to produce human-readable test and process automation."
+- John's first test DSL dates to 2003.
+- Skills it shows:
+  + Eval harness.
+  + Eval automation.
