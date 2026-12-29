@@ -50,3 +50,8 @@ These are the source notes for the load testing story, gathered in conversation 
 
 - Loose ranges mean a lot of performance variance, so it's time to figure out why. A result outside tight ranges also means it's time to figure out why.
 - The purpose of testing is to trigger attention when attention is needed, not to assert a supposed truth about the system.
+
+## What it shows an evaluation team
+
+- The resume bullet: "Using data, especially visualizations, to effectively communicate findings."
+- The graph of the background task convinced ops and security without anyone needing to trust John: the dips were visible, repeated every 30 minutes, and lined up with the job's schedule.

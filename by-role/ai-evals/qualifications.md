@@ -8,3 +8,4 @@ The build adds the heading, so this file has none.
 - Synthesizing realistic domain-specific artifacts (e.g., SEC filings, personas) with known ground truth.
 - Modeling a problem domain to test generalization by ruling out memorization.
 - Decades of implementing Domain Specific Languages to produce human-readable test and process automation.
+- Using data, especially visualizations, to effectively communicate findings.
