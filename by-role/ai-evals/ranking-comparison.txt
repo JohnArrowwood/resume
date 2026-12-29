@@ -97,3 +97,56 @@ weighted-scoring vs vibe              shared 33  Spearman +0.57
        set-cover vs top-k-sort        shared 39  Spearman +0.57
        set-cover vs vibe              shared 36  Spearman +0.33
       top-k-sort vs vibe              shared 39  Spearman +0.58
+
+Spread of ranks, for terms in at least 4 lists, sorted by median rank.
+An absent term counts as rank 51. IQR = spread of the middle half of its ranks (small = methods agree).
+
+Term                         Median   IQR  greedy weight person set-co top-k- vibe
+Rubric design                   1.5   1.0       1     11      2      1      1      2
+Judge reliability               3.0   3.8       3      7      1     25      2      3
+Perturbation testing            4.0   2.2       2      5      4      2      4     15
+Generalization gap              4.5   4.0       5      4      3     19      3      8
+Synthetic data generation       5.5   6.2       6      2     20      3     11      5
+Ground truth by construction    7.0   3.8       7      1      7      6     12     11
+LLM-as-judge                    8.0   8.2      11     14     26      5      5      1
+Meta-evaluation                11.0  10.2      21      8     12      -     10      6
+Test generation                11.5   9.0      18     13     10     28      6      7
+Eval harness                   12.5  13.2       4     20     15     10     20      4
+Statistical power              14.5  13.8       8      -      6     26     15     14
+Repeated sampling              14.5  15.8      25      -      5      4     16     13
+Out-of-distribution testing    15.0  10.0      13     17      8     20      8     30
+Resisting gaming               16.0   7.8       9     18     14     12     21     31
+Defining the construct         16.5   7.8      17     39     11     21      7     16
+Continuous evaluation          17.5   6.0      10     16     16     35     23     19
+Error analysis                 18.5  10.0      14     15     22     34     25     10
+Capability elicitation         20.5  25.2      15     12     48     42     26     12
+Distribution matching          22.5   6.2      44     22     19     27     18     23
+Metric limits                  22.5  18.5      12     28     17      9     33     33
+Latent capability              23.0   3.8      24     23     13     23     19     27
+Testing generalization         23.0  14.0      27      6      9     24     22      -
+Red-teaming                    23.5  21.8      16     34     33      7     31      9
+Structural variation           26.5  23.0       -     29     18     22     24      -
+Multi-agent review             27.5  13.8      31     24     21      -     40     24
+Process evaluation             29.5  13.8      19     33     45     13     35     26
+Discriminating power           30.0  10.2      20     31     24     37     29      -
+Deterministic checks           30.5  10.0      30     42     29     31     17     43
+Hallucination                  31.0   6.5      28      -     36     30     32     22
+Training feedback              31.5  12.8      26     40      -     36     27     18
+Failure discovery              33.0  18.5      34      3     32     38     14      -
+Adversarial items              34.0   7.2      47     35     27     33     28     37
+Generalization                 34.0  31.0       -      9     39     29     13      -
+Eval automation                34.5  20.2      43     19     30      -      9     39
+Data diversity                 35.5  15.5      33     27      -     32     38      -
+Scale                          36.0  27.2      22      -     47     11      -     25
+Root cause analysis            36.5  26.2      35      -     38      8      -     17
+Item design                    37.0   5.0      38     32     40     41     34     36
+Experimental design            38.0   4.2      39     37     41      -     36     32
+Reproducibility                38.5   9.8      32     44     23     40     37      -
+Persona design                 38.5  25.8      49     21      -     15     48     29
+Constrained judging            39.5  13.8       -     10     25     43     39     40
+Judge optimization             40.5  12.2      37     45     31      -     30     44
+Output validation              42.0  12.8      45     36     28     39      -      -
+Human evaluation               43.0  12.8      29     43     46     48     43     21
+Bias detection                 44.0  10.2      36      -     43      -     45     38
+Coverage                       44.0  13.5      41     26      -      -     47     35
+Adversarial robustness         46.5   8.0      23      -     42     49     44      -
