@@ -20,6 +20,8 @@ These are the source notes for the load testing story, gathered in conversation 
 - Asked about a one-point improvement, John would press for details: sample size, methodology, confidence, margin of error, and how it was achieved. The textbook answer stops at the statistics. The part that matters is how they got the improvement, and why it's so small.
 - A real result must be reliably reproducible. Statistics can estimate that, but it's math as a shortcut for repeating the test. It gives the odds that a result was an anomaly, not proof that it wasn't.
 - Two nearly identical results make it much more likely the result is meaningful. If the second run differs significantly, repeat until the variance is characterized.
+- Pass/fail ranges came from statistical analysis of the last N runs. A result had to vary by a statistically significant amount to warrant attention.
+- John built code that analyzed the run history and calculated the ranges for the assertions, so the tests didn't fail on noise.
 - John used Tukey's fences to tell a normal peak from an outlier, and analyzed the data without the outliers.
 - He built a model of production traffic from Splunk logs, and a simulation you can tune, and used it to size the servers.
 - Characterizing production traffic:
