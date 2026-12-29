@@ -1,0 +1,36 @@
+# Personas
+
+These are the source notes for the personas story, gathered in conversation with John. The finished story gets written from them later. For now they hold the facts, and the wording comes later.
+
+## Setting
+
+- John built his first rich personas more than a year before the SEC filing synthesis.
+
+## Task
+
+- Get work done. John wasn't trying to validate a model.
+- John uses personas mostly for requirements elicitation and market validation.
+- More broadly, personas let John look at a thing from perspectives other than his own.
+
+## How John uses personas
+
+- A persona moves the model off its default voice (the centroid), so it sees more than the default voice can.
+- John asks the model for "the next obvious question." When it runs out, a new perspective gives it more to ask.
+- To find perspectives, John finds experts on a topic and has them name more experts. He stops when a new expert adds little.
+- The snowball is interactive. It isn't done by hand, and it isn't fully automatic.
+- John has a cast of personas for the FINRA world, including the people a product manager would call the customer.
+- Sofia, one of those personas, draws people out in a way the default model can't.
+
+## Persona design
+
+- Built step by step.
+- Each trait has a cause in the persona's history.
+- Each persona has known blind spots and wrong beliefs.
+- Rules ("do this, don't do that") don't change model behavior well. A belief with events behind it does.
+- A belief with a history carries over to cases nobody wrote down.
+- Building one persona takes about an hour of inference.
+
+## Model weaknesses found
+
+- A hard task, like fixing a file to pass a linter, makes a model drop the persona voice.
+- If nothing but prompting draws out a capability, the model didn't learn when to use it.
