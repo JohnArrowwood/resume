@@ -68,6 +68,9 @@ These are the source notes for the LLM-as-judge story. The finished story gets w
 - John never ran the QC prompts on the same task twice. Every task was new, so each change to the prompts met work it wasn't tuned on.
 - John told whether a prompt worked by watching runs play out in the terminal. He could read the output of each stage, notice when a stage was being pedantic, and see whether the next stage caught it.
 - When a stage was pedantic and the next stage missed it, John made small tweaks to both prompts. That's how "Good enough really is good enough" got into the prompt.
+- Most tweaks were meant to make a stage catch more, not less. If it still didn't catch what it should, the tweak hadn't landed.
+- John built the loop for personal use, not enterprise use, so he didn't run formal regression checks.
+- He designed a prompt optimization loop (not built). His hand tuning got the QC prompts good enough first. He intends to run the loop on them once it exists.
 
 ## What it could become
 
