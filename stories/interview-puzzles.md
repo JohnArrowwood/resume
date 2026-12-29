@@ -50,3 +50,4 @@ These are the source notes for the interview puzzles story, gathered in conversa
 
 - Benchmark scores are like standardized tests, and they share the flaws of standardized tests.
 - Some schools teach to the test, so they get higher scores. They produce people who take tests well, but that doesn't prepare them for life.
+- What a lab believes about its benchmark scores depends on who you ask. The PR people see bragging rights. The technologists assume the scores measure capability objectively. Hopefully they know, deep down, that it's a farce.
