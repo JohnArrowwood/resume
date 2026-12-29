@@ -50,3 +50,5 @@ These are the source notes for the test harnesses story, gathered in conversatio
   + Builds the input file, pre-fills the output with SOMETIMES, and generates a JSON Schema with the question and dimension IDs fixed as constants, so the AI can't change them.
   + Merges each result back into the question's file.
   + Tracks average time per task and prints an estimate of the time remaining.
+- Nobody scores results they intend to use. The QC step in every ai-cli call evaluates each output and fixes it before the script accepts it.
+- To evaluate a model, John would build a separate tool for LLM-as-judge, or use an existing one. He could also run the judge through ai-cli or something like it, so the judge's own output gets quality checked.
