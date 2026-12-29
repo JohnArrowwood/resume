@@ -70,5 +70,7 @@ These are the source notes for the personas story, gathered in conversation with
 - At its core it's System 1: fast, associative recall.
 - The generalization gap is whether the model learned enough to recognize when relevant information is relevant.
 - It comes down to how well the user's query matches something the model learned to associate with the facts or ideas that help it complete the task.
+- Testing the generalization gap means testing whether the way a person wants to elicit a behavior is adequate to elicit it.
+- What that really tests is the adequacy of the training data.
 - A persona works because it changes the trigger.
 - John wants LLMs to generalize. His experience says they don't.
