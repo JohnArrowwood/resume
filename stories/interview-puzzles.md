@@ -30,3 +30,15 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - Most of the time, a candidate's first solution failed the identical-string case.
 - John gave the puzzle to Claude and ChatGPT on the page itself. They did about as well as a human, for the most part. Like a human, they didn't produce the optimal solution.
 - John thinks Claude and ChatGPT also failed the identical-string rule on their first try, but he doesn't remember for sure.
+
+## Applying it to a model (John's approach, not yet built)
+
+- Build a model of the problem itself: its components, and the relationships between them that have to be understood.
+- Use AI to help come up with variations of every component and parameter, so the problem can be presented in a wide array of variations.
+- Find variations that take two steps to recognize, where the first step transforms the problem into the familiar pattern.
+- Have AI produce a vast array of examples, each written by one of hundreds or thousands of rich personas, so the language varies.
+- Those are the happy-path versions. Then add variations with extraneous information, with necessary information omitted, and so on.
+- See what the model makes of all of them.
+- If the model generalized well, it should still mostly solve the two-step versions and the versions with extraneous information.
+- If it solves only some percentage of the variants, the training data is inadequate. John would offer to help fill the gaps.
+- The parts are built elsewhere: assumption traps in the interview puzzles, structured synthesis in the SEC filings, and rich personas.
