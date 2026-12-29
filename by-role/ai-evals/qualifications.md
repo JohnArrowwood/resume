@@ -5,3 +5,4 @@ The build adds the heading, so this file has none.
 -->
 - Creating **rubrics** (including a rubric of rubrics) to support **LLM-as-judge**.
 - Automating AI workflows for evaluation and quality control where no single inference is trusted.
+- Synthesizing realistic domain-specific artifacts (e.g. SEC filings) with known ground truth.

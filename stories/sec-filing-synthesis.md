@@ -95,3 +95,11 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
 
 - Use code for what code is good at. Use AI for what AI is good at.
 - Here, code did the math and AI wrote the prose.
+
+## What it shows an evaluation team
+
+- The resume bullet: "Synthesizing realistic domain-specific artifacts (e.g. SEC filings) with known ground truth."
+- Skills it shows:
+  + Synthetic data generation.
+  + Ground truth by construction.
+  + Distribution matching.
