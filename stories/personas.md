@@ -40,6 +40,7 @@ These are the source notes for the personas story, gathered in conversation with
   + Size.
   + Varying levels of detail, such as stopping to address linting errors.
   + Mistakes, most of all.
+  + The model loves to refer back to what it has seen. Once a mistake is in the context, the odds of it repeating the mistake go up sharply.
 - Cleaning polluted context:
   + Shift the focus to asking the AI to summarize what the work has been, to find the throughline.
   + Iteratively and interactively, turn the summary into what the work is and where it stands in the process.
