@@ -35,9 +35,16 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
   + The AI writes each section's text from the data dictionary.
   + The QC loop checks each section.
   + After the last section, a separate pass checks the whole document for inconsistencies and for agreement with the data dictionary.
-- From earlier notes:
+- Validation:
+  + The goal was a filing the system extracts from successfully, not a perfect one.
+  + John validated by asking questions, probing, and comparing.
+- Comparison with real filings:
   + AI compared the synthetic filings to real ones. Each difference it found became a fix to the process. The differences were length, the detail in the numbers, and voice.
-  + Each filing got its own persona, so each had its own voice.
+  + Voice mattered most. The first version had no rich persona, so its text gave the filing away as synthetic.
+  + John didn't have to fix that, but the fix was simple, so he did.
+  + He already had a skill for rich persona generation. A small change let it run fully autonomously.
+  + The filing synthesis invokes the skill in autonomous mode at the right point in the workflow, so each filing gets its own persona and its own voice.
+  + A final pass rewrites the filing in the persona's voice. That resolved the voice problem.
 - Change pairs:
   + v1, then v2 with a targeted change. John made the change, so he knew what the system should highlight.
   + The first filing took about 8 hours. Making the changed versions was much faster.
