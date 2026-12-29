@@ -71,7 +71,9 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
 - AI can't do math, so John started with the financial generator script.
 - The Zero Trust QC loop already existed.
 - John never tried it without the Zero Trust QC loop, because he had already learned that lesson.
-- A first attempt, with the QC loop but without the data dictionary or section-by-section synthesis, produced documents about 25% of the length they needed to be. John then built the data dictionary and synthesis of one section at a time, with QC on each section and on the whole filing.
+- A first attempt generated the whole filing in one inference, with the QC loop. It produced documents about 25% of the length they needed to be.
+- John then split the work into sections, synthesized in parallel, with QC on each section and on the whole filing.
+- One inference doesn't need a data dictionary. Sections built in parallel do, because no section sees the others.
 - Building the process took about 2 weeks, even though the finished process takes a full day (about 8 hours) to synthesize one base filing.
 - Validating the work took most of those 2 weeks. It needed little iteration, because John already knew the techniques.
 
