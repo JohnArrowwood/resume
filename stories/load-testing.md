@@ -22,6 +22,8 @@ These are the source notes for the load testing story, gathered in conversation 
 - Two nearly identical results make it much more likely the result is meaningful. If the second run differs significantly, repeat until the variance is characterized.
 - Pass/fail ranges came from statistical analysis of the last N runs. A result had to vary by a statistically significant amount to warrant attention.
 - John built code that analyzed the run history and calculated the ranges for the assertions, so the tests didn't fail on noise.
+- There were no performance tests until John built them. At first, deciding whether to report an issue was manual, with a detailed analysis of every run.
+- The automated thresholds cut that manual work. If a run doesn't fail, no detailed analysis is needed. If it fails, that doesn't raise an alarm. It means doing the analysis on that run, and probably repeating the run.
 - John used Tukey's fences to tell a normal peak from an outlier, and analyzed the data without the outliers.
 - He built a model of production traffic from Splunk logs, and a simulation you can tune, and used it to size the servers.
 - Characterizing production traffic:
