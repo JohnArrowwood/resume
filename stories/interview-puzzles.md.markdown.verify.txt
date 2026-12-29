@@ -1,0 +1,154 @@
+MARKDOWN QUALITY GATE — Correcting these findings is REQUIRED.
+You pass the gate by writing clear and correct prose that is cleanly formatted.
+The linting rules are never _wrong_.  They are a proxy for readability.
+If readability or clarity goes down in an attempt to pass the gate, you failed.
+Line numbers below are authoritative — edit the exact numbered line shown.
+
+Rules that fired:
+  cspell:unknown-word — Fix the spelling or add the term to allowlist.
+  textlint:rousseau — Prose flagged weak, wordy, or hard to read.  Write for a younger/less educated audience and/or a weaker agent model.
+  readability:readability — Write plainly.  Target age 16.  If they can understand it, anyone can.
+  textlint:write-good — Weak or wordy phrasing; Write for a younger/less educated audience and/or a weaker agent model.
+  identifier:no-prepositions — Remove prepositions (of, to, in) from the identifier.
+
+   5 | ## The tool
+   6 | 
+>  7 | - Code lives in `~/src/sdet-interview-puzzles/`. Each puzzle has its own folder (such as anagrams and dedup) that plugs into a shared interface in `ui/`.
+>  8 | - The candidate writes test cases first. The tool checks each test against John's reference solution and rejects a test whose expected output is wrong.
+   9 | - The tool maps each accepted test to the acceptance criteria it covers.
+> 10 | - Some criteria are hidden. A hidden criterion appears only once a candidate's test covers it. The counter shows covered, identified, and total, so the candidate knows more exist without knowing what they are.
+> 11 | - When the candidate runs their code, the tool tests it against every criterion's example, hidden ones included. A failure shows a hint that explains the criterion.
+> 12 | - Once the code passes every criterion, the tool runs 100 randomly generated test cases, to catch code written to the examples.
+  13 | - Performance analysis runs once the basic "cat" cases work.
+  14 | 
+  15 | ## The anagram puzzle
+  16 | 
+> 17 | - The user story: a content moderator wants to detect anagrams used to hide messages that coordinate illegal activity.
+  18 | - The problem changes rules from the textbook version:
+  19 |   + A string isn't an anagram of itself. "cat" isn't an anagram of "cat."
+> 20 |   + Meaningful spaces matter, and extraneous spaces don't.
+  21 |   + Case matters.
+> 22 |   + The function compares characters, not bytes, and doesn't do Unicode normalization.
+  23 | - The problem definition states the changed rules.
+> 24 | - Another rule that throws people off: "dogs cat" and "dog scat" are anagrams, even though "cat" isn't an anagram of "cat." Only the space moved, and that counts as rearranging.
+  25 | - Each rule like this exists to identify an assumption and trap it.
+  26 | - It has 24 acceptance criteria. Candidates see 7 at the start. The other 17 stay hidden until a test covers them.
+Findings in these lines:
+  line 7 col 24  cspell:unknown-word — Unknown word "sdet"
+  line 7 col 103  cspell:unknown-word — Unknown word "dedup"
+  line 8 col 41  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 8 col 42  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 10 col 17  textlint:rousseau — warning(passive) "are hidden" may be passive voice Suggestions: => hid
+  line 10 col 17  textlint:write-good — "are hidden" may be passive voice
+  line 10 col 56  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 10 col 56  textlint:write-good — "only" can weaken meaning
+  line 10 col 95  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 10 col 96  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 11 col 1  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 11 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 12 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 17 col 1  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 17 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 20 col 3  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 22 col 3  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 24 col 3  textlint:rousseau — warning(readibility) sentence is very hard to read
+  line 24 col 125  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 24 col 125  textlint:write-good — "Only" can weaken meaning
+
+  29 | 
+  30 | - Most of the time, a candidate's first solution failed the identical-string case.
+> 31 | - John gave the puzzle to Claude and ChatGPT on the page itself. They did about as well as a human, for the most part. Like a human, they didn't produce the optimal solution.
+> 32 | - John thinks Claude and ChatGPT also failed the identical-string rule on their first try, but he doesn't remember for sure.
+  33 | 
+  34 | ## Applying it to a model (John's approach, not yet built)
+  35 | 
+> 36 | - Build a model of the problem itself: its components, and the relationships between them that have to be understood.
+> 37 | - Use AI to help come up with variations of every component and parameter, so the problem can be presented in a wide array of variations.
+> 38 | - Find variations that take two steps to recognize, where the first step transforms the problem into the familiar pattern.
+> 39 | - Have AI produce a vast array of examples, each written by one of hundreds or thousands of rich personas, so the language varies.
+> 40 | - Those are the happy-path versions. Then add variations with extraneous information, with necessary information omitted, and so on.
+> 41 | - See what the model makes of all of them.
+> 42 | - If the model generalized well, it should still mostly solve the two-step versions and the versions with extraneous information.
+> 43 | - If it solves only some percentage of the variants, the training data is inadequate. John would offer to help fill the gaps.
+  44 | - A fixed set of prompts compares versions of a model. Varying the prompts tests whether one model generalized.
+> 45 | - Either way, run each prompt N times. A model can give more than one answer to the same prompt, and byte-for-byte identical prompts can yield different responses.
+> 46 | - To see what the model can do, compare the many variations and identify the outliers.
+> 47 | - Generating the test prompts:
+  48 |   + Deterministic code varies the parameters, the same way John generates exhaustive test matrices.
+  49 |   + A workflow feeds each parameter set to an AI, which extrapolates and writes a document that is the prompt.
+  50 |   + QC makes sure the prompts aren't formulaic.
+> 51 |   + Then the prompts are evaluated.
+> 52 |   + Writing a problem and solving it are two different tasks, and the model's hand is held during problem definition. So gaps shared by the generator and the model under test matter less.
+> 53 | - John has generated exhaustive test matrices with deterministic code many times. One case was at Iovation in 2006: more than half a dozen parameters with several options each, and a script that produced 595 test cases with the code to run them.
+> 54 | - The parts are built elsewhere: assumption traps in the interview puzzles, structured synthesis in the SEC filings, and rich personas.
+  55 | 
+  56 | ## Philosophy
+Findings in these lines:
+  line 31 col 101  textlint:write-good — "for the most part" is wordy or unneeded
+  line 32 col 1  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 32 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 36 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 36 col 104  textlint:rousseau — warning(passive) "be understood" may be passive voice Suggestions: => understood
+  line 36 col 104  textlint:write-good — "be understood" may be passive voice
+  line 37 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 37 col 95  textlint:rousseau — warning(passive) "be presented" may be passive voice
+  line 37 col 95  textlint:write-good — "be presented" may be passive voice
+  line 38 col 1  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 38 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 39 col 21  textlint:rousseau — warning(weasel) "vast" is a weasel word
+  line 39 col 21  textlint:write-good — "vast" is a weasel word
+  line 40 col 38  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 41 col 31  textlint:rousseau — suggestion(simplicity) "all of" has a simpler alternative Suggestions: => All
+  line 41 col 31  textlint:write-good — "all of" is wordy or unneeded
+  line 42 col 1  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 42 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 42 col 50  textlint:rousseau — warning(weasel) "mostly" is a weasel word
+  line 42 col 50  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 42 col 50  textlint:write-good — "mostly" is a weasel word and can weaken meaning
+  line 43 col 16  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 43 col 16  textlint:write-good — "only" can weaken meaning
+  line 45 col 39  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 45 col 40  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 45 col 102  identifier:no-prepositions — Identifier "byte-for-byte" breaks no-prepositions
+  line 46 col 45  textlint:rousseau — warning(weasel) "many" is a weasel word
+  line 46 col 45  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 46 col 45  textlint:write-good — "many" is a weasel word and can weaken meaning
+  line 47 col 1  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 51 col 22  textlint:rousseau — warning(passive) "are evaluated" may be passive voice
+  line 51 col 22  textlint:write-good — "are evaluated" may be passive voice
+  line 52 col 84  textlint:rousseau — warning(passive) "is held" may be passive voice Suggestions: => held
+  line 52 col 84  textlint:write-good — "is held" may be passive voice
+  line 52 col 118  textlint:rousseau — suggestion(so) omit 'So' from the beginning of sentences
+  line 52 col 119  textlint:write-good — "So" adds no meaning
+  line 53 col 1  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 53 col 71  textlint:rousseau — warning(weasel) "many" is a weasel word
+  line 53 col 71  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 53 col 71  textlint:write-good — "many" is a weasel word and can weaken meaning
+  line 53 col 82  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 53 col 99  cspell:unknown-word — Unknown word "Iovation"
+  line 53 col 156  textlint:rousseau — warning(weasel) "several" is a weasel word
+  line 53 col 156  textlint:write-good — "several" is a weasel word
+  line 54 col 1  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 54 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+  line 54 col 13  textlint:rousseau — warning(passive) "are built" may be passive voice Suggestions: => built
+  line 54 col 13  textlint:write-good — "are built" may be passive voice
+
+  58 | - Benchmark scores are like standardized tests, and they share the flaws of standardized tests.
+  59 | - Some schools teach to the test, so they get higher scores. They produce people who take tests well, but that doesn't prepare them for life.
+> 60 | - What a lab believes about its benchmark scores depends on who you ask. The PR people see bragging rights. The technologists assume the scores measure capability objectively. Hopefully they know, deep down, that it's a farce.
+  61 | - The purpose of a benchmark is to measure generalization. It becomes a farce once its problems leak into training, because then it measures recall.
+  62 | - A test that proves generalization uses unique examples and more than one version of each kind of problem.
+> 63 | - The obstacle is cost. Coming up with problems is expensive. John works on the assumption that AI help can bring that cost down.
+  64 | - Designing problems is the expensive part, as with a textbook. Each problem has to test a specific concept with a verifiable answer. A model of the problem puts the expertise in once, and AI can generate variations within it.
+> 65 | - John hasn't proven that works with AI. He has proven the idea with deterministic code, in exhaustive test matrix generation.
+  66 | 
+  67 | ## What it shows an evaluation team
+  68 | 
+> 69 | - The resume bullet: "Modeling a problem domain to test generalization by ruling out memorization."
+  70 | - Each variation is unique, so the model can't have memorized it. If the model passes, memorization doesn't explain the result.
+  71 | - The skill applies to software, people, and models. Software that's correct for every input generalizes, in the spirit of the word.
+Findings in these lines:
+  line 60 col 109  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 63 col 16  textlint:write-good — "is cost" may be passive voice
+  line 65 col 42  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms
+  line 69 col 1  readability:readability — Unexpected hard to read sentence, according to 4 out of 7 algorithms

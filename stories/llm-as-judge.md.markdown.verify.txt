@@ -1,0 +1,21 @@
+MARKDOWN QUALITY GATE — Correcting these findings is REQUIRED.
+You pass the gate by writing clear and correct prose that is cleanly formatted.
+The linting rules are never _wrong_.  They are a proxy for readability.
+If readability or clarity goes down in an attempt to pass the gate, you failed.
+Line numbers below are authoritative — edit the exact numbered line shown.
+
+Rules that fired:
+  textlint:rousseau — Prose flagged weak, wordy, or hard to read.  Write for a younger/less educated audience and/or a weaker agent model.
+  textlint:write-good — Weak or wordy phrasing; Write for a younger/less educated audience and/or a weaker agent model.
+
+  68 | - John never ran the QC prompts on the same task twice. Every task was new, so each change to the prompts met work it wasn't tuned on.
+  69 | - John told whether a prompt worked by watching runs play out in the terminal. He could read the output of each stage, notice when a stage was being pedantic, and see whether the next stage caught it.
+> 70 | - When a stage was pedantic and the next stage missed it, John made small tweaks to both prompts. That's how "Good enough really is good enough" got into the prompt.
+> 71 | - Most tweaks were meant to make a stage catch more, not less. If it still didn't catch what it should, the tweak hadn't landed.
+  72 | - John built the loop for personal use, not enterprise use, so he didn't run formal regression checks.
+  73 | - He designed a prompt optimization loop (not built). His hand tuning got the QC prompts good enough first. He intends to run the loop on them once it exists.
+Findings in these lines:
+  line 70 col 123  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 70 col 123  textlint:write-good — "really" can weaken meaning
+  line 71 col 15  textlint:rousseau — warning(passive) "were meant" may be passive voice Suggestions: => meant
+  line 71 col 15  textlint:write-good — "were meant" may be passive voice

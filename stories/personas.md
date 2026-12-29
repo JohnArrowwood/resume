@@ -64,22 +64,7 @@ These are the source notes for the personas story, gathered in conversation with
 
 ## Philosophy
 
-- The model memorizes. That's both its power and its problem.
-- It knows things, but recall has to be triggered by something it has seen before.
-- It approximates generalization by smoothing across its training data. It doesn't truly generalize.
-- At its core it's System 1: fast, associative recall.
-- The generalization gap is whether the model learned enough to recognize when relevant information is relevant.
-- It comes down to how well the user's query matches something the model learned to associate with the facts or ideas that help it complete the task.
-- Testing the generalization gap means testing whether the way a person wants to elicit a behavior is adequate to elicit it.
-- What that really tests is the adequacy of the training data.
-- A persona works because it changes the trigger.
-- John wants LLMs to generalize. His experience says they don't.
-- When AI first came out, John explored it and broke it freely just by chatting with it. He characterized it manually:
-  + Ask a question Stack Overflow (or the like) can answer, and it gives a good, or at least popular, answer.
-  + Ask a question the internet is silent on, and it may or may not get it right.
-  + Ask a question most people get wrong, and it's likely to get it wrong too.
-- It's a fancy parrot. It echoes what it has been told.
-- John doesn't push a model to the edge to see what breaks. He pushes it to the edge trying to get it to do something he finds valuable.
+- A persona works because it changes the trigger. [Recall vs. generalization](recall-vs-generalization.md) explains why that matters.
 
 ## Plans (not built)
 

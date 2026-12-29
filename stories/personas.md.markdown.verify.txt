@@ -1,0 +1,75 @@
+MARKDOWN QUALITY GATE — Correcting these findings is REQUIRED.
+You pass the gate by writing clear and correct prose that is cleanly formatted.
+The linting rules are never _wrong_.  They are a proxy for readability.
+If readability or clarity goes down in an attempt to pass the gate, you failed.
+Line numbers below are authoritative — edit the exact numbered line shown.
+
+Rules that fired:
+  textlint:rousseau — Prose flagged weak, wordy, or hard to read.  Write for a younger/less educated audience and/or a weaker agent model.
+  textlint:write-good — Weak or wordy phrasing; Write for a younger/less educated audience and/or a weaker agent model.
+  readability:readability — Write plainly.  Target age 16.  If they can understand it, anyone can.
+  cspell:unknown-word — Fix the spelling or add the term to allowlist.
+
+   9 | ## Task
+  10 | 
+> 11 | - Get work done. John wasn't trying to validate a model.
+> 12 | - John uses personas mostly for requirements elicitation and market validation.
+  13 | - More broadly, personas let John look at a thing from perspectives other than his own.
+  14 | 
+Findings in these lines:
+  line 11 col 40  textlint:rousseau — suggestion(simplicity) "validate" has a simpler alternative Suggestions: => confirm
+  line 11 col 40  textlint:write-good — "validate" is wordy or unneeded
+  line 12 col 1  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+  line 12 col 22  textlint:rousseau — warning(weasel) "mostly" is a weasel word
+  line 12 col 22  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 12 col 22  textlint:write-good — "mostly" is a weasel word and can weaken meaning
+
+  25 | 
+  26 | - John assumes the model knows everything he knows, and more.
+> 27 | - If its answer is wrong, he asked the wrong question, or the context is polluted.
+  28 | - In work, it doesn't matter whether the model recalled the answer or worked it out. The output is what counts.
+> 29 | - To find the right question, shift left. Move attention earlier, to the moments before the question is asked:
+  30 |   + What is John trying to learn?
+  31 |   + Why does he need it?
+Findings in these lines:
+  line 27 col 71  textlint:rousseau — warning(passive) "is polluted" may be passive voice
+  line 27 col 71  textlint:write-good — "is polluted" may be passive voice
+  line 29 col 102  textlint:rousseau — warning(passive) "is asked" may be passive voice
+  line 29 col 102  textlint:write-good — "is asked" may be passive voice
+
+  41 |   + Varying levels of detail, such as stopping to address linting errors.
+  42 |   + Mistakes, most of all.
+> 43 |   + The model loves to refer back to what it has seen. Once a mistake is in the context, the odds of it repeating the mistake go up sharply.
+  44 | - Cleaning polluted context:
+> 45 |   + Shift the focus to asking the AI to summarize what the work has been, to find the throughline.
+  46 |   + Iteratively and interactively, turn the summary into what the work is and where it stands in the process.
+> 47 |   + Filter out anything that won't be needed going forward.
+  48 |   + Once the summary is right, compact the conversation.
+> 49 |   + The last thing the model sees is then right, and the pollution is compressed away.
+  50 | 
+  51 | ## Persona design
+Findings in these lines:
+  line 43 col 24  textlint:rousseau — suggestion(simplicity) "refer back" has a simpler alternative Suggestions: => refer
+  line 43 col 24  textlint:write-good — "refer back" is wordy or unneeded
+  line 43 col 133  textlint:rousseau — warning(adverbs) adverbs can weaken meaning
+  line 43 col 133  textlint:write-good — "sharply" can weaken meaning
+  line 45 col 87  cspell:unknown-word — Unknown word "throughline"
+  line 47 col 36  textlint:rousseau — warning(passive) "be needed" may be passive voice
+  line 47 col 36  textlint:write-good — "be needed" may be passive voice
+  line 49 col 68  textlint:rousseau — warning(passive) "is compressed" may be passive voice
+  line 49 col 68  textlint:write-good — "is compressed" may be passive voice
+
+  65 | ## Philosophy
+  66 | 
+> 67 | - A persona works because it changes the trigger. [Recall vs. generalization](recall-vs-generalization.md) explains why that matters.
+  68 | 
+  69 | ## Plans (not built)
+Findings in these lines:
+  line 67 col 51  readability:readability — Unexpected hard to read sentence, according to 5 out of 7 algorithms
+
+  71 | - Create thousands of rich personas.
+  72 | - Have each one ask the question the way they would, giving thousands of entry points for triggering recall.
+> 73 | - Do the same for how the answer is expressed, and for the logic that gets there.
+Findings in these lines:
+  line 73 col 34  textlint:rousseau — warning(passive) "is expressed" may be passive voice
+  line 73 col 34  textlint:write-good — "is expressed" may be passive voice

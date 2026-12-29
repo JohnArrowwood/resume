@@ -1,0 +1,25 @@
+MARKDOWN QUALITY GATE — Correcting these findings is REQUIRED.
+You pass the gate by writing clear and correct prose that is cleanly formatted.
+The linting rules are never _wrong_.  They are a proxy for readability.
+If readability or clarity goes down in an attempt to pass the gate, you failed.
+Line numbers below are authoritative — edit the exact numbered line shown.
+
+Rules that fired:
+  textlint:rousseau — Prose flagged weak, wordy, or hard to read.  Write for a younger/less educated audience and/or a weaker agent model.
+  textlint:write-good — Weak or wordy phrasing; Write for a younger/less educated audience and/or a weaker agent model.
+
+  5 | ## Setting
+  6 | 
+> 7 | - FINRA, where John was test lead, directly or indirectly managing 10 people across four projects.
+  8 | - John ran the load tests and made the graphs in Gatling Enterprise, and did the statistics in Splunk, on logs or uploaded CSV files.
+  9 | 
+Findings in these lines:
+  line 7 col 3  textlint:rousseau — suggestion(readibility) sentence is hard to read
+
+  19 | ## The background task
+  20 | 
+> 21 | - Throughput dropped about 20% for 10 minutes, and it did it every 30 minutes, like clockwork.
+  22 | - The graph looked like the crenelations on a castle wall.
+  23 | - John traced it to a background task that ops and security had built into the image.
+Findings in these lines:
+  line 21 col 80  textlint:write-good — "like clockwork" is a cliche
