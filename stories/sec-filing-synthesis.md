@@ -45,6 +45,8 @@ These are the source notes for the SEC filing synthesis story, gathered in conve
   + He already had a skill for rich persona generation. A small change let it run fully autonomously.
   + The filing synthesis invokes the skill in autonomous mode at the right point in the workflow, so each filing gets its own persona and its own voice.
   + A final pass rewrites the filing in the persona's voice. That resolved the voice problem.
+  + To check, John asked a fresh AI chat to compare N synthetic filings with M real ones and report what it observed.
+  + An open-ended task like that pushes the AI hard to find something.
 - Change pairs:
   + v1, then v2 with a targeted change. John made the change, so he knew what the system should highlight.
   + The first filing took about 8 hours. Making the changed versions was much faster.
