@@ -44,3 +44,8 @@ These are the source notes for the load testing story, gathered in conversation 
 - Plot input tokens on one axis and output tokens on the other, with correctness as color or a third axis.
 - If it looks like static, there's no relationship. If output tokens rise with input tokens, or the share of correct answers rises with input length, that tells you something.
 - Visualization is a powerful way to intuit meaning when you don't yet know how to measure or prove it.
+
+## Philosophy
+
+- Loose ranges mean a lot of performance variance, so it's time to figure out why. A result outside tight ranges also means it's time to figure out why.
+- The purpose of testing is to trigger attention when attention is needed, not to assert a supposed truth about the system.
