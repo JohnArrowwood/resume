@@ -66,6 +66,7 @@ These are the source notes for the LLM-as-judge story. The finished story gets w
 - The judge is a fixed instrument. Results compare across tasks and models, because they come from the same ruler.
 - Tuning the QC prompts means tuning them across every task they have ever reviewed. That makes them hard to overfit and hard to game.
 - John never ran the QC prompts on the same task twice. Every task was new, so each change to the prompts met work it wasn't tuned on.
+- John told whether a prompt worked by watching runs play out in the terminal. He could read the output of each stage, notice when a stage was being pedantic, and see whether the next stage caught it.
 
 ## What it could become
 
