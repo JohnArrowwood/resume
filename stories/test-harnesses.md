@@ -12,7 +12,7 @@ These are the source notes for the test harnesses story, gathered in conversatio
 
 - On the FIP team, John built a test DSL that describes the login flow in terms that read almost like English:
 
-  ```javascript
+  ~~~javascript
   Doorbell
     .initiateLogin( url )
     .onLoginScreen()
@@ -23,4 +23,4 @@ These are the source notes for the test harnesses story, gathered in conversatio
       .answerSecurityQuestion( user.securityQuestions )
       .submit()
     .verifyLoginSuccessful()
-  ```
+  ~~~
