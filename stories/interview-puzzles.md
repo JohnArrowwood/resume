@@ -51,3 +51,6 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - Benchmark scores are like standardized tests, and they share the flaws of standardized tests.
 - Some schools teach to the test, so they get higher scores. They produce people who take tests well, but that doesn't prepare them for life.
 - What a lab believes about its benchmark scores depends on who you ask. The PR people see bragging rights. The technologists assume the scores measure capability objectively. Hopefully they know, deep down, that it's a farce.
+- The purpose of a benchmark is to measure generalization. It becomes a farce once its problems leak into training, because then it measures recall.
+- A test that proves generalization uses unique examples and more than one version of each kind of problem.
+- The obstacle is cost. Coming up with problems is expensive. John works on the assumption that AI help can bring that cost down.
