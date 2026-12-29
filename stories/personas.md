@@ -21,6 +21,12 @@ These are the source notes for the personas story, gathered in conversation with
 - John has a cast of personas for the FINRA world, including the people a product manager would call the customer.
 - Sofia, one of those personas, draws people out in a way the default model can't.
 
+## Working assumption
+
+- John assumes the model knows everything he knows, and more.
+- If its answer is wrong, he asked the wrong question, or the context is polluted.
+- In work, it doesn't matter whether the model recalled the answer or worked it out. The output is what counts.
+
 ## Persona design
 
 - Built step by step.
