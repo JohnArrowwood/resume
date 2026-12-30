@@ -31,6 +31,8 @@ These are the source notes for the problem modeling story, gathered in conversat
 - Once the size and scope are known, model the problem and try variations of it, to find what it takes to make the model fail.
 - Then produce examples that make the failure less likely, and give them as feedback so the problem can be fixed.
 - John isn't sure whether that last step oversteps the role.
+- A confirmed mistake doesn't, by itself, show how to prevent the next one. John also needs to know: Is it reproducible? When does it happen, why, and how? How far can he push it?
+- Knowing why lets him write prompts that avoid the problem, and prompts that exhibit it. Those can be turned into feedback for model training.
 - Error analysis is custom work every time, not a tool. John does the first steps routinely: the QC loop flags and confirms a mistake, and he reads it. The rest is how he would take it further.
 
 ## Philosophy
