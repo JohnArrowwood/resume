@@ -58,6 +58,8 @@ These are the source notes for the test harnesses story, gathered in conversatio
   + Tracks average time per task and prints an estimate of the time remaining.
 - Nobody scores results they intend to use. The QC step in every ai-cli call evaluates each output and fixes it before the script accepts it.
 - The run took more than 6 months, and it stopped and restarted hundreds of times. Skipping finished work meant a stop never cost a restart from scratch.
+- It ran unattended. Sometimes the computer ran out of memory and John had to restart it, but the run was largely reliable. He made it restartable from day one.
+- Confidential: the run was for VentureForge, a project in stealth mode. It stays off the resume. If asked, John says he was using AI to gather reference data for a personal project in stealth mode, and nothing more.
 - Early on, a local model summarized the input files, which slowed the process down a lot. It sped up when John removed that step, but it still didn't use the Kiro quota at full speed.
 - Inference time limited the pipeline, and the cost was wall-clock time. John added parallelism so the run would make better use of the quota. With it, the run caught up and kept up with the quota.
 - To evaluate a model, John would build a separate tool for LLM-as-judge, or use an existing one. He could also run the judge through ai-cli or something like it, so the judge's own output gets quality checked.
