@@ -81,6 +81,7 @@ These are the source notes for the personas story, gathered in conversation with
 ## Plans (not built)
 
 - The vision, and what John most wants to prove: a training set that reveals the concepts behind every word, or word pair, with none of the trivia current models are filled with. A model trained on it could be small enough to run locally and still reason and infer, as long as it's trained to look up the facts it needs.
+- John has been planning the first experiment for about a year: a tiny model trained on persona-varied data for one narrow domain, coupled with an ontology, compared against one trained on the same facts written one way.
 - Create thousands of rich personas.
 - Have each one ask the question the way they would, giving thousands of entry points for triggering recall.
 - Do the same for how the answer is expressed, and for the logic that gets there.
