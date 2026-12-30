@@ -12,6 +12,13 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - Once the code passes every criterion, the tool runs 100 randomly generated test cases, to catch code written to the examples.
 - Performance analysis runs once the basic "cat" cases work.
 
+## What the puzzles measure
+
+- Whether a candidate has the skills and tendencies, not the knowledge, that make a good software engineer.
+- Through the interaction, personality too.
+- Can they code? Can they test? Can they translate requirements into tests and code? Do they think in terms of boundary conditions, error conditions, and the like?
+- The puzzles are a simple way of forcing someone to reveal their skills.
+
 ## The anagram puzzle
 
 - The user story: a content moderator wants to detect anagrams used to hide messages that coordinate illegal activity.
