@@ -1,4 +1,6 @@
-# With the technical skills on page 1, the AI principles open page 2.
+# Page 1 is full, so the first section after it opens page 2.
+# Two columns keep the projects from filling a page on their own.
 
-[ai-principles]
+[personal-projects]
 new_page = true
+columns = 2
