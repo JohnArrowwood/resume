@@ -11,12 +11,12 @@ The build adds the heading, so this file has none.
 - Using Socratic questions to evaluate quality even in unfamiliar domains.
 - Modeling a problem domain to test generalization by ruling out memorization.
 - Using rich personas to create deliberate, meaningful bias to explore more of a model's latent knowledge.
-- Decades of implementing Domain Specific Languages to produce human-readable test and process automation.
-- Using data, especially visualizations, to effectively communicate findings.
-- Automatically differentiating significant findings from noise to reduce unnecessary manual analysis.
-- Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing.
 - Varying problems in novel ways to expose flaws that are invisible on the original.
-- Grouping failures by root cause to provide actionable feedback.
-- Deduplicating natural redundancy to maximize coverage while minimizing cost.
+- Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing.
 - Isolating conditions like prompt size and complexity to amplify effects that a realistic mix hides.
+- Deduplicating natural redundancy to maximize coverage while minimizing cost.
 - Building resilient, parallel pipelines to support extremely long-lived processing optimized to balance run time to budget.
+- Decades of implementing Domain Specific Languages to produce human-readable test and process automation.
+- Automatically differentiating significant findings from noise to reduce unnecessary manual analysis.
+- Grouping failures by root cause to provide actionable feedback.
+- Using data, especially visualizations, to effectively communicate findings.
