@@ -23,6 +23,7 @@ These are the source notes for John's view of how AI recalls and how far it gene
 - Testing the generalization gap means testing whether the way a person wants to elicit a behavior is adequate to elicit it.
 - What that really tests is the adequacy of the training data.
 - John wants LLMs to generalize. His experience says they don't.
+- Human psychology is AI psychology. AI is trained on human language, which human psychology shapes. The better a model does at its tasks, the more it has to model human psychology. So a model that is effectively a memorization trick should be expected to show the same traits.
 
 - John's Natural Cognition Model gives a mechanistic explanation of how the operation of neurons gives rise to cognition. It's mostly psychology. Its details are confidential and stay out of these notes.
 
