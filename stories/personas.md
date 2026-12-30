@@ -89,3 +89,7 @@ These are the source notes for the personas story, gathered in conversation with
   + Ask each persona a broad set of questions that explore the problem space, as if it were every word in the dictionary. (How that maps to prompts is still open, but think of "In your own words, how would you explain what ___ means?") Same model, same prompt, 10 responses each.
   + If two personas give the same, or mostly the same, answers, you don't need both. They represent the same pattern.
   + Per concept, too: if 90% of personas give the same basic response to a concept (say, "beer") and a few give very different ones, that's a finding about the concept and about the personas that diverge.
+  + The outliers tell you who to test with for that concept. They also produce variance in how prompts are composed and how they're answered, which can be added to the training corpus.
+  + Ask every version of a question of every persona and compare the answers. That shows which biases help, which leave the response on the mode, and which bias it toward failure.
+  + Once answers are proven correct, have every persona put the correct answer in its own words, for many ways of expressing it.
+  + Train on every mapping of question to answer.
