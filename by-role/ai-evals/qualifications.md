@@ -8,6 +8,7 @@ The build adds the heading, so this file has none.
 - Creating **rubrics** (including a rubric of rubrics) to support **LLM-as-judge**.
 - Automating AI workflows for evaluation and quality control where no single inference is trusted.
 - Synthesizing realistic domain-specific artifacts (e.g., SEC filings, personas) with known ground truth.
+- Using Socratic questions to evaluate quality even in unfamiliar domains.
 - Modeling a problem domain to test generalization by ruling out memorization.
 - Decades of implementing Domain Specific Languages to produce human-readable test and process automation.
 - Using data, especially visualizations, to effectively communicate findings.
@@ -16,7 +17,6 @@ The build adds the heading, so this file has none.
 - Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing.
 - Varying problems in novel ways to expose flaws that are invisible on the original.
 - Grouping failures by root cause to provide actionable feedback.
-- Using Socratic questions to evaluate quality even in unfamiliar domains.
 - Deduplicating natural redundancy to maximize coverage while minimizing cost.
 - Isolating conditions like prompt size and complexity to amplify effects that a realistic mix hides.
 - Building resilient, parallel pipelines to support extremely long-lived processing optimized to balance run time to budget.
