@@ -88,3 +88,4 @@ These are the source notes for the personas story, gathered in conversation with
   + The raw combinations are astronomical. Pairwise filtering, plus dropping combinations that don't make sense, gives a manageable set of starting personas.
   + Ask each persona a broad set of questions that explore the problem space, as if it were every word in the dictionary. (How that maps to prompts is still open, but think of "In your own words, how would you explain what ___ means?") Same model, same prompt, 10 responses each.
   + If two personas give the same, or mostly the same, answers, you don't need both. They represent the same pattern.
+  + Per concept, too: if 90% of personas give the same basic response to a concept (say, "beer") and a few give very different ones, that's a finding about the concept and about the personas that diverge.
