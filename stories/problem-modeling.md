@@ -24,14 +24,14 @@ These are the source notes for the problem modeling story, gathered in conversat
 - John has generated exhaustive test matrices with deterministic code many times. One case was at Iovation in 2006: more than half a dozen parameters with several options each, and a script that produced 595 test cases with the code to run them.
 - The parts are built elsewhere: assumption traps in the [interview puzzles](interview-puzzles.md), structured synthesis in the [SEC filings](sec-filing-synthesis.md), and rich [personas](personas.md).
 
-## Analyzing an error (John's approach, partly built)
+## Analyzing an error
 
 - A model produced an output. A second model said it was a mistake. A third said the reasoning was sound and it is a mistake. John reads it and confirms.
 - Repeat the same prompt many times to find how often it fails. Produce variations and see how often those fail. This is stochastic search, the Monte Carlo method, to isolate the error.
 - Once the size and scope are known, model the problem and try variations of it, to find what it takes to make the model fail.
 - Then produce examples that make the failure less likely, and give them as feedback so the problem can be fixed.
 - John isn't sure whether that last step oversteps the role.
-- The first steps are built: the QC loop flags and confirms the mistake, and John reads it. The repeated sampling and the search for variations aren't built yet.
+- Error analysis is custom work every time, not a tool. John does the first steps routinely: the QC loop flags and confirms a mistake, and he reads it. The rest is how he would take it further.
 
 ## Philosophy
 
