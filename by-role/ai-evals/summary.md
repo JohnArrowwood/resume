@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD041 -->
 <!--
 The summary for AI evaluation roles.
 Written by John. Not finished.
@@ -14,8 +15,6 @@ Open points:
 - Sampling to predict capabilities.
 - Feeding back lessons learned --- **kaizen**.
 
-Applied to humans, we call that _quality assurance_, _automation_, _interviewing_, etc.
-
-Applied to models, we call it _evaluation_, _harnesses_, _benchmarking_, and the like.
-
+Applied to humans, it's _quality assurance_, _automation_, _interviewing_, etc.\
+Applied to models, it's _evaluation_, _harnesses_, _benchmarking_, etc.\
 But, as Shakespeare said: "What's in a name?"
