@@ -18,6 +18,7 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - Through the interaction, personality too.
 - Can they code? Can they test? Can they translate requirements into tests and code? Do they think in terms of boundary conditions, error conditions, and the like?
 - The puzzles are a simple way of forcing someone to reveal their skills.
+- They test knowledge too. The Unicode test case is a knowledge probe.
 
 ## The anagram puzzle
 
