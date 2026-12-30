@@ -24,6 +24,8 @@ These are the source notes for John's view of how AI recalls and how far it gene
 - What that really tests is the adequacy of the training data.
 - John wants LLMs to generalize. His experience says they don't.
 
+- John's Natural Cognition Model gives a mechanistic explanation of how the operation of neurons gives rise to cognition. It's mostly psychology. Its details are confidential and stay out of these notes.
+
 ## Where it leads
 
 - [Personas](personas.md) work because they change the trigger.

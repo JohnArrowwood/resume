@@ -33,6 +33,7 @@ These are the source notes for the problem modeling story, gathered in conversat
 - John isn't sure whether that last step oversteps the role.
 - A confirmed mistake doesn't, by itself, show how to prevent the next one. John also needs to know: Is it reproducible? When does it happen, why, and how? How far can he push it?
 - Knowing why lets him write prompts that avoid the problem, and prompts that exhibit it. Those can be turned into feedback for model training.
+- Root cause analysis of AI output takes knowledge that root-causing a code bug doesn't. John has written that knowledge into his skills, workflows, and rubrics, and into his Natural Cognition Model, which is mostly psychology.
 - Error analysis is custom work every time, not a tool. John does the first steps routinely: the QC loop flags and confirms a mistake, and he reads it. The rest is how he would take it further.
 
 ## Philosophy
