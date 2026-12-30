@@ -17,3 +17,5 @@ The build adds the heading, so this file has none.
 - Varying problems in novel ways to expose flaws that are invisible on the original.
 - Grouping failures by root cause to provide actionable feedback.
 - Using Socratic questions to evaluate quality even in unfamiliar domains.
+- Deduplicating natural redundancy to maximize coverage while minimizing cost.
+- Isolating conditions like prompt size and complexity to amplify effects that a realistic mix hides.

@@ -17,7 +17,7 @@ These are the source notes for the load testing story, gathered in conversation 
 - To decide whether a difference between runs was real: run it again, and again, and for longer. If necessary, go back to the old build or the old hardware configuration.
 - The difference has to be visible first. If the graphs look the same and the mean or median differs by a point or two, that's noise, not significance.
 - Real issues can be seen, at least in system performance, where a change has to be worth engineering budget. John bets the same holds for model evaluation.
-- Asked about a one-point improvement, John would press for details: sample size, methodology, confidence, margin of error, and how it was achieved. The textbook answer stops at the statistics. The part that matters is how they got the improvement, and why it's so small.
+- Asked about a one-point improvement, John would press for details. He'd ask about sample size, method, confidence, and margin of error, and how they achieved it. The textbook answer stops at the statistics. The part that matters is how they got the improvement, and why it's so small.
 - A real result must be reliably reproducible. Statistics can estimate that, but it's math as a shortcut for repeating the test. It gives the odds that a result was an anomaly, not proof that it wasn't.
 - Two nearly identical results make it much more likely the result is meaningful. If the second run differs significantly, repeat until the variance is characterized.
 - Pass/fail ranges came from statistical analysis of the last N runs. A result had to vary by a statistically significant amount to warrant attention.
@@ -31,6 +31,15 @@ These are the source notes for the load testing story, gathered in conversation 
   + Combining those formulas gives the mix of traffic for any target volume.
   + "1x" means the mean volume during a peak hour on a typical day. If 11am Tuesday is the busiest hour of the week, the average 11am Tuesday volume is 1x.
   + The mix of calls at any volume x per hour comes from applying the formulas, f(x).
+
+## Payload sizes
+
+- Every byte sent over the wire increases response time, partly from the network and partly from processing.
+- To prove the system could handle normal traffic on the hardware configuration, John varied payload sizes in a realistic manner, so the findings were realistic.
+- He also ran tests with only small or only large payloads, to measure the difference and to find issues the data conditions caused. He never found any.
+- For a model, the conditions that push it to its limit are large, complex, and adversarial prompts.
+- Running only one kind changes the statistics, both response times and success rates. Say large prompts are 5% of a realistic mix, and success on them drops from 95% to 70%. The overall rate falls to about 94%, which isn't alarming, so the drop is invisible. A run of only large prompts shows the full drop from 95% to 70%, proving a meaningful effect.
+- John's method: measure the impact of a characteristic with tests that use only cases sharing it, amplifying its effect on the statistics, to prove whether it influences results.
 
 ## The background task
 
@@ -76,3 +85,5 @@ These are the source notes for the load testing story, gathered in conversation 
 - Skills it shows:
   + Metric limits.
   + Failure discovery.
+- The resume bullet: "Isolating conditions like prompt size and complexity to amplify effects that a realistic mix hides."
+- The payload-size tests are the evidence for it. Bullet 11 is about where the risk is. This one is about isolating a condition to prove its effect.
