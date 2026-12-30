@@ -28,4 +28,4 @@ These are the source notes for John's view of how AI recalls and how far it gene
 
 - [Personas](personas.md) work because they change the trigger.
 - The plan to train on thousands of rich personas follows from this view. It's in the personas story, marked not built.
-- [Interview puzzles](interview-puzzles.md) holds John's approach to testing generalization by ruling out memorization.
+- [Problem modeling](problem-modeling.md) holds John's approach to testing generalization by ruling out memorization.
