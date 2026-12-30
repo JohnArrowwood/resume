@@ -93,3 +93,4 @@ These are the source notes for the personas story, gathered in conversation with
   + Ask every version of a question of every persona and compare the answers. That shows which biases help, which leave the response on the mode, and which bias it toward failure.
   + Once answers are proven correct, have every persona put the correct answer in its own words, for many ways of expressing it.
   + Train on every mapping of question to answer.
+  + The plan isn't affordable yet. Once training data that supports generalization exists, though, smaller models might match or beat larger ones.
