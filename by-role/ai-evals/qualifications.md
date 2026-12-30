@@ -4,6 +4,7 @@ This file holds the qualifications for AI eval jobs. John writes them.
 The build adds the heading, so this file has none.
 -->
 - Seeing AI through the lens of psychology, because AI psychology is, by design, human psychology.
+- Using rich personas to create deliberate, meaningful bias to explore more of a model's latent knowledge.
 - Creating **rubrics** (including a rubric of rubrics) to support **LLM-as-judge**.
 - Automating AI workflows for evaluation and quality control where no single inference is trusted.
 - Synthesizing realistic domain-specific artifacts (e.g., SEC filings, personas) with known ground truth.
@@ -12,7 +13,6 @@ The build adds the heading, so this file has none.
 - Using data, especially visualizations, to effectively communicate findings.
 - Automatically differentiating significant findings from noise to reduce unnecessary manual analysis.
 - Decomposing processes, tasks, even errors, until each piece is small enough to get right.
-- Using rich personas to create deliberate, meaningful bias to explore more of a model's latent knowledge.
 - Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing.
 - Varying problems in novel ways to expose flaws that are invisible on the original.
 - Grouping failures by root cause to provide actionable feedback.
