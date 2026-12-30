@@ -83,3 +83,8 @@ These are the source notes for the personas story, gathered in conversation with
 - Create thousands of rich personas.
 - Have each one ask the question the way they would, giving thousands of entry points for triggering recall.
 - Do the same for how the answer is expressed, and for the logic that gets there.
+- Identifying the patterns of thinking (expensive):
+  + Treat each characteristic a persona is based on as a parameter, and define all the options for each.
+  + The raw combinations are astronomical. Pairwise filtering, plus dropping combinations that don't make sense, gives a manageable set of starting personas.
+  + Ask each persona a broad set of questions that explore the problem space, as if it were every word in the dictionary. (How that maps to prompts is still open, but think of "In your own words, how would you explain what ___ means?") Same model, same prompt, 10 responses each.
+  + If two personas give the same, or mostly the same, answers, you don't need both. They represent the same pattern.
