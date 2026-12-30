@@ -33,6 +33,17 @@ These are the source notes for the personas story, gathered in conversation with
   + Ask a simple version of a problem first, then a harder version. Having seen the simpler one biases the model toward solving the harder one.
 - It works in the other direction too. You can stack the deck and lead the model to the wrong assumptions.
 
+## What it shows an evaluation team
+
+- The resume bullet: "Using rich personas to create deliberate, meaningful bias to explore more of a model's latent knowledge."
+- Done well, personas show who a model will serve and who it won't, before it ships.
+- In evaluation, a persona only writes the prompt. The model under test never sees the persona, and its answer is checked against the truth.
+- Rich personas differ from demographic backstories (Argyle et al. 2023), which are lists of survey labels that pull the model toward a group's stereotype. Each trait in a rich persona has a cause in its history, which moves the model off the group average.
+- Skills it shows:
+  + Capability elicitation.
+  + Latent capability.
+  + Red-teaming, in the other direction: stacking the deck to make the model fail.
+
 ## Working assumption
 
 - John assumes the model knows everything he knows, and more.
