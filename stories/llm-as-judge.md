@@ -78,6 +78,18 @@ These are the source notes for the LLM-as-judge story. The finished story gets w
 - Kept and run across more than one model, the same loop would compare models on real work.
 - Add endless generated problems, and the loop becomes evaluation that never goes stale.
 
+## Socratic questioning
+
+- When John evaluates AI output outside his expertise, or doesn't care to do detailed analysis, he asks a series of questions that let the AI find its own mistakes.
+- Past the edge of what it knows, a model gives answers that assume equivalences that don't hold. Spotting that takes knowledge. Without the ground truth, you won't know it's wrong.
+- Questions focus attention. In John's words: "Questions create the box we want so desperately to think outside of."
+- Answering a question is a different task from doing the work. Writing a poem is harder than answering a question about a poem. They exercise different capabilities, so a deficiency in one can be revealed by the other.
+- The questions give the model a chance to spot its own mistakes, and give a starting point for any analysis. The AI can do the follow-up web queries, if they're done correctly.
+- None of this guarantees correctness. Neither do human evaluations, unless the expert knows the right answer, not just the most commonly expressed one, and human evaluations cost far more.
+- How John would establish ground truth in a domain he doesn't know: give the judge web access, or make judging a conversation with two parties. One AI judges the artifact. The other drives the conversation, trained to ask classes of questions that reveal whether the judge made a mistake.
+- It's also how John communicates, and it's more efficient for him when it works.
+- Socrates claimed not to know the answer to the big question, but he knew where each step of his questioning would lead. You don't need the truth in an unfamiliar domain to know which questions will expose a contradiction.
+
 ## What it shows an evaluation team
 
 - Skills it shows:
@@ -85,3 +97,6 @@ These are the source notes for the LLM-as-judge story. The finished story gets w
   + Judge reliability.
   + Building a harness.
   + Constrained judging.
+  + Hallucination detection.
+- The resume bullet: "Using Socratic questions to evaluate quality even in unfamiliar domains."
+- John demonstrated the questioning live while writing these bullets. Each time, the domain was one he knows. The unfamiliar-domain part rests on his account of how he works.

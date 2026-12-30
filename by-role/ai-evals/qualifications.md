@@ -16,3 +16,4 @@ The build adds the heading, so this file has none.
 - Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing.
 - Varying problems in novel ways to expose flaws that are invisible on the original.
 - Grouping failures by root cause to provide actionable feedback.
+- Using Socratic questions to evaluate quality even in unfamiliar domains.
