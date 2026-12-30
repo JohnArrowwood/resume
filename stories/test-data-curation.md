@@ -11,7 +11,7 @@ These are the source notes for the test data curation story, gathered in convers
 - He reduced more than 365 million records to the 0.25%, about 900,000, that weren't functionally redundant.
 - Two records are redundant when nothing functional differs between them. Take "John Smith, 123 W Oak St." and "Tony Jones, 345 N Elm St." To the matching algorithm, they're the same record with different letters.
 - Each kept record contained something that no other kept record had. That's a minimum set cover, not uniqueness across the whole set.
-- Domain knowledge and the patterns in the code decided which differences were functional: "Smith" versus "O'Malley" versus "Mac Millen" versus "De La Joya." John still has the code with every pattern he found.
+- Domain knowledge and the patterns in the code decided which differences were functional. Compare "Smith," "O'Malley," "Mac Millen," and "De La Joya." John still has the code with every pattern he found.
 - The data scientists recommended testing with a random 5% sample. That's 20 times as many tests as John's 0.25%, with lower coverage.
 - The payoff was run time: the same level of coverage for a tiny fraction of the effort.
 
