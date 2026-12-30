@@ -41,7 +41,7 @@ These are the source notes for the problem modeling story, gathered in conversat
 ## Decomposition
 
 - The essence of analysis, whatever is analyzed, is breaking a whole into its parts to see how they relate. Error analysis is analysis applied to errors.
-- Decomposition is under most of John's work: SEC filings built section by section, rubrics written as atoms with one condition each, problems modeled as components and relationships, and the QC loop split into steps with one job each.
+- Decomposition is under most of John's work. SEC filings are built section by section, and rubrics are written as atoms with one condition each. Problems are modeled as components and relationships, and the QC loop is split into steps with one job each.
 - "Processes" means the broad sense: how a team or business gets work done, and the path from a user's need to working software. A task is one piece of work.
 - A piece small enough to understand is small enough to get right and to check. "How do you eat an elephant? One bite at a time."
 - The resume bullet: "Decomposing processes, tasks, even errors, until each piece is small enough to get right."
@@ -61,6 +61,17 @@ These are the source notes for the problem modeling story, gathered in conversat
 - Designing problems is the expensive part, as with a textbook. Each problem has to test a specific concept with a verifiable answer. A model of the problem puts the expertise in once, and AI can generate variations within it.
 - John hasn't proven that works with AI. He has proven the idea with deterministic code, in exhaustive test matrix generation.
 
+## Feedback, not scores
+
+- An agent and its behaviors are multi-dimensional. If one model scores above another on every measurement, a single number is adequate. If not, stop and ask what you're trying to accomplish by giving them a number.
+- "Win" means the right choice for the job, so two models can swap places when the job changes. John abandoned ChatGPT when nothing he said would make it stop trying to bully him. He doesn't put much stock in benchmarks. The way it made him feel using it told him. For a lab, its users' feelings decide.
+- His rubrics never add violations into a total. A violation is a violation. A 93 is a summary judgment, and violations are feedback you can act on.
+- How often still matters. The model is nondeterministic, and a failure that happens one time in 1,000 isn't reproducible, so it's unlikely to be worth the time. That count belongs to a specific failure, not to the model, or it isn't actionable.
+- Summary judgments have psychological value. Given a 95 and a 62, you reach for the 95, but it tells you nothing about how to make the model better. Benchmarks are for a theoretically objective comparison between models, so you can reach for the right one. That works only if you know what the benchmark measures.
+- An eval team at a lab is there to help researchers improve the model, not to help someone choose one.
+- In his own workflows, John worked out what made each mistake possible and what to do about it. He was doing evaluation and development as one person. On a team, the report carries both, when both are obvious.
+- Fifty failed prompts that trace back to one bad assumption are one item of feedback, or one per category, with the examples as an addendum. A list of failed prompts isn't analysis.
+
 ## What it shows an evaluation team
 
 - The resume bullet: "Modeling a problem domain to test generalization by ruling out memorization."
@@ -72,3 +83,8 @@ These are the source notes for the problem modeling story, gathered in conversat
   + Test generation.
   + Adversarial items.
   + Resisting gaming.
+- The resume bullet: "Grouping failures by root cause to provide actionable feedback."
+- The rubrics, which report violations and never totals, and the root-cause work in his own workflows are the evidence for it.
+- Skills it shows:
+  + Discriminating power, argued from purpose: a single number can't compare complex agents unless one wins on every measure.
+  + Training feedback.
