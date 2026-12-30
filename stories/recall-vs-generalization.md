@@ -39,3 +39,9 @@ These are the source notes for John's view of how AI recalls and how far it gene
 - "By design": the model is built to predict the most likely next word a human would write, so modeling human psychology is the objective itself.
 - Psychology sits under most of the other bullets. No single inference is trusted because every inference is a heuristic, and heuristics fail. The personas succeeded because of it. The generalization work rests on it. The DSLs come from the same obsession with human intelligence. Even the automated thresholds come from a psychological trait: laziness.
 - John wants to be challenged on this one in interviews.
+
+## Defending the claim
+
+- Post-training changes the objective: post-training doesn't remove the patterns pre-training embedded. Fine-tuning on data the base model didn't know harms performance. It's called a foundation model for a reason. (Support: LIMA, Zhou et al. 2023; Gekhman et al. 2024, on fine-tuning with new knowledge and hallucination.)
+- Some failures have no human counterpart: that's taking it to the extreme. A model can't replicate everything human, only emulate it, since it has no body. But its success can only come from learning the patterns that shape human behavior, and that is psychology by definition.
+- The model's account of its reasoning is wrong: human introspection isn't accurate either. (Support: Nisbett and Wilson, "Telling More Than We Can Know," 1977; choice blindness, Johansson and Hall, 2005.)
