@@ -84,6 +84,13 @@ These are the source notes for the personas story, gathered in conversation with
 - John has been planning the first experiment for about a year: a tiny model trained on persona-varied data for one narrow domain, coupled with an ontology, compared against one trained on the same facts written one way.
 - Where it starts: the cognitive core, defined in the ontology, with the training data attached. Entities, relationships, and questions and answers about each, recording who generated which. Each one goes through Zero Trust QC.
 - Done alone on John's own money, the training data would take longer than his lifetime. Prompt caching cuts the cost: put the persona and ontology context first, so most of every prompt is a shared, cached prefix.
+- The first Zero Trust stage can be nearly as cheap, if its prompt is structured to share the prefix. Repeating across multiple models gives up most of the savings, in exchange for diversity.
+- Personas don't all have to exist up front. Plan them, prioritize them, and process one at a time in priority order.
+- Candidate prompts:
+  + "In your own words, define ___."
+  + "Your target audience is {name}. Here's what you know about them: {persona}. Your task is to explain a concept to them in terms they will best understand. The concept is: ___."
+  + "As {persona}, what's the best metaphor you can think of to explain ___?"
+- Train after each persona, and compare model capability as the corpus grows. Stop at diminishing returns. Each round resumes from the previous model, with the broader corpus.
 - Create thousands of rich personas.
 - Have each one ask the question the way they would, giving thousands of entry points for triggering recall.
 - Do the same for how the answer is expressed, and for the logic that gets there.
