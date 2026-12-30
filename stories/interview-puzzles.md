@@ -41,6 +41,22 @@ These are the source notes for the interview puzzles story, gathered in conversa
 - John gave the puzzle to Claude and ChatGPT on the page itself. They did about as well as a human, for the most part. Like a human, they didn't produce the optimal solution.
 - John thinks Claude and ChatGPT also failed the identical-string rule on their first try, but he doesn't remember for sure.
 
+## Structural variation
+
+- A thousand more single-word anagrams would never catch the whitespace shortcut. Only a change to the problem's structure does.
+- The changed rules force a candidate who recognizes the textbook problem to modify the standard solution.
+- John watches the code as the candidate writes it. When he sees a candidate make an assumption, he says nothing. The interface tells them the code doesn't meet every requirement.
+- The friction shows what a score can't. Do they go slow to get it right the first time, or work iteratively? How do they react to friction or surprise? Do they understand their code, or are they regurgitating? With the textbook rules, he'd have seen probably none of that.
+- On the original problem, a shortcut produces the right output. The gap between expectation and reality is still there, but invisible. A novel variation makes it visible.
+- The same idea in models: a network learns a shortcut by default, and a term that detects and penalizes the shortcut forces it to a better solution. John read this in an image super-resolution paper.
+- With his own workflows, John read the reasoning chains in the terminal, looking for mistakes. He worked out what in the prompt made each mistake possible, then closed the door on that kind of reasoning error. The chains showed which assumptions led the model astray.
+- Zero Trust lets the AI flag the assumptions he couldn't predict. A judge that sees only the output, not the reasoning chain, isn't swayed by a faulty chain of thought, and has a chance of not repeating the error.
+- The resume bullet: "Varying problems in novel ways to expose flaws that are invisible on the original."
+- Skills it shows:
+  + Structural variation.
+  + Process evaluation.
+  + Shortcut learning and reward hacking. The 100 random tests catch code written to pass the examples.
+
 ## Beyond interviews
 
 - The approach behind these puzzles, applied to testing models, is in [problem modeling](problem-modeling.md).

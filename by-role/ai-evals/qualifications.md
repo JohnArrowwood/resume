@@ -14,3 +14,4 @@ The build adds the heading, so this file has none.
 - Decomposing processes, tasks, even errors, until each piece is small enough to get right.
 - Using rich personas to create deliberate, meaningful bias to explore more of a model's latent knowledge.
 - Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing.
+- Varying problems in novel ways to expose flaws that are invisible on the original.
