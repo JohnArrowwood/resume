@@ -91,6 +91,7 @@ These are the source notes for the personas story, gathered in conversation with
   + "Your target audience is {name}. Here's what you know about them: {persona}. Your task is to explain a concept to them in terms they will best understand. The concept is: ___."
   + "As {persona}, what's the best metaphor you can think of to explain ___?"
 - Train after each persona, and compare model capability as the corpus grows. Stop at diminishing returns. Each round resumes from the previous model, with the broader corpus.
+- The model won't be taught math or coding. The point is to prove whether it generalized, and the ontology is the test: if A relates to B and B relates to C, ask about the relationship between A and C, a second-level relationship that clearly exists but isn't documented in the training corpus yet.
 - Create thousands of rich personas.
 - Have each one ask the question the way they would, giving thousands of entry points for triggering recall.
 - Do the same for how the answer is expressed, and for the logic that gets there.
