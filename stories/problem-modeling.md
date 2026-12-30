@@ -8,6 +8,7 @@ These are the source notes for the problem modeling story, gathered in conversat
 - Use AI to help come up with variations of every component and parameter, so the problem can be presented in a wide array of variations.
 - Find variations that take two steps to recognize, where the first step transforms the problem into the familiar pattern.
 - Have AI produce a vast array of examples, each written by one of hundreds or thousands of rich personas, so the language varies.
+- The personas author the prompts, to get diversity. They aren't part of the test. The model under test sees only the prompt a persona wrote, never the prompt that created the persona.
 - Those are the happy-path versions. Then add variations with extraneous information, with necessary information omitted, and so on.
 - See what the model makes of all of them.
 - If the model generalized well, it should still mostly solve the two-step versions and the versions with extraneous information.
