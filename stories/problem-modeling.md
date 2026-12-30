@@ -37,6 +37,15 @@ These are the source notes for the problem modeling story, gathered in conversat
 - John looks at root causes mostly through the frame of psychology. They can also be looked at in terms of computer science.
 - Error analysis is custom work every time, not a tool. John does the first steps routinely: the QC loop flags and confirms a mistake, and he reads it. The rest is how he would take it further.
 
+## Decomposition
+
+- The essence of analysis, whatever is analyzed, is breaking a whole into its parts to see how they relate. Error analysis is analysis applied to errors.
+- Decomposition is under most of John's work: SEC filings built section by section, rubrics written as atoms with one condition each, problems modeled as components and relationships, and the QC loop split into steps with one job each.
+- "Processes" means the broad sense: how a team or business gets work done, and the path from a user's need to working software. A task is one piece of work.
+- A piece small enough to understand is small enough to get right and to check. "How do you eat an elephant? One bite at a time."
+- The resume bullet: "Decomposing processes, tasks, even errors, until each piece is small enough to get right."
+- Skills it shows: error analysis, task decomposition.
+
 ## Philosophy
 
 - Benchmark scores are like standardized tests, and they share the flaws of standardized tests.
