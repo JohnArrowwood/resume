@@ -10,3 +10,4 @@ The build adds the heading, so this file has none.
 - Decades of implementing Domain Specific Languages to produce human-readable test and process automation.
 - Using data, especially visualizations, to effectively communicate findings.
 - Automatically differentiating significant findings from noise to reduce unnecessary manual analysis.
+- Seeing AI through the lens of psychology, because AI psychology is, by design, human psychology.
