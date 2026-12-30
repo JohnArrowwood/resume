@@ -57,3 +57,9 @@ These are the source notes for the load testing story, gathered in conversation 
 
 - The resume bullet: "Using data, especially visualizations, to effectively communicate findings."
 - The graph of the background task convinced ops and security without anyone needing to trust John: the dips were visible, repeated every 30 minutes, and lined up with the job's schedule.
+- The resume bullet: "Automatically differentiating significant findings from noise to reduce unnecessary manual analysis."
+- The statistically derived thresholds are the evidence for it.
+- Skills it shows:
+  + Statistical power.
+  + Repeated sampling.
+  + Continuous evaluation.

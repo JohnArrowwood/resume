@@ -9,3 +9,4 @@ The build adds the heading, so this file has none.
 - Modeling a problem domain to test generalization by ruling out memorization.
 - Decades of implementing Domain Specific Languages to produce human-readable test and process automation.
 - Using data, especially visualizations, to effectively communicate findings.
+- Automatically differentiating significant findings from noise to reduce unnecessary manual analysis.
