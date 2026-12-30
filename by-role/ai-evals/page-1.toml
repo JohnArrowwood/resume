@@ -1,15 +1,15 @@
 # Page 1 in two columns: the narrow timeline down the left, the summary and
-# the technical skills beside it.
+# the qualifications beside it.
 
 include = [
   "by-role/common/timeline-narrow.toml",
   "by-role/ai-evals/summary.toml",
-  "by-role/common/technical-skills.toml",
+  "by-role/ai-evals/qualifications.toml",
 ]
 
 [page-1]
 type = "columns"
 left = ["timeline-narrow"]
-right = ["summary", "technical-skills", "development", "testing"]
+right = ["summary", "qualifications"]
 left_width = 1.75  # the narrow timeline's width
 gutter = 0.3       # between the columns
