@@ -15,6 +15,4 @@ Open points:
 - Sampling to predict capabilities.
 - Feeding back lessons learned --- **kaizen**.
 
-Applied to humans, it's _quality assurance_, _automation_, _interviewing_, etc.\
-Applied to models, it's _evaluation_, _harnesses_, _benchmarking_, etc.\
-But, as Shakespeare said: "What's in a name?"
+Applied to humans we call it _quality assurance_, _automation_, _interviewing_, etc. Applied to models it's called _evaluation_, _harnesses_, _benchmarking_, and the like. But as Shakespeare said: "What's in a name?"
