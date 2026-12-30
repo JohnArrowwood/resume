@@ -48,6 +48,14 @@ These are the source notes for the load testing story, gathered in conversation 
 - If it looks like static, there's no relationship. If output tokens rise with input tokens, or the share of correct answers rises with input length, that tells you something.
 - Visualization is a powerful way to intuit meaning when you don't yet know how to measure or prove it.
 
+## Why it worked
+
+- Ops and security measured the task on a machine that wasn't under enough load for the task to compete. Their number was accurate, but only about an idle machine.
+- John tested it, deliberately, on a machine on the verge of being overloaded, to magnify every factor that could influence performance. Adding their task pushed it over the edge.
+- The same holds for a model: a benchmark score is accurate about how the model behaves on what was tested. The first question is how well the benchmark reflects what real users will prompt it with.
+- The average user pays the bills, so test typical prompts. The atypical user who finds a problem draws attention to it, and bad press is costly. The job is risk identification and mitigation.
+- The obvious case is the most likely one. Thirty years of QA makes John ask what the worst case is. He doesn't wait for it to show up. He models the problem, explores it, and finds it.
+
 ## Philosophy
 
 - Loose ranges mean a lot of performance variance, so it's time to figure out why. A result outside tight ranges also means it's time to figure out why.
@@ -63,3 +71,8 @@ These are the source notes for the load testing story, gathered in conversation 
   + Statistical power.
   + Repeated sampling.
   + Continuous evaluation.
+- The resume bullet: "Thinking in terms of coverage, not just sampling, to maximize the chances of finding the dangerous or embarrassing."
+- The background task is the evidence for it. Bullet 4 says how John looks beyond the obvious, and this one says why.
+- Skills it shows:
+  + Metric limits.
+  + Failure discovery.
