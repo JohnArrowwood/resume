@@ -61,6 +61,12 @@ These are the source notes for the interview puzzles story, gathered in conversa
   + Then the prompts are evaluated.
   + Writing a problem and solving it are two different tasks, and the model's hand is held during problem definition. So gaps shared by the generator and the model under test matter less.
 - John has generated exhaustive test matrices with deterministic code many times. One case was at Iovation in 2006: more than half a dozen parameters with several options each, and a script that produced 595 test cases with the code to run them.
+- Analyzing an error once it's found:
+  + A model produced an output. A second model said it was a mistake. A third said the reasoning was sound and it is a mistake. John reads it and confirms.
+  + Repeat the same prompt many times to find how often it fails. Produce variations and see how often those fail. This is stochastic search, the Monte Carlo method, to isolate the error.
+  + Once the size and scope are known, model the problem and try variations of it, to find what it takes to make the model fail.
+  + Then produce examples that make the failure less likely, and give them as feedback so the problem can be fixed.
+  + John isn't sure whether that last step oversteps the role.
 - The parts are built elsewhere: assumption traps in the interview puzzles, structured synthesis in the SEC filings, and rich personas.
 
 ## Philosophy
