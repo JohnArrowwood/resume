@@ -19,3 +19,4 @@ The build adds the heading, so this file has none.
 - Using Socratic questions to evaluate quality even in unfamiliar domains.
 - Deduplicating natural redundancy to maximize coverage while minimizing cost.
 - Isolating conditions like prompt size and complexity to amplify effects that a realistic mix hides.
+- Building resilient, parallel pipelines to support extremely long-lived processing optimized to balance run time to budget.
