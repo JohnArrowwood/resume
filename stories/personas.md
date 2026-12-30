@@ -21,6 +21,18 @@ These are the source notes for the personas story, gathered in conversation with
 - John has a cast of personas for the FINRA world, including the people a product manager would call the customer.
 - Sofia, one of those personas, draws people out in a way the default model can't.
 
+## Why personas work
+
+- A persona is deliberate bias.
+- Every token is considered when producing the next token. Change the leading tokens, and you change what comes next.
+- Tokens with no known association to the target information have little or no influence. Tokens that do have an association get flagged by attention and materially change the probabilities.
+- A persona does it by including tokens. It's that simple.
+- Other ways to do the same thing:
+  + One-shot or few-shot examples.
+  + The Socratic Method: a series of questions that each afford only one answer leads anyone, a model included, to the obvious answer.
+  + Ask a simple version of a problem first, then a harder version. Having seen the simpler one biases the model toward solving the harder one.
+- It works in the other direction too. You can stack the deck and lead the model to the wrong assumptions.
+
 ## Working assumption
 
 - John assumes the model knows everything he knows, and more.
