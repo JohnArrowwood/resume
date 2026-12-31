@@ -3,7 +3,7 @@ Being tasked with model evaluation, your team is charged with a problem I find g
 On the one hand, expert human evaluators are slow, expensive, and not even reliable.
 It is well established that experts often don't agree with their _own_ judgments, let alone with one another's.
 
-On the other hand the alternative, using a model as judge, is decidedly cheaper, faster, and potentially more consistent.
+On the other hand, the alternative --- using a model as judge --- is decidedly cheaper, faster, and potentially more consistent.
 But how do you trust the judgment of the very thing you are measuring?
 
 The good news is, the problem is neither new nor unsolved.
@@ -24,7 +24,7 @@ They greatly undersell the problem.
 In my experience, _most_ responses contain some degree of error or omission.
 
 Which is why I have spent more than a year on an AI quality control process.
-The process allows the LLM to judge and/or correct its own work.
+The process allows the LLM to judge (and correct) its own work.
 Not just a simple review loop.
 A process founded on the idea that no AI inference can be trusted.
 Not even the judge.

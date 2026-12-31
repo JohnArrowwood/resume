@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "voice.rubric.schema.json",
+  "title": "Voice rubric evaluation",
+  "description": "One verdict per atom of voice.rubric.md, so an evaluation that skips an atom fails validation.",
+  "type": "object",
+  "required": [
+    "artifact",
+    "atoms"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path of the draft that was evaluated."
+    },
+    "atoms": {
+      "type": "object",
+      "required": [
+        "stock-ai-vocabulary",
+        "formula-opening",
+        "formula-close",
+        "objective-statement",
+        "unearned-self-praise",
+        "interchangeable-warmth",
+        "declared-fit",
+        "duty-speak",
+        "formula-bullet",
+        "copula-dodge",
+        "staged-reveal",
+        "hype-labels",
+        "dash-chain",
+        "recap-ending",
+        "uniform-rhythm",
+        "keyword-string",
+        "unbridged-accomplishment",
+        "label-led-item",
+        "bold-span",
+        "bold-position"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stock-ai-vocabulary": {
+          "$ref": "#/$defs/verdict"
+        },
+        "formula-opening": {
+          "$ref": "#/$defs/verdict"
+        },
+        "formula-close": {
+          "$ref": "#/$defs/verdict"
+        },
+        "objective-statement": {
+          "$ref": "#/$defs/verdict"
+        },
+        "unearned-self-praise": {
+          "$ref": "#/$defs/verdict"
+        },
+        "interchangeable-warmth": {
+          "$ref": "#/$defs/verdict"
+        },
+        "declared-fit": {
+          "$ref": "#/$defs/verdict"
+        },
+        "duty-speak": {
+          "$ref": "#/$defs/verdict"
+        },
+        "formula-bullet": {
+          "$ref": "#/$defs/verdict"
+        },
+        "copula-dodge": {
+          "$ref": "#/$defs/verdict"
+        },
+        "staged-reveal": {
+          "$ref": "#/$defs/verdict"
+        },
+        "hype-labels": {
+          "$ref": "#/$defs/verdict"
+        },
+        "dash-chain": {
+          "$ref": "#/$defs/verdict"
+        },
+        "recap-ending": {
+          "$ref": "#/$defs/verdict"
+        },
+        "uniform-rhythm": {
+          "$ref": "#/$defs/verdict"
+        },
+        "keyword-string": {
+          "$ref": "#/$defs/verdict"
+        },
+        "unbridged-accomplishment": {
+          "$ref": "#/$defs/verdict"
+        },
+        "label-led-item": {
+          "$ref": "#/$defs/verdict"
+        },
+        "bold-span": {
+          "$ref": "#/$defs/verdict"
+        },
+        "bold-position": {
+          "$ref": "#/$defs/verdict"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "verdict": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "findings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "not-applicable"
+          ],
+          "description": "not-applicable when the atom governs a kind of draft this one isn't, such as a Qualifications-only atom applied to a cover letter."
+        },
+        "findings": {
+          "type": "array",
+          "description": "One entry per failing passage. Empty when the verdict is pass or not-applicable.",
+          "items": {
+            "type": "object",
+            "required": [
+              "quote",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The failing passage, quoted exactly."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Which test the passage fails, and why."
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "fail"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "pass",
+                  "not-applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
