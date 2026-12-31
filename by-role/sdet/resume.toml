@@ -1,14 +1,13 @@
-# The full resume for SDET and test automation roles.
+# The full resume for SDET and test automation roles, with the narrow timeline
+# beside the summary on page 1.
 
 output = "john-arrowwood-resume-sdet"
 formats = ["markdown", "word", "pdf"]
 include = [
   "by-role/common/masthead.toml",
-  "by-role/sdet/summary.toml",
-  "by-role/common/ai-principles.toml",
-  "by-role/common/technical-skills.toml",
-  "by-role/common/career.toml",
+  "by-role/sdet/page-1.toml",
   "by-role/common/personal-projects.toml",
   "by-role/common/work-history.toml",
   "by-role/common/education.toml",
+  "by-role/sdet/overrides.toml",
 ]

@@ -1,0 +1,6 @@
+# Page 1 is full, so the first section after it opens page 2.
+# Two columns keep the projects from filling a page on their own.
+
+[personal-projects]
+new_page = true
+columns = 2
