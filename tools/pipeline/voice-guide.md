@@ -17,11 +17,10 @@ Qualifications section does is in `structure-guide.md`.
 
 ## Only what's on record
 
-Every factual claim about John has to trace to a specific line in his
-resume, a story in `stories/`, or something he has said. A claim that
-stretches the evidence, implies more than it shows, or fills a gap with
-something plausible is false, and it rings false to him at once. Where the
-evidence doesn't say, ask John. Don't write the sentence.
+Don't invent so much as a single character's worth of information that
+isn't supported by what John has provided: his resume, the stories
+gathered in conversation with him, and what he has said. A claim that
+stretches the evidence, or implies more than it shows, is invented.
 
 ## What rings false
 
